@@ -20,7 +20,6 @@ const shortDay = s => { const d = parse(s); return WEEK[d.getDay()].slice(0, 3) 
 const clock = () => { const d = new Date(); return d.getHours() + ':' + pad(d.getMinutes()); };
 
 /* ---------- artwork ---------- */
-const WEED = (sw = 2.2) => `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="${sw}" stroke-linecap="round"><path d="M5 22C8 8 30 2 41 12C48 20 44 38 30 43C16 47 4 36 7 25"/><path d="M10 14C20 6 38 10 40 24C42 36 26 44 15 37C7 31 11 20 22 17"/><path d="M22 17C32 15 36 28 28 33C20 37 15 27 21 23"/><path d="M4 30C14 40 34 42 44 30"/><path d="M14 5C10 20 16 38 30 45"/><path d="M34 4C40 16 36 34 22 44"/><path d="M6 16 13 19M42 15 35 20M40 36 33 32M9 37 16 32M24 3 25 10M26 46 24 39"/></g></svg>`;
 const ANIMALS = {
   Panda: '<circle cx="15.5" cy="13.5" r="8.5" fill="#1A1A1A"/><circle cx="46.5" cy="13.5" r="8.5" fill="#1A1A1A"/><ellipse cx="31" cy="34" rx="26" ry="23" fill="#1A1A1A"/><ellipse cx="31" cy="34" rx="22.5" ry="19.5" fill="#FAFAFA"/><ellipse cx="22" cy="32" rx="6" ry="8" transform="rotate(30 22 32)" fill="#1A1A1A"/><ellipse cx="40" cy="32" rx="6" ry="8" transform="rotate(-30 40 32)" fill="#1A1A1A"/><circle cx="22.75" cy="31.75" r="2.25" fill="#FAFAFA"/><circle cx="39.25" cy="31.75" r="2.25" fill="#FAFAFA"/><ellipse cx="31" cy="42.75" rx="4" ry="2.75" fill="#1A1A1A"/><path d="M26 46C27.7 47.7 29.3 47.7 31 46C32.7 47.7 34.3 47.7 36 46" stroke-width="1.9" stroke-linecap="round" stroke="#1A1A1A"/>',
   Cheetah: '<circle cx="15.5" cy="13.5" r="6.5" fill="#1A1A1A"/><circle cx="46.5" cy="13.5" r="6.5" fill="#1A1A1A"/><ellipse cx="31" cy="33" rx="25" ry="23" fill="#1A1A1A"/><ellipse cx="31" cy="33" rx="22" ry="20" fill="#FAFAFA"/><circle cx="20.75" cy="17.75" r="1.75" fill="#1A1A1A"/><circle cx="27.5" cy="15.5" r="1.5" fill="#1A1A1A"/><circle cx="34.5" cy="15.5" r="1.5" fill="#1A1A1A"/><circle cx="41.75" cy="17.75" r="1.75" fill="#1A1A1A"/><circle cx="14.5" cy="31.5" r="1.5" fill="#1A1A1A"/><circle cx="47.5" cy="31.5" r="1.5" fill="#1A1A1A"/><path d="M22.9 31C21.9 36.3 22.7 41.3 25.4 46" stroke-width="2.6" stroke-linecap="round" stroke="#1A1A1A"/><path d="M38 31C39 36.3 38.2 41.3 35.5 46" stroke-width="2.6" stroke-linecap="round" stroke="#1A1A1A"/><path d="M27.5 38H34.5L31 42Z" fill="#1A1A1A"/><circle cx="23" cy="28" r="3" fill="#1A1A1A"/><circle cx="39" cy="28" r="3" fill="#1A1A1A"/><path d="M31 42V44M31 44C29.3 45.7 27.8 46 26.5 45M31 44C32.7 45.7 34.2 46 35.5 45" stroke-width="1.8" stroke-linecap="round" stroke="#1A1A1A"/>',
@@ -32,7 +31,8 @@ const ANIMALS = {
   Lizard: '<path d="M29.1 58C17.1 54.7 9.5 46 6.1 32C4.8 17.3 12.5 8.7 29.1 6C45.8 8.7 53.5 17.3 52.1 32C48.8 46 41.1 54.7 29.1 58Z" fill="#1A1A1A"/><circle cx="26" cy="12" r="1.5" fill="#FAFAFA"/><circle cx="31" cy="10.5" r="1.5" fill="#FAFAFA"/><circle cx="36" cy="12" r="1.5" fill="#FAFAFA"/><circle cx="28.5" cy="17" r="1.5" fill="#FAFAFA"/><circle cx="33.5" cy="17" r="1.5" fill="#FAFAFA"/><ellipse cx="17" cy="29.5" rx="6" ry="6.5" fill="#FAFAFA"/><ellipse cx="45" cy="29.5" rx="6" ry="6.5" fill="#FAFAFA"/><ellipse cx="17" cy="29.5" rx="1.5" ry="5.5" fill="#1A1A1A"/><ellipse cx="45" cy="29.5" rx="1.5" ry="5.5" fill="#1A1A1A"/><path d="M19 40C27 43.3 35 43.3 43 40" stroke-width="1.6" stroke-linecap="round" stroke="#FAFAFA"/>',
   Rock: '<path d="M5 43C2.3 33.7 5 26.3 13 21C18.3 13 25.7 10.3 35 13C45.7 14.3 51.7 20.3 53 31C55.7 40.3 52.3 46.3 43 49H15C9.7 49 6.3 47 5 43Z" fill="#1A1A1A"/><path d="M40 21C44 22.3 46.7 24.7 48 28" stroke-width="1.6" stroke-linecap="round" stroke="#FAFAFA"/><circle cx="24" cy="32" r="2" fill="#FAFAFA"/><circle cx="38" cy="32" r="2" fill="#FAFAFA"/><path d="M27 40H35" stroke-width="1.6" stroke-linecap="round" stroke="#FAFAFA"/>',
 };
-const animal = name => `<svg viewBox="0 0 62 62" width="100%" height="100%" fill="none" aria-hidden="true">${(ANIMALS[name] || ANIMALS.Panda)
+const HAPPY = {"Panda": "<circle cx=\"15.5\" cy=\"13.5\" r=\"8.5\" fill=\"#1A1A1A\"/><circle cx=\"46.5\" cy=\"13.5\" r=\"8.5\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"34\" rx=\"26\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"34\" rx=\"22.5\" ry=\"19.5\" fill=\"#FAFAFA\"/><ellipse cx=\"22\" cy=\"32\" rx=\"6\" ry=\"8\" transform=\"rotate(30 22 32)\" fill=\"#1A1A1A\"/><ellipse cx=\"40\" cy=\"32\" rx=\"6\" ry=\"8\" transform=\"rotate(-30 40 32)\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"42.75\" rx=\"4\" ry=\"2.75\" fill=\"#1A1A1A\"/><path d=\"M20 33C21.8 29 23.7 29 25.5 33\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M36.5 33C38.3 29 40.2 29 42 33\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M27 46.5C29.7 52.5 32.3 52.5 35 46.5Z\" fill=\"#1A1A1A\"/>", "Cheetah": "<circle cx=\"15.5\" cy=\"13.5\" r=\"6.5\" fill=\"#1A1A1A\"/><circle cx=\"46.5\" cy=\"13.5\" r=\"6.5\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"33\" rx=\"25\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"33\" rx=\"22\" ry=\"20\" fill=\"#FAFAFA\"/><circle cx=\"20.75\" cy=\"17.75\" r=\"1.75\" fill=\"#1A1A1A\"/><circle cx=\"27.5\" cy=\"15.5\" r=\"1.5\" fill=\"#1A1A1A\"/><circle cx=\"34.5\" cy=\"15.5\" r=\"1.5\" fill=\"#1A1A1A\"/><circle cx=\"41.75\" cy=\"17.75\" r=\"1.75\" fill=\"#1A1A1A\"/><circle cx=\"14.5\" cy=\"31.5\" r=\"1.5\" fill=\"#1A1A1A\"/><circle cx=\"47.5\" cy=\"31.5\" r=\"1.5\" fill=\"#1A1A1A\"/><path d=\"M22.9 31C21.9 36.3 22.7 41.3 25.4 46\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M38 31C39 36.3 38.2 41.3 35.5 46\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M27.5 38H34.5L31 42Z\" fill=\"#1A1A1A\"/><path d=\"M19.5 26.5C21.8 22.5 24.2 22.5 26.5 26.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M35.5 26.5C37.8 22.5 40.2 22.5 42.5 26.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M27 43C29.7 48.3 32.3 48.3 35 43Z\" fill=\"#1A1A1A\"/>", "Dog": "<path d=\"M15 11C7 12.3 3.4 19 4 31C4.7 37.7 7.4 40 12 38C14 30 16 22.3 18 15Z\" fill=\"#1A1A1A\"/><path d=\"M46 11C54 12.3 57.7 19 57 31C56.3 37.7 53.7 40 49 38C47 30 45 22.3 43 15Z\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"31\" rx=\"20\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"31\" rx=\"17\" ry=\"20\" fill=\"#FAFAFA\"/><ellipse cx=\"37.5\" cy=\"26\" rx=\"6.5\" ry=\"6\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"38.5\" rx=\"5\" ry=\"3.5\" fill=\"#1A1A1A\"/><path d=\"M20.5 25.5C22.5 21.5 24.5 21.5 26.5 25.5\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M34.5 25C36.5 21 38.5 21 40.5 25\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26 43C29.3 49.7 32.7 49.7 36 43Z\" fill=\"#1A1A1A\"/>", "Lizard": "<path d=\"M29.1 58C17.1 54.7 9.5 46 6.1 32C4.8 17.3 12.5 8.7 29.1 6C45.8 8.7 53.5 17.3 52.1 32C48.8 46 41.1 54.7 29.1 58Z\" fill=\"#1A1A1A\"/><circle cx=\"26\" cy=\"12\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"31\" cy=\"10.5\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"36\" cy=\"12\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"28.5\" cy=\"17\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"33.5\" cy=\"17\" r=\"1.5\" fill=\"#FAFAFA\"/><ellipse cx=\"17\" cy=\"29.5\" rx=\"6\" ry=\"6.5\" fill=\"#FAFAFA\"/><ellipse cx=\"45\" cy=\"29.5\" rx=\"6\" ry=\"6.5\" fill=\"#FAFAFA\"/><path d=\"M13.5 28.5C15.8 24.5 18.2 24.5 20.5 28.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M41.5 28.5C43.8 24.5 46.2 24.5 48.5 28.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M24 39C28.7 45 33.3 45 38 39Z\" fill=\"#FAFAFA\"/>", "Cat": "<path d=\"M9 30 12 5 27 16Z\" fill=\"#1A1A1A\"/><path d=\"M53 30 50 5 35 16Z\" fill=\"#1A1A1A\"/><path d=\"M13.5 21 15 11 22 16Z\" fill=\"#FAFAFA\"/><path d=\"M48.5 21 47 11 40 16Z\" fill=\"#FAFAFA\"/><ellipse cx=\"31\" cy=\"34\" rx=\"23\" ry=\"20\" fill=\"#1A1A1A\"/><path d=\"M28.5 37H33.5L31 40Z\" fill=\"#FAFAFA\"/><path d=\"M21 39 12 37M21 42 12 43M41 39 50 37M41 42 50 43\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M18 27.25C20.7 22.6 23.3 22.6 26 27.25\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M36 27.25C38.7 22.6 41.3 22.6 44 27.25\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M27 41C29.7 46.3 32.3 46.3 35 41Z\" fill=\"#FAFAFA\"/>", "Sloth": "<ellipse cx=\"31\" cy=\"32\" rx=\"24\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"33\" rx=\"19\" ry=\"17\" fill=\"#FAFAFA\"/><path d=\"M13.8 23.1C18.5 19.8 22.8 20.4 26.8 25.1C24.1 28.4 20.1 29.8 14.8 29.1C12.8 27.8 12.5 25.8 13.8 23.1Z\" fill=\"#1A1A1A\"/><path d=\"M47 23.1C42.3 19.8 38 20.4 34 25.1C36.7 28.4 40.7 29.8 46 29.1C48 27.8 48.3 25.8 47 23.1Z\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"37\" rx=\"4\" ry=\"3\" fill=\"#1A1A1A\"/><path d=\"M19.75 27.25C21.4 23.9 23.1 23.9 24.75 27.25\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M37.25 27.25C38.9 23.9 40.6 23.9 42.25 27.25\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26 41C29.3 47.7 32.7 47.7 36 41Z\" fill=\"#1A1A1A\"/>", "Turtle": "<path d=\"M2 46C3.3 23.3 13 11.3 31 10C49 11.3 58.7 23.3 60 46Z\" fill=\"#1A1A1A\"/><path d=\"M13 38 18 24M18 24 31 19M18 24 10 20M31 19 44 24M31 19V12M44 24 49 38M44 24 52 20\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><ellipse cx=\"31\" cy=\"42\" rx=\"16\" ry=\"14\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"42\" rx=\"13.5\" ry=\"11.5\" fill=\"none\" stroke-width=\"2.5\" stroke=\"#FAFAFA\"/><path d=\"M20.5 38C22.8 34 25.2 34 27.5 38\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M34.5 38C36.8 34 39.2 34 41.5 38\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26 47C29.3 52.3 32.7 52.3 36 47Z\" fill=\"#FAFAFA\"/>", "Rock": "<path d=\"M5 43C2.3 33.7 5 26.3 13 21C18.3 13 25.7 10.3 35 13C45.7 14.3 51.7 20.3 53 31C55.7 40.3 52.3 46.3 43 49H15C9.7 49 6.3 47 5 43Z\" fill=\"#1A1A1A\"/><path d=\"M40 21C44 22.3 46.7 24.7 48 28\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M21 31.5C23 27.5 25 27.5 27 31.5\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M35 31.5C37 27.5 39 27.5 41 31.5\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M27 39C29.7 44.3 32.3 44.3 35 39Z\" fill=\"#FAFAFA\"/>", "Snail": "<circle cx=\"31\" cy=\"23\" r=\"20\" fill=\"#1A1A1A\"/><path d=\"M31 23C33 23 34 22 34 20C34 17.3 32.7 16 30 16C26.7 16 25 17.7 25 21C25 25 27.3 27 32 27C36.7 27 39 24.7 39 20\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M24 33 19 24M38 33 43 24\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><circle cx=\"19\" cy=\"23\" r=\"2.5\" fill=\"#FAFAFA\"/><circle cx=\"43\" cy=\"23\" r=\"2.5\" fill=\"#FAFAFA\"/><ellipse cx=\"31\" cy=\"44\" rx=\"17\" ry=\"13\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"44\" rx=\"14.5\" ry=\"10.5\" fill=\"none\" stroke-width=\"2.5\" stroke=\"#FAFAFA\"/><path d=\"M20.5 40.5C22.8 36.5 25.2 36.5 27.5 40.5\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M34.5 40.5C36.8 36.5 39.2 36.5 41.5 40.5\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26.5 47C29.5 51.7 32.5 51.7 35.5 47Z\" fill=\"#FAFAFA\"/>"};
+const animal = (name, happy) => `<svg viewBox="0 0 62 62" width="100%" height="100%" fill="none" aria-hidden="true">${((happy ? HAPPY : ANIMALS)[name] || ANIMALS.Panda)
   .replace(/fill="#1A1A1A"/g, 'fill="currentColor"').replace(/stroke="#1A1A1A"/g, 'stroke="currentColor"')
   .replace(/fill="#FAFAFA"/g, 'style="fill:var(--bg)"').replace(/stroke="#FAFAFA"/g, 'style="stroke:var(--bg)"')}</svg>`;
 const ICON = {
@@ -46,48 +46,102 @@ const ICON = {
 const catIcon = c => `<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[c] || ''}</svg>`;
 
 /* ---------- tumbleweed animations ---------- */
+// A hand-scribbled tumbleweed: dozens of loose elliptical arcs and a few twigs, always the same (seeded).
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function bushPaths(seed = 7, stroke = 'currentColor') {
+  const r = rng(seed); let s = '';
+  const arc = (rx, ry, rot, a0, a1, w, o) => {
+    const P = a => { const c = Math.cos(a), si = Math.sin(a), cr = Math.cos(rot), sr = Math.sin(rot); const x = rx * c, y = ry * si; return [(x * cr - y * sr).toFixed(1), (x * sr + y * cr).toFixed(1)]; };
+    const [x0, y0] = P(a0), [x1, y1] = P(a1);
+    s += `<path d="M${x0} ${y0}A${rx.toFixed(1)} ${ry.toFixed(1)} ${(rot * 57.3).toFixed(0)} ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1} ${y1}" stroke="${stroke}" stroke-width="${w.toFixed(2)}" opacity="${o.toFixed(2)}"/>`;
+  };
+  for (let i = 0; i < 30; i++) { const a0 = r() * 6.28; arc(24 + r() * 22, 14 + r() * 28, r() * 3.14, a0, a0 + 2.6 + r() * 2.8, 1.1 + r() * 1.3, .55 + r() * .45); }
+  for (let i = 0; i < 12; i++) { const a0 = r() * 6.28; arc(7 + r() * 14, 6 + r() * 12, r() * 3.14, a0, a0 + 3 + r() * 2.5, 1 + r() * .9, .6 + r() * .4); }
+  for (let i = 0; i < 16; i++) { const a = r() * 6.28, R0 = 36 + r() * 8, L = 4 + r() * 7, b = a + (r() - .5) * .6;
+    s += `<path d="M${(Math.cos(a) * R0).toFixed(1)} ${(Math.sin(a) * R0).toFixed(1)}L${(Math.cos(b) * (R0 + L)).toFixed(1)} ${(Math.sin(b) * (R0 + L)).toFixed(1)}" stroke="${stroke}" stroke-width="1.2" opacity=".8"/>`; }
+  return `<g fill="none" stroke-linecap="round">${s}</g>`;
+}
+const BUSH = bushPaths(7);
+const WEED = (sw = 2.2) => `<svg viewBox="-50 -50 100 100" fill="none" aria-hidden="true" style="overflow:visible">${sw > 2.4 ? bushPaths(7).replace(/stroke-width="([\d.]+)"/g, (m, w) => `stroke-width="${(+w * 1.7).toFixed(2)}"`) : BUSH}</svg>`;
+
 let anims = [];
 function stopAnims() { anims.forEach(a => a.cancel()); anims = []; }
+const play = (el, kf, dur, extra = {}) => { const a = el.animate(kf, { duration: dur * 1000, iterations: Infinity, ...extra }); anims.push(a); return a; };
+
+// Rolls in from the left, three hops (slow rise, quick drop, a squash and a puff of dust on every landing), rolls out right.
 function playRoll(stage) {
-  stage.innerHTML = '<div class="shadow"></div><div class="mover">' + WEED(2.4) + '</div>';
-  const m = stage.querySelector('.mover'), sh = stage.querySelector('.shadow');
-  const k = stage.clientWidth / 334, T = 4.8;
-  // time, x, y (up = negative), easing into next key: slow rise, fast fall
-  const P = [[0, -90, 0, 'linear'], [.8, 20, 0, 'ease-in-out'], [1.4, 80, -72, 'ease-in'], [1.64, 140, 0, 'ease-in-out'], [2.14, 195, -54, 'ease-in'], [2.35, 245, 0, 'ease-in-out'], [2.77, 290, -38, 'ease-in'], [2.96, 330, 0, 'linear'], [3.6, 430, 0, 'linear'], [T, 430, 0, 'linear']];
-  anims.push(m.animate(P.map(([t, x, y, e]) => ({ offset: t / T, transform: `translate(${x * k}px,${y}px) rotate(${x * 1.6}deg)`, easing: e })), { duration: T * 1000, iterations: Infinity }));
-  anims.push(sh.animate(P.map(([t, x, y, e]) => ({ offset: t / T, transform: `translateX(${x * k + 6}px) scaleX(${1 + y / 150})`, opacity: .14 * (1 + y / 110), easing: e })), { duration: T * 1000, iterations: Infinity }));
-}
-function playFire(stage) {
-  const F = 'M12 0C14 8 24 14 24 24C24 31 18.6 36 12 36C5.4 36 0 31 0 24C0 14 10 8 12 0Z';
-  const fl = [['C', 167, 76, 124], ['L', 141, 48, 76], ['R', 193, 44, 66]];
-  const layers = [['#C98F80', 1], ['#F3AC86', .66], ['#FBF3DC', .34]];
-  let flames = '';
-  for (const [c, f] of layers) for (const [n, cx, w, h] of fl) {
-    const W = w * f, H = h * f;
-    flames += `<g transform="translate(${cx - W / 2} ${150 - H}) scale(${W / 24} ${H / 36})"><path class="fl fl-${n}" d="${F}" fill="${c}"/></g>`;
+  stopAnims();
+  const W = stage.clientWidth, H = stage.clientHeight, S = 84, ground = H - 26, R = S / 2;
+  stage.innerHTML = `<div class="ground"></div><div class="shadow"></div>${[0, 1, 2].map(i => `<div class="dust d${i}"><i></i><i></i><i></i></div>`).join('')}<div class="mover"><div class="squash"><svg viewBox="-50 -50 100 100" style="overflow:visible">${BUSH}</svg></div></div>`;
+  const m = stage.querySelector('.mover'), sq = stage.querySelector('.squash'), sh = stage.querySelector('.shadow');
+  const T = 5.4;
+  // waypoints: [time, x as share of width (or px off-screen), hop height]
+  const X = v => typeof v === 'string' ? (v === 'in' ? -S - 20 : W + 20) : v * (W - S);
+  const seg = [[0, 'in', 0], [1.0, .1, 0], [1.6, .32, 74], [1.92, .42, 0], [2.42, .58, 54], [2.66, .66, 0], [3.04, .79, 34], [3.22, .85, 0], [4.1, 'out', 0], [T, 'out', 0]];
+  const hops = [[1.0, 1.6, 1.92, 74], [1.92, 2.42, 2.66, 54], [2.66, 3.04, 3.22, 34]];
+  const landings = hops.map(h => h[2]);
+  const xAt = t => { for (let i = 1; i < seg.length; i++) if (t <= seg[i][0]) { const [t0, a] = seg[i - 1], [t1, b] = seg[i]; const u = (t - t0) / (t1 - t0 || 1); return X(a) + (X(b) - X(a)) * u; } return X('out'); };
+  const yAt = t => { for (const [t0, tp, t1, h] of hops) { if (t >= t0 && t <= tp) return -h * Math.sin((t - t0) / (tp - t0) * Math.PI / 2); if (t > tp && t <= t1) return -h * Math.cos((t - tp) / (t1 - tp) * Math.PI / 2); } return 0; };
+  const kf = [], ks = [], kq = [];
+  for (let i = 0, n = Math.round(T * 60); i <= n; i++) {
+    const t = i / 60, x = xAt(t), y = yAt(t), rot = x / R * 57.3;
+    kf.push({ offset: i / n, transform: `translate(${x.toFixed(1)}px,${(ground - S + y).toFixed(1)}px) rotate(${rot.toFixed(1)}deg)` });
+    const lift = Math.min(1, -y / 90);
+    ks.push({ offset: i / n, transform: `translate(${(x + S / 2 - 30).toFixed(1)}px,${ground - 3}px) scaleX(${(1 - lift * .5).toFixed(3)})`, opacity: (.16 * (1 - lift * .7)).toFixed(3) });
+    let s = 1; for (const L of landings) { const d = t - L; if (d >= 0 && d < .22) s = 1 - .14 * Math.sin(d / .22 * Math.PI); }
+    kq.push({ offset: i / n, transform: `scale(${(2 - s).toFixed(3)},${s.toFixed(3)})` });
   }
-  stage.innerHTML = `<svg viewBox="0 0 334 170" preserveAspectRatio="xMidYMax meet" style="position:absolute;inset:0;overflow:visible">
-    <ellipse cx="167" cy="150" rx="44" ry="3" fill="#3A2E2B" opacity=".12"/>
-    <g class="ash"><path d="M119 151C125 139 139 129 167 129C195 129 209 139 215 151Z" fill="#6E6460"/><path d="M147 146C150 140 158 136 167 136C176 136 184 140 187 146Z" fill="#A39A93"/></g>
-    ${flames}
-    <g class="weed" style="color:#3A2E2B"><svg x="125" y="66" width="84" height="84" viewBox="0 0 48 48" fill="none">${WEED(2).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg></g>
-    <g class="emb"><circle cx="152" cy="141" r="2.6" fill="#F3AC86"/><circle cx="173" cy="137" r="2.6" fill="#F3AC86"/><circle cx="187" cy="144" r="2.6" fill="#F3AC86"/></g>
-  </svg>`;
-  const T = 5.8, o = t => t / T, opt = { duration: T * 1000, iterations: Infinity };
-  const css = el => { el.style.transformBox = 'fill-box'; el.style.transformOrigin = '50% 100%'; };
-  const mul = { C: [1, 1], L: [1.08, .9], R: [.92, 1.12] };
-  stage.querySelectorAll('.fl').forEach(p => {
-    css(p); const [a, b] = mul[p.classList[1].slice(3)];
-    const K = [[0, 0, 0, 'linear'], [.6, 0, 0, 'ease-in-out'], [1.6, .5, .42, 'ease-in-out'], [2.4, 1, 1, 'ease-in-out'], [2.7, .92 * a, 1.12 * b, 'ease-in-out'], [3, 1.04, .94, 'ease-in-out'], [3.3, .95 * b, 1.08 * a, 'ease-in'], [3.55, .42, .3, 'ease-in'], [3.8, 0, 0, 'linear'], [T, 0, 0, 'linear']];
-    anims.push(p.animate(K.map(([t, x, y, e]) => ({ offset: o(t), transform: `scale(${x},${y})`, easing: e })), opt));
+  play(m, kf, T); play(sh, ks, T); play(sq, kq, T);
+  stage.querySelectorAll('.dust').forEach((d, k) => {
+    const L = landings[k], x = xAt(L) + S / 2;
+    d.style.left = x + 'px'; d.style.top = ground + 'px';
+    d.querySelectorAll('i').forEach((p, j) => {
+      const dx = (j - 1) * 22, o = L / T;
+      play(p, [{ offset: 0, opacity: 0, transform: 'translate(0,0) scale(.3)' }, { offset: o, opacity: 0, transform: 'translate(0,0) scale(.3)' }, { offset: o + .015, opacity: .5, transform: `translate(${dx * .4}px,-4px) scale(.7)` }, { offset: Math.min(.99, o + .12), opacity: 0, transform: `translate(${dx}px,-14px) scale(1.5)` }, { offset: 1, opacity: 0, transform: `translate(${dx}px,-14px) scale(1.5)` }], T);
+    });
   });
-  const w = stage.querySelector('.weed');
-  anims.push(w.animate([{ offset: 0, opacity: 1, transform: 'none' }, { offset: o(3.3), opacity: 1, transform: 'none', easing: 'ease-in' }, { offset: o(3.55), opacity: .3, transform: 'translateY(8px)' }, { offset: o(3.8), opacity: 0, transform: 'translateY(16px)' }, { offset: o(5.1), opacity: 0, transform: 'translateY(16px)', easing: 'ease-in-out' }, { offset: 1, opacity: 1, transform: 'none' }], opt));
-  const ash = stage.querySelector('.ash'); css(ash);
-  anims.push(ash.animate([{ offset: 0, transform: 'scale(0)' }, { offset: o(3.3), transform: 'scale(0)', easing: 'ease-in' }, { offset: o(3.55), transform: 'scale(.6)' }, { offset: o(3.8), transform: 'scale(1)' }, { offset: o(5.1), transform: 'scale(1)', easing: 'ease-in-out' }, { offset: 1, transform: 'scale(0)' }], opt));
-  const em = stage.querySelector('.emb');
-  anims.push(em.animate([{ offset: 0, opacity: 0 }, { offset: o(3.75), opacity: 0 }, { offset: o(3.9), opacity: 1 }, { offset: o(4.3), opacity: .4 }, { offset: o(4.7), opacity: 1 }, { offset: o(5.1), opacity: 0 }, { offset: 1, opacity: 0 }], opt));
 }
+
+// Stands still, catches fire slowly, blazes, burns out fast, leaves a pile of glowing ash with smoke, then starts over.
+function playFire(stage) {
+  stopAnims();
+  const T = 7.2, o = t => +(t / T).toFixed(4);
+  const tongues = [[0, 0, 1.0, 1.0], [-22, 6, .72, .66], [22, 6, .7, .74], [-11, 2, .82, .84], [12, 3, .8, .9]];
+  const F = 'M12 0C14 6 18 9 21 14C24 19 25 24 24 29C23 35 18 39 12 39C6 39 1 35 0 29C-1 24 0 19 3 14C6 9 10 6 12 0Z';
+  const layer = (col, f) => tongues.map(([dx, dy, sw, sh], i) => { const w = 70 * sw * f, h = 120 * sh * f; return `<g transform="translate(${(dx - w / 2).toFixed(1)} ${(dy - h).toFixed(1)}) scale(${(w / 24).toFixed(3)} ${(h / 39).toFixed(3)})"><path class="tg t${i}" d="${F}" fill="${col}"/></g>`; }).join('');
+  stage.innerHTML = `<svg viewBox="-170 -175 340 200" preserveAspectRatio="xMidYMax meet" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
+    <defs><radialGradient id="glow"><stop offset="0" stop-color="#F3AC86" stop-opacity=".75"/><stop offset="1" stop-color="#F3AC86" stop-opacity="0"/></radialGradient></defs>
+    <ellipse class="glow" cx="0" cy="-40" rx="120" ry="95" fill="url(#glow)"/>
+    <ellipse cx="0" cy="2" rx="62" ry="5" fill="#3A2E2B" opacity=".12"/>
+    <g class="smoke" style="filter:blur(4px)">${[0, 1, 2, 3, 4, 5].map(i => `<circle class="sm s${i}" cx="${(i % 3 - 1) * 12}" cy="-30" r="12" fill="#8B807A"/>`).join('')}</g>
+    <g class="ash"><path d="M-62 2C-52 -14 -28 -24 0 -24C28 -24 52 -14 62 2Z" fill="#6E6460"/><path d="M-34 -6C-26 -16 -12 -20 0 -20C14 -20 26 -16 34 -6C22 -9 -22 -9 -34 -6Z" fill="#A39A93"/>
+      ${[[-30, -4], [-8, -12], [14, -8], [32, -3], [2, -2]].map(([x, y], i) => `<circle class="coal c${i}" cx="${x}" cy="${y}" r="3.2" fill="#F3AC86"/>`).join('')}</g>
+    <g class="bush" style="color:#3A2E2B"><g transform="translate(0 -52) scale(1.04)">${BUSH}<g class="burn" opacity="0">${bushPaths(7, '#E8916A')}</g></g></g>
+    <g class="flames"><g class="fl">${layer('#E8916A', 1)}${layer('#F3AC86', .7)}${layer('#FFF1DA', .38)}</g></g>
+    <g class="embers">${Array.from({ length: 12 }, (_, i) => `<circle class="em e${i}" cx="${((i * 37) % 80) - 40}" cy="-40" r="${1.6 + (i % 3) * .6}" fill="#F3AC86"/>`).join('')}</g>
+  </svg>`;
+  const $s = q => stage.querySelector(q), $$s = q => [...stage.querySelectorAll(q)];
+  const origin = el => { el.style.transformBox = 'fill-box'; el.style.transformOrigin = '50% 100%'; };
+  // master envelope of the fire
+  const fl = $s('.flames'); origin(fl);
+  play(fl, [{ offset: 0, transform: 'scale(0)' }, { offset: o(.8), transform: 'scale(0)', easing: 'ease-in' }, { offset: o(1.7), transform: 'scale(.35,.3)', easing: 'ease-in-out' }, { offset: o(2.6), transform: 'scale(1)' }, { offset: o(3.9), transform: 'scale(1.04,1.08)', easing: 'ease-in' }, { offset: o(4.25), transform: 'scale(.3,.18)', easing: 'ease-in' }, { offset: o(4.45), transform: 'scale(0)' }, { offset: 1, transform: 'scale(0)' }], T);
+  // each tongue flickers on its own rhythm
+  $$s('.tg').forEach((p, i) => { origin(p); const d = .34 + (i % 5) * .07; play(p, [{ transform: 'scale(1,1) skewX(0deg)' }, { transform: `scale(.9,1.14) skewX(${i % 2 ? 5 : -5}deg)` }, { transform: 'scale(1.06,.92) skewX(0deg)' }, { transform: `scale(.95,1.08) skewX(${i % 2 ? -4 : 4}deg)` }, { transform: 'scale(1,1) skewX(0deg)' }], d, { easing: 'ease-in-out', delay: -i * 90 }); });
+  const glow = $s('.glow'); origin(glow);
+  play(glow, [{ offset: 0, opacity: 0 }, { offset: o(1), opacity: 0 }, { offset: o(2.6), opacity: 1 }, { offset: o(3.0), opacity: .8 }, { offset: o(3.4), opacity: 1 }, { offset: o(3.9), opacity: .9 }, { offset: o(4.4), opacity: .15 }, { offset: o(6.2), opacity: .1 }, { offset: o(6.8), opacity: 0 }, { offset: 1, opacity: 0 }], T);
+  play($s('.burn'), [{ offset: 0, opacity: 0 }, { offset: o(1.3), opacity: 0 }, { offset: o(2.8), opacity: .9 }, { offset: o(3.9), opacity: 1 }, { offset: 1, opacity: 1 }], T);
+  const bush = $s('.bush'); origin(bush);
+  play(bush, [{ offset: 0, opacity: 1, transform: 'none' }, { offset: o(3.85), opacity: 1, transform: 'none', easing: 'ease-in' }, { offset: o(4.3), opacity: .2, transform: 'scale(1.05,.45)' }, { offset: o(4.5), opacity: 0, transform: 'scale(1.1,.2)' }, { offset: o(6.7), opacity: 0, transform: 'scale(1.1,.2)', easing: 'ease-out' }, { offset: 1, opacity: 1, transform: 'none' }], T);
+  const ash = $s('.ash'); origin(ash);
+  play(ash, [{ offset: 0, opacity: 0, transform: 'scale(.2,0)' }, { offset: o(3.9), opacity: 0, transform: 'scale(.2,0)', easing: 'ease-out' }, { offset: o(4.5), opacity: 1, transform: 'scale(1)' }, { offset: o(6.5), opacity: 1, transform: 'scale(1)', easing: 'ease-in' }, { offset: o(7), opacity: 0, transform: 'scale(.6,.2)' }, { offset: 1, opacity: 0, transform: 'scale(.2,0)' }], T);
+  $$s('.coal').forEach((c, i) => play(c, [{ opacity: .25 }, { opacity: 1 }, { opacity: .35 }], .9 + i * .23, { easing: 'ease-in-out', delay: -i * 170 }));
+  // embers and smoke only while it burns / right after
+  const emb = $s('.embers'); play(emb, [{ offset: 0, opacity: 0 }, { offset: o(1.9), opacity: 0 }, { offset: o(2.4), opacity: 1 }, { offset: o(4.3), opacity: 1 }, { offset: o(4.6), opacity: 0 }, { offset: 1, opacity: 0 }], T);
+  $$s('.em').forEach((e, i) => { const d = 1.1 + (i % 4) * .25, dx = ((i * 53) % 50) - 25; play(e, [{ transform: 'translate(0,0)', opacity: 0 }, { offset: .15, opacity: 1 }, { transform: `translate(${dx}px,-${80 + (i % 5) * 14}px)`, opacity: 0 }], d, { delay: -i * 160, easing: 'ease-out' }); });
+  const smoke = $s('.smoke'); play(smoke, [{ offset: 0, opacity: 0 }, { offset: o(2.2), opacity: 0 }, { offset: o(3.2), opacity: .25 }, { offset: o(4.4), opacity: .55 }, { offset: o(6.4), opacity: .3 }, { offset: o(7), opacity: 0 }, { offset: 1, opacity: 0 }], T);
+  $$s('.sm').forEach((s, i) => { origin(s); const d = 2.2 + (i % 3) * .5, dx = (i % 2 ? 1 : -1) * (10 + i * 4); play(s, [{ transform: 'translate(0,0) scale(.4)', opacity: 0 }, { offset: .2, opacity: .7 }, { transform: `translate(${dx}px,-110px) scale(2.2)`, opacity: 0 }], d, { delay: -i * 420, easing: 'ease-out' }); });
+}
+
 /* ---------- storage ---------- */
 const KEY = 'tumbleweed.site.v1';
 let MEM = null;
@@ -103,7 +157,7 @@ function seed() {
   });
   return { v: 1, nick: 'Everyman', animal: 'Panda', since: addDays(D.H[0][0], shift), posts, coins: 1, coinDay: null, level: 0, praised: {}, hidden: {}, streakShown: null, checkin: null, banner: true, praiseTotal: 132 };
 }
-let S = load() || seed(); save();
+let S = load() || seed(); S.seen = S.seen || {}; save();
 
 /* ---------- helpers ---------- */
 const byDate = () => { const m = {}; for (const p of S.posts) (m[p.date] = m[p.date] || []).push(p); return m; };
@@ -159,7 +213,6 @@ document.addEventListener('click', e => {
 const R = {};
 let draft = { title: '', body: '', cat: null };
 
-R.checkin = () => { S.checkin = today(); save(); };
 
 // 06 write a mellow
 $('#prompts').innerHTML = D.PROMPTS.map((p, i) => `<button class="prompt" data-p="${i}">${esc(p)}</button>`).join('');
@@ -288,35 +341,46 @@ function renderCal() {
   $('#months').innerHTML = html;
   $('#months').scrollTop = 0;
 }
-function closeDay() { $('#dsheet').classList.remove('on'); }
-let minePost = null;
-$('#dsheet').addEventListener('click', e => {
-  const b = e.target.closest('[data-mine]');
-  if (b) { minePost = S.posts.find(p => p.id === b.dataset.mine); closeDay(); if (minePost) go('mine'); return; }
-  if (e.target.id === 'dsheet' || e.target.closest('[data-xday]')) closeDay();
-});
+function closeDay() { $('#dsheet').classList.remove('on'); $('#dsheet-in').classList.remove('exp'); }
+$('#dsheet').addEventListener('click', e => { if (e.target.id === 'dsheet') closeDay(); });
 $('#months').addEventListener('click', e => {
   const b = e.target.closest('button.day'); if (!b) return;
   const d = b.dataset.d, ps = byDate()[d] || [];
   const ms = ps.filter(p => p.kind === 'm'), bs = ps.filter(p => p.kind === 'b');
   const when = longDay(d) + (d === today() ? ' · today' : '');
-  let h = `<div class="grab"></div><button class="x" data-xday aria-label="Close">×</button>`;
+  let h = `<div class="grab" aria-hidden="true"></div>`;
   if (ms.length) {
     const p = ms[ms.length - 1];
-    h += `<div class="drow"><span>${esc(when)}</span><span class="chip">Mellow</span></div><h3>${esc(p.title)}</h3><p class="ex">${esc(p.body)}</p><p class="t">${p.date === today() ? 'Just rolled in · ' : ''}${esc(p.time || '')}</p>`;
+    h += `<div class="drow"><span>${esc(when)}</span><span class="chip">Mellow</span></div><h3>${esc(p.title)}</h3><div class="body"><p class="ex">${esc(p.body)}</p></div><p class="t">${p.date === today() ? 'Just rolled in · ' : ''}${esc(p.time || '')}</p>`;
     h += bs.map(x => `<div class="brow"><span class="chip b">Bummer</span><span>${esc(x.title)}</span></div>`).join('');
-    h += `<button class="btn" data-mine="${p.id}">Take a peek <span aria-hidden="true">→</span></button>`;
+    h += `<p class="hint">Slide it up for the whole thing, man.</p>`;
   } else {
     h += `<div class="drow"><span>${esc(when)}</span><span class="chip b">Bummer</span></div>` + bs.map(x => `<h3>${esc(x.title)}</h3>`).join('') + `<p class="t" style="font-size:14px;margin-top:2px">Let it roll away, man.</p>`;
   }
-  $('#dsheet-in').innerHTML = h; $('#dsheet').classList.add('on'); $('#toast').classList.remove('on');
+  const sh = $('#dsheet-in'); sh.innerHTML = h; sh.classList.remove('exp'); sh.dataset.mellow = ms.length ? '1' : '';
+  $('#dsheet').classList.add('on'); $('#toast').classList.remove('on');
 });
-R.mine = () => {
-  const p = minePost; if (!p) return;
-  $('#mine-h').textContent = shortDay(p.date) + (p.date === today() ? ' · today' : '');
-  $('#mine').innerHTML = `<div style="display:flex;align-items:center;gap:10px;margin-top:8px"><span class="chip">Mellow</span><span class="small">${esc(p.time || '')}</span></div>
-    <h2 style="font-size:clamp(22px,6.6vw,26px);line-height:1.2;margin:12px 0 0">${esc(p.title)}</h2><div class="note">${esc(p.body)}</div>`;
-};
+// drag the sheet: up opens the whole text (mellows only), down folds it back or closes it
+{
+  const sh = $('#dsheet-in'); let y0 = null, dy = 0, fromBody = false;
+  sh.addEventListener('pointerdown', e => {
+    const body = sh.querySelector('.body');
+    fromBody = sh.classList.contains('exp') && body && body.contains(e.target) && body.scrollTop > 0;
+    if (fromBody) return;
+    e.preventDefault(); y0 = e.clientY; dy = 0; sh.classList.add('drag'); try { sh.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  sh.addEventListener('pointermove', e => {
+    if (y0 === null) return; dy = e.clientY - y0;
+    const up = dy < 0 && !sh.classList.contains('exp') && sh.dataset.mellow;
+    sh.style.transform = dy > 0 ? `translateY(${dy}px)` : up ? `translateY(${dy * .35}px)` : '';
+  });
+  const end = () => {
+    if (y0 === null) return; y0 = null; sh.classList.remove('drag'); sh.style.transform = '';
+    if (dy < -40 && sh.dataset.mellow) sh.classList.add('exp');
+    else if (dy > 60) { if (sh.classList.contains('exp')) { sh.classList.remove('exp'); sh.querySelector('.body').scrollTop = 0; } else closeDay(); }
+  };
+  sh.addEventListener('pointerup', end); sh.addEventListener('pointercancel', end);
+}
 function closeCompose() { $('#compose').classList.remove('on'); }
 $('#plus').onclick = () => $('#compose').classList.toggle('on');
 $('#coin-btn').onclick = e => popover(`<b>The coin thing</b>${COIN_TEXT}`, $('#coin-btn'));
@@ -340,20 +404,20 @@ $('#banner-x').onclick = e => { e.stopPropagation(); S.banner = false; save(); $
 $('#cat-rows').addEventListener('click', e => { const r = e.target.closest('[data-cat]'); if (r) { listCat = r.dataset.cat; go('list'); } });
 
 let listCat = 'Friendship', openPost = null, sentT = null;
-const feedFor = cat => D.FEED.filter(p => p.cat === cat && !S.hidden[p.id]);
+const feedFor = cat => D.FEED.filter(p => p.cat === cat);
 R.list = () => {
   $('#list-h').textContent = listCat;
-  const all = feedFor(listCat), open = 3 + 3 * S.level;
-  const vis = all.slice(0, open), locked = all.slice(open, open + 3);
-  if (!vis.length) {
+  const all = feedFor(listCat), open = S.level > 0 ? all.length : 3;
+  const vis = all.slice(0, open).filter(p => !S.hidden[p.id]), locked = all.slice(open);
+  if (!vis.length && !locked.length) {
     $('#list').innerHTML = `<div class="empty"><div style="width:84px;height:84px;margin:0 auto 14px">${animal('Snail')}</div><h3 style="margin:0 0 6px;font-size:22px">Huh. Nothing here, man.</h3><p class="small" style="margin:0 auto;max-width:280px">No mellows left in here. Nothing to scroll, nothing to catch up on. Just take it easy.</p></div>`;
     return;
   }
-  const li = p => `<button class="pli" data-post="${p.id}"><span class="av">${animal(p.animal)}</span><span><b>${esc(p.title)}</b><p>${esc(p.body)}</p></span><span class="chev">›</span></button>`;
-  $('#list').innerHTML = vis.map(li).join('') + (locked.length ? `<div class="locked">${locked.map(li).join('')}<button class="unlock" id="unlock"><i></i><span><b>Open up three more mellows</b><span>One coin, fresh stuff everywhere</span></span></button></div>` : '');
+  const li = (p, lock) => `<button class="pli${!lock && S.seen[p.id] ? ' seen' : ''}" data-post="${p.id}"${lock ? ' tabindex="-1" aria-hidden="true"' : ''}><span class="av">${animal(p.animal, !lock && S.praised[p.id])}</span><span><b>${esc(p.title)}</b><p>${esc(p.body)}</p></span><span class="chev">›</span></button>`;
+  $('#list').innerHTML = vis.map(p => li(p)).join('') + (locked.length ? `<div class="locked">${locked.map(p => li(p, true)).join('')}<button class="unlock" id="unlock"><i></i><span><b>Open up three more mellows</b><span>One coin, fresh stuff everywhere</span></span></button></div>` : '');
   const u = $('#unlock'); if (u) u.onclick = () => {
     if (!S.coins) { popover(`<b>No coins yet, man. No sweat.</b>${COIN_TEXT}`); return; }
-    S.coins--; S.level++; save(); R.list(); toast('Fresh stuff everywhere, man.');
+    S.coins--; S.level = 1; save(); R.list(); toast('Fresh stuff everywhere, man.');
   };
 };
 $('#list').addEventListener('click', e => { const b = e.target.closest('[data-post]'); if (!b) return; openPost = D.FEED.find(p => p.id === b.dataset.post); if (openPost) go('post'); });
@@ -361,10 +425,16 @@ $('#list').addEventListener('click', e => { const b = e.target.closest('[data-po
 /* ---------- 20.x Post ---------- */
 R.post = () => {
   const p = openPost; if (!p) return;
+  S.seen[p.id] = true; save();
   const on = !!S.praised[p.id];
-  $('#post').innerHTML = `<article class="post"><h2>${esc(p.title)}</h2><p>${esc(p.body)}</p></article><button class="btn${on ? ' pressed' : ''}" id="praise" aria-pressed="${on}" style="width:100%;margin-top:16px">Right on!</button>`;
+  $('#post').innerHTML = `<article class="post"><h2>${esc(p.title)}</h2><p>${esc(p.body)}</p></article><button class="btn${on ? ' pressed' : ''}" id="praise" aria-pressed="${on}" style="width:100%;margin:22px 0 8px">Right on!</button>`;
   $('#post').scrollTop = 0;
-  $('#praise').onclick = () => { S.praised[p.id] = !S.praised[p.id]; save(); const b = $('#praise'); b.classList.toggle('pressed', !!S.praised[p.id]); b.setAttribute('aria-pressed', !!S.praised[p.id]); };
+  $('#praise').onclick = () => {
+    const b = $('#praise');
+    if (S.praised[p.id]) { delete S.praised[p.id]; save(); b.classList.remove('pressed'); b.setAttribute('aria-pressed', false); return; }
+    S.praised[p.id] = true; save(); b.classList.add('pressed'); b.setAttribute('aria-pressed', true);
+    setTimeout(() => { if (cur === 'post') back(); }, 450);
+  };
 };
 const WARN = '<svg width="20" height="18" viewBox="0 0 22 20" aria-hidden="true"><path d="M11 1.5 21 18.5H1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 7.5v5M11 15v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const STOP = '<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 6v6.5M11 15.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -389,8 +459,32 @@ $('#app').addEventListener('click', e => {
 /* ---------- start ---------- */
 TWKeyboard.mount($('#kbdock'));
 $$('.weed-ic').forEach(i => i.innerHTML = WEED(2.6));
+$$('.weed-logo').forEach(i => i.innerHTML = WEED(2));
 $('#nav-ani').innerHTML = animal(S.animal);
-show(S.checkin === today() ? 'you' : 'checkin');
+S.opens = (S.opens || 0) + 1; save();
+show(S.opens % 2 === 1 ? 'checkin' : 'you'); // the question shows up every other time the app opens
+// Phone back button / gesture stays inside the app, like a native one (matters most when launched from the home screen).
+const anyOverlay = () => {
+  if ($('#dsheet').classList.contains('on')) { closeDay(); return true; }
+  if ($('#popw').classList.contains('on')) { $('#popw').classList.remove('on'); return true; }
+  if ($('#menu')) { closeMenu(); return true; }
+  if ($('#compose').classList.contains('on')) { closeCompose(); return true; }
+  return false;
+};
+try { history.replaceState({ tw: 0 }, ''); history.pushState({ tw: 1 }, ''); } catch (e) {}
+addEventListener('popstate', e => {
+  if (e.state && e.state.tw === 1) return;
+  if (anyOverlay()) {}
+  else if (stack.length) back();
+  else { history.back(); return; }
+  try { history.pushState({ tw: 1 }, ''); } catch (er) {}
+});
+// Coming back to the app after a while counts as opening it again (home-screen apps often stay in memory).
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (hiddenAt && Date.now() - hiddenAt > 30000) { S.opens = (S.opens || 0) + 1; save(); go(S.opens % 2 === 1 ? 'checkin' : 'you', { reset: true }); }
+});
 addEventListener('resize', () => { if (KB[cur]) $('#app').style.setProperty('--kbh', $('#kbdock').offsetHeight + 'px'); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }
 }
