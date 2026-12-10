@@ -70,14 +70,15 @@ function stopAnims() { anims.forEach(a => a.cancel()); anims = []; }
 const play = (el, kf, dur, extra = {}) => { const a = el.animate(kf, { duration: dur * 1000, iterations: Infinity, ...extra }); anims.push(a); return a; };
 
 // Rolls in from the left, three hops (slow rise, quick drop, a squash and a puff of dust on every landing), rolls out right.
-function playRoll(stage) {
+function playRoll(stage, whole) { // whole: never leaves the screen, so it is never cut
   stopAnims();
   const W = stage.clientWidth, H = stage.clientHeight, S = 84, ground = H - 26, R = S / 2;
   stage.innerHTML = `<div class="ground"></div><div class="shadow"></div>${[0, 1, 2].map(i => `<div class="dust d${i}"><i></i><i></i><i></i></div>`).join('')}<div class="mover"><div class="squash"><svg viewBox="-50 -50 100 100" style="overflow:visible">${BUSH}</svg></div></div>`;
   const m = stage.querySelector('.mover'), sq = stage.querySelector('.squash'), sh = stage.querySelector('.shadow');
   const T = 5.4;
   // waypoints: [time, x as share of width (or px off-screen), hop height]
-  const X = v => typeof v === 'string' ? (v === 'in' ? -S - 20 : W + 20) : v * (W - S);
+  const P = 24;
+  const X = v => whole ? P + (v === 'in' ? 0 : v === 'out' ? 1 : v) * (W - S - 2 * P) : typeof v === 'string' ? (v === 'in' ? -S - 20 : W + 20) : v * (W - S);
   const seg = [[0, 'in', 0], [1.0, .1, 0], [1.6, .32, 74], [1.92, .42, 0], [2.42, .58, 54], [2.66, .66, 0], [3.04, .79, 34], [3.22, .85, 0], [4.1, 'out', 0], [T, 'out', 0]];
   const hops = [[1.0, 1.6, 1.92, 74], [1.92, 2.42, 2.66, 54], [2.66, 3.04, 3.22, 34]];
   const landings = hops.map(h => h[2]);
@@ -93,6 +94,7 @@ function playRoll(stage) {
     kq.push({ offset: i / n, transform: `scale(${(2 - s).toFixed(3)},${s.toFixed(3)})` });
   }
   play(m, kf, T); play(sh, ks, T); play(sq, kq, T);
+  if (whole) play(m, [{ offset: 0, opacity: 0 }, { offset: .07, opacity: 1 }, { offset: .9, opacity: 1 }, { offset: 1, opacity: 0 }], T);
   stage.querySelectorAll('.dust').forEach((d, k) => {
     const L = landings[k], x = xAt(L) + S / 2;
     d.style.left = x + 'px'; d.style.top = ground + 'px';
@@ -253,34 +255,57 @@ R.category = isBack => { if (!isBack) { $$('.cat-opt').forEach(x => x.classList.
 $('#cat-go').onclick = () => post({ kind: 'm', title: draft.title, body: draft.body, cat: draft.cat });
 
 // record a bummer (the audio is never kept); the title lives on the same screen and is optional
-let rec = null, recTimer = null, recorded = false, ringA = null;
+let rec = null, recTimer = null, recorded = false, tint = [], audio = null, waveF = 0;
+// three waves (each repeats every 400 units, so they can drift forever)
+$('#waves').innerHTML = '<svg viewBox="0 0 800 64" preserveAspectRatio="none">' + [[100, 0, 26], [80, 30, 20], [200, 70, 28]].map(([len, off, hgt]) => { let d = ''; for (let x = 0; x <= 1200; x += 5) d += (x ? 'L' : 'M') + x + ' ' + (32 + hgt * Math.sin((x + off) / len * 2 * Math.PI)).toFixed(1); return `<path d="${d}"/>`; }).join('') + '</svg>';
+const amp = v => $('#waves').style.setProperty('--amp', v);
+// the waves follow your voice (gentle default if there is no microphone)
+function listen(stream) {
+  amp(.55);
+  try {
+    audio = new (window.AudioContext || window.webkitAudioContext)();
+    const an = audio.createAnalyser(); an.fftSize = 512; audio.createMediaStreamSource(stream).connect(an);
+    const buf = new Uint8Array(an.fftSize);
+    const tick = () => { an.getByteTimeDomainData(buf); let s = 0; for (const v of buf) s += (v - 128) ** 2; amp(Math.min(1, .25 + Math.sqrt(s / buf.length) / 28).toFixed(2)); waveF = requestAnimationFrame(tick); };
+    tick();
+  } catch (e) {}
+}
+function hush() { cancelAnimationFrame(waveF); audio?.close().catch(() => {}); audio = null; amp(.18); }
+const untint = () => { tint.forEach(a => a.cancel()); tint = []; };
 const MAX_MS = 180000;
 function recUI(on) {
   $('#rec').classList.toggle('on', on);
-  $('#rec-label').textContent = on ? 'Listening… tap to stop' : recorded ? 'Got it. Tap to redo' : 'Tap to record';
+  $('#rec-label').textContent = on ? 'Listening… tap to stop' : recorded ? 'Got it.' : 'Tap when you’re ready';
+  $('#rec-btn').textContent = recorded ? 'Redo' : 'Start';
   $('#rec-btn').setAttribute('aria-label', on ? 'Stop' : 'Record');
   $('#b-go').disabled = on || !recorded;
 }
 const bLabel = () => { $('#b-go').textContent = $('#b-title').value.trim() ? 'Post' : 'Post without a title'; };
 $('#b-title').addEventListener('input', bLabel);
-R.record = isBack => { stopRec(true); recorded = false; ringA?.cancel(); $('#b-title').value = ''; bLabel(); recUI(false); };
+R.record = isBack => { stopRec(true); recorded = false; untint(); $('#b-title').value = ''; bLabel(); recUI(false); };
 async function startRec() {
   rec = null;
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     rec = new MediaRecorder(stream);
     rec.onstop = () => stream.getTracks().forEach(t => t.stop()); // the audio rolls away: never stored
-    rec.start();
-  } catch (e) { rec = null; }
-  if (cur !== 'record') { if (rec) rec.stop(); return; }
+    rec.start(); listen(stream);
+  } catch (e) { rec = null; amp(.55); }
+  if (cur !== 'record') { if (rec) rec.stop(); hush(); return; }
   // the ring around the button is eaten away over three minutes, no numbers
-  ringA?.cancel(); ringA = $('#rec-ring').animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -100 }], { duration: MAX_MS, fill: 'forwards' });
+  // green slowly turns red as the time runs out
+  untint();
+  const over = (el, frames) => tint.push(el.animate(frames, { duration: MAX_MS, fill: 'forwards' }));
+  const G = '#5E8C4A', Y = '#C08A2E', Rd = '#B83A2E';
+  over($('#rec-ring'), [{ strokeDashoffset: 0, stroke: G }, { stroke: Y }, { strokeDashoffset: -100, stroke: Rd }]);
+  over($('#rec-btn'), [{ backgroundColor: G }, { backgroundColor: Y }, { backgroundColor: Rd }]);
+  over($('#waves'), [{ color: G }, { color: Y }, { color: Rd }]);
   recTimer = setTimeout(() => stopRec(), MAX_MS); recUI(true);
 }
 function stopRec(silent) {
   const was = !!recTimer; clearTimeout(recTimer); recTimer = null;
   if (rec && rec.state !== 'inactive') rec.stop(); rec = null;
-  ringA?.pause();
+  tint.forEach(a => a.pause()); hush();
   if (was && !silent) recorded = true;
   recUI(false);
 }
@@ -300,7 +325,7 @@ R.streak = (isBack, o) => {
   const n = rolling();
   $('#st-title').textContent = rollText(n) + '.';
   $('#st-sub').textContent = n >= 7 ? 'You earned today’s coin.' : 'Seven days in a row earns a coin.';
-  requestAnimationFrame(() => (o.kind === 'b' ? playFire : playRoll)($('#stage')));
+  requestAnimationFrame(() => o.kind === 'b' ? playFire($('#stage')) : playRoll($('#stage'), true));
 };
 
 /* ---------- You: today + earlier ---------- */

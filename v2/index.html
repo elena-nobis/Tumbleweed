@@ -20,7 +20,7 @@
    TYPE: Young Serif headings, Figtree text. LAYOUT: one phone column that fills any phone held upright; 5-column grid, 28px margins. */
 :root{--bg:#F4EBD3;--ink:#3A2E2B;--ink2:rgba(58,46,43,.75);--ink3:rgba(58,46,43,.45);--clay:#C98F80;--deep:#8C5A4F;--orange:#F3AC86;--surf:#F4D9BD;--sheet:#FAF3E1;--line:rgba(58,46,43,.16);--r:12px;--R:24px;--m:clamp(18px,7vw,28px);--top:env(safe-area-inset-top);--bot:env(safe-area-inset-bottom);--nav:64px;color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#EDE2C6;color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--deep);outline-offset:2px}
@@ -36,7 +36,6 @@ input,textarea{font:inherit;color:inherit}
 <body>
 <style>
 #app{position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background:var(--bg)}
-@media (min-width:520px){#app{box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(58,46,43,.12)}}
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(var(--top) + 8px) var(--m) 0;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s .22s}
 .screen.on{opacity:1;visibility:visible;transition:opacity .22s ease}
 .screen.nav-pad{padding-bottom:calc(var(--bot) + var(--nav) + 22px)}
@@ -51,13 +50,13 @@ input,textarea{font:inherit;color:inherit}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 18px;border-radius:var(--r);background:var(--clay);color:var(--ink);font-weight:600;font-size:16px;text-align:center;line-height:1.25;transition:background .12s,box-shadow .12s}
 .btn:active,.btn.pressed{background:#FAF4E6;box-shadow:inset 0 0 0 2px var(--clay)}
 .btn[disabled]{background:#EBCFC3;color:var(--ink3);pointer-events:none;box-shadow:none}
-.btn{border-radius:99px;box-shadow:0 3px 0 var(--deep)}
-.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--deep)}
-.btn.ghost{background:var(--sheet);box-shadow:inset 0 0 0 2px var(--deep)}
+.btn{border-radius:14px;min-height:50px;font-size:17px}
+.btn:active{opacity:.65}
+.btn.ghost{background:var(--surf)}
 h1,h2,h3,.h2,.display{font-family:"Young Serif",Georgia,serif}
 h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
-.field{display:block;width:100%;border:2px solid var(--clay);border-radius:16px;background:var(--sheet);padding:13px 16px;outline:none}
-.field:focus{border-color:var(--ink)}
+.field{display:block;width:100%;border:0;border-radius:12px;background:var(--sheet);padding:13px 16px;outline:none}
+.field:focus-visible{outline:none}
 .h2{font-size:clamp(26px,8vw,32px);line-height:1.12;font-weight:700;margin:0;text-wrap:balance}
 .sub{color:var(--ink2);font-size:15px;margin:6px 0 0}
 .small{font-size:13px;color:var(--ink2)}
@@ -88,15 +87,15 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 <style>
 .prompts{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--m);margin:4px calc(-1 * var(--m)) 0;padding:4px var(--m) 12px;scrollbar-width:none;flex:none}
 .prompts::-webkit-scrollbar{display:none}
-.prompt{flex:0 0 clamp(118px,36vw,140px);min-height:96px;scroll-snap-align:start;border-radius:var(--r);background:var(--surf);border:2px solid var(--clay);padding:10px;font-size:14px;font-weight:600;text-align:center;display:grid;place-items:center;line-height:1.3}
+.prompt{flex:0 0 clamp(118px,36vw,140px);min-height:96px;scroll-snap-align:start;border-radius:14px;background:var(--surf);border:0;padding:10px;font-size:14px;font-weight:600;text-align:center;display:grid;place-items:center;line-height:1.3}
 .prompt.on{background:var(--clay)}
 .paper{flex:1;display:flex;flex-direction:column;padding:6px 0 0;min-height:0}
 .prompts-h{margin:2px 0 0;font-size:13px;font-weight:600;color:var(--ink2);flex:none}
-.paper{gap:10px}.paper input{font-weight:600;font-size:17px;flex:none}
+.paper{gap:0}.paper .field{background:transparent;border-radius:0;padding-left:0;padding-right:0}.paper input.field{border-bottom:1px solid var(--line)}.paper input{font-weight:600;font-size:17px;flex:none}
 .paper textarea{flex:1;min-height:60px;resize:none;font-size:16px;line-height:1.55}
 ::placeholder{color:var(--ink3);opacity:1}
 .cool-row{display:flex;justify-content:flex-end;padding:10px 0 8px;flex:none}
-.cool{min-height:36px;padding:0 18px;border-radius:18px;font-size:15px}
+.cool{min-height:40px;padding:0 20px;border-radius:12px;font-size:16px}
 </style>
 <!-- 06 New mellow – draft -->
 <section class="screen kb-pad" id="s-write">
@@ -133,9 +132,14 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 .rec svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .rec circle{fill:none;stroke-width:7}
 .rec .track{stroke:var(--surf)}
-.rec .left{stroke:var(--deep);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
-.rec button{position:absolute;inset:14%;border-radius:50%;background:var(--clay);box-shadow:0 4px 0 var(--deep);transition:.3s}
-.rec.on button{inset:34%;border-radius:18%;background:var(--deep);box-shadow:none}
+.rec .left{stroke:#5E8C4A;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+.rec button{position:absolute;inset:14%;border-radius:50%;background:#5E8C4A;color:#fff;font-weight:700;font-size:22px;transition:inset .3s,border-radius .3s}
+.rec.on button{inset:33%;border-radius:18%;font-size:0}
+.waves{display:block;width:calc(100% + 2 * var(--m));height:64px;margin:0 calc(-1 * var(--m));overflow:hidden;color:#5E8C4A}
+.waves svg{width:200%;height:100%;display:block;transform:scaleY(var(--amp,.18));transition:transform .12s linear}
+.waves path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke;animation:drift 5s linear infinite}
+.waves path:nth-child(2){opacity:.55;animation-duration:3.2s}.waves path:nth-child(3){opacity:.3;animation-duration:7s}
+@keyframes drift{to{transform:translateX(-400px)}}
 #app.typing #s-record .recarea,#app.typing #s-record .rechead{display:none}
 </style>
 <!-- 06b New bummer – record and title -->
@@ -143,7 +147,8 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
   <div class="bar"><button class="back" data-back aria-label="Back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   <div class="rechead" style="text-align:center"><h2 class="h2">Let it out.</h2><p class="sub">Your audio is never saved. Up to 3 minutes.</p></div>
   <div class="recarea" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center">
-    <div class="rec" id="rec"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46"/><circle class="left" id="rec-ring" cx="50" cy="50" r="46" pathLength="100"/></svg><button id="rec-btn" aria-label="Record"></button></div>
+    <div class="rec" id="rec"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46"/><circle class="left" id="rec-ring" cx="50" cy="50" r="46" pathLength="100"/></svg><button id="rec-btn" aria-label="Record">Start</button></div>
+    <div class="waves" id="waves" aria-hidden="true"></div>
     <p id="rec-label" style="margin:0;font-weight:600;font-size:15px">Tap to record</p>
   </div>
   <div style="flex:none;display:grid;gap:12px;padding:8px 0 14px;margin-top:auto">
@@ -153,7 +158,7 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 </section>
 
 <style>
-.stage{position:relative;height:clamp(150px,24vh,200px);overflow:hidden;margin:0 calc(-1 * var(--m))}
+.stage{position:relative;flex:none;height:220px;overflow:visible;margin:0 calc(-1 * var(--m))}
 .stage .mover{position:absolute;left:0;top:0;width:84px;height:84px;color:var(--ink);will-change:transform}
 .stage .squash{width:100%;height:100%;transform-origin:50% 100%}
 .stage .shadow{position:absolute;left:0;top:0;width:60px;height:6px;border-radius:50%;background:var(--ink);opacity:.14;transform-origin:50% 50%}
@@ -206,7 +211,7 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
   <div class="head"><button class="prof" id="me"><span class="ani" id="me-ani"></span><span><b id="me-nick">You</b><span class="small" id="me-sub">Edit profile ›</span></span></button>
     <button class="coin" id="coin-btn"><span class="goldslot"></span><span><span id="coin-n">1 coin</span><small>How it works</small></span></button></div>
   <div class="hintcard" id="hint" hidden><span>Tap your name to change it. Post 7 days in a row to earn a coin.</span><button id="hint-x" aria-label="Close hint">×</button></div>
-  <div class="legend"><div style="display:flex;margin-left:-12px"><span><i class="dot m"></i>Mellow · shared</span><span><i class="dot b"></i>Bummer · private</span></div></div>
+  <div class="legend"><div style="display:flex;margin-left:-12px"><span><i class="dot m"></i>Mellow</span><span><i class="dot b"></i>Bummer</span></div></div>
   <div class="months" id="months"><div id="past"></div><button class="todaycard" id="todaycard"></button></div>
 </section>
 
@@ -277,7 +282,6 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 .locked .pli{filter:blur(4px);opacity:.5;pointer-events:none;user-select:none}
 .locked .pli:last-of-type{border-bottom:0}
 .unlock{position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%)}
-.unlock:active{transform:translateY(calc(-50% + 2px))}
 .empty{text-align:center;padding:12vh 8px}
 </style>
 <!-- 20–25 Category lists -->
@@ -331,7 +335,7 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 .splash.on{display:flex}
 .splash.leaving{opacity:0;transform:scale(1.04);pointer-events:none}
 .splash h1{position:relative;margin:0;font-size:clamp(44px,14vw,62px);line-height:1}
-.splash .stage{position:absolute;left:22.5%;width:55%;top:calc(50% - 100px);height:180px;margin:0;transform:scale(1.8);opacity:.38}
+.splash .stage{overflow:hidden;position:absolute;left:22.5%;width:55%;top:calc(50% - 100px);height:180px;margin:0;transform:scale(1.8);opacity:.38}
 .splash .btn{position:absolute;left:var(--m);right:var(--m);bottom:calc(var(--bot) + 32px);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease,visibility 0s .6s}
 .splash.ready .btn{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease,transform .6s ease}
 .dsheet-wrap{position:absolute;inset:0;z-index:30;display:none;pointer-events:none}
@@ -388,8 +392,8 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 <div class="pop-wrap" id="popw"><div class="pop" id="pop" role="dialog"></div></div>
 <div class="menu-catch" id="menu-catch"></div>
 <div class="drawer" id="drawer"><div>
-  <button class="btn" data-go="write">Mellow · share it</button>
-  <button class="btn ghost" data-go="record">Bummer · keep it private</button>
+  <button class="btn" data-go="write">Mellow</button>
+  <button class="btn ghost" data-go="record">Bummer</button>
 </div></div>
 <nav class="nav" id="nav">
   <button data-tab="you"><i id="nav-ani"></i>You</button>
