@@ -658,7 +658,10 @@ function drawNav() {
   const nav = $('#nav'), W = nav.clientWidth, H = nav.clientHeight; if (!W) return;
   const y = 1.5, cx = W / 2, R = 41, f = 14, d = Math.sqrt(R * R + 2 * R * f), tx = d * R / (R + f), ty = y - f * R / (R + f);
   const l = 12, r = W - 12, b = H - 2.5, c = 28;
-  $('#nav-shape path').setAttribute('d', `M${l} ${y + c} A${c} ${c} 0 0 1 ${l + c} ${y} H${cx - d} A${f} ${f} 0 0 0 ${cx - tx} ${ty} A${R} ${R} 0 0 1 ${cx + tx} ${ty} A${f} ${f} 0 0 0 ${cx + d} ${y} H${r - c} A${c} ${c} 0 0 1 ${r} ${y + c} V${b - c} A${c} ${c} 0 0 1 ${r - c} ${b} H${l + c} A${c} ${c} 0 0 1 ${l} ${b - c} Z`);
+  // white base under the bar: same shape on top, rounded top corners, straight down to the screen edge
+  const o = 11, Y = y - o, R2 = R + o, f2 = 12, up = y - (Y - f2), d2 = Math.sqrt((R2 + f2) ** 2 - up * up), k = R2 / (R2 + f2), c2 = c + o;
+  $('#nav-shape .base').setAttribute('d', `M0 ${Y + c2} A${c2} ${c2} 0 0 1 ${c2} ${Y} H${cx - d2} A${f2} ${f2} 0 0 0 ${cx - d2 * k} ${y - up * k} A${R2} ${R2} 0 0 1 ${cx + d2 * k} ${y - up * k} A${f2} ${f2} 0 0 0 ${cx + d2} ${Y} H${W - c2} A${c2} ${c2} 0 0 1 ${W} ${Y + c2} V${H + 90} H0 Z`);
+  $('#nav-shape .bar').setAttribute('d', `M${l} ${y + c} A${c} ${c} 0 0 1 ${l + c} ${y} H${cx - d} A${f} ${f} 0 0 0 ${cx - tx} ${ty} A${R} ${R} 0 0 1 ${cx + tx} ${ty} A${f} ${f} 0 0 0 ${cx + d} ${y} H${r - c} A${c} ${c} 0 0 1 ${r} ${y + c} V${b - c} A${c} ${c} 0 0 1 ${r - c} ${b} H${l + c} A${c} ${c} 0 0 1 ${l} ${b - c} Z`);
 }
 new ResizeObserver(drawNav).observe($('#nav'));
 }
