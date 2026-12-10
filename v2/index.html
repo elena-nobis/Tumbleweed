@@ -339,10 +339,16 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .nav button.on{opacity:1}
 .nav i{width:30px;height:30px;display:block;color:var(--ink)}
 .nav .plus{justify-self:center;width:66px;height:66px;margin-top:-24px;border-radius:50%;background:var(--clay);border:3px solid var(--ink);box-shadow:0 0 0 6px var(--sheet);display:grid;place-items:center}
-.nav .plus svg{transition:transform .25s}.nav .plus.on svg{transform:rotate(45deg)}
-.drawer{position:absolute;inset:0;bottom:calc(var(--bot) + var(--nav));z-index:35;display:none;background:rgba(58,46,43,.3)}
-.drawer.on{display:block}
-.drawer>div{position:absolute;left:0;right:0;bottom:0;background:var(--sheet);border-radius:var(--R) var(--R) 0 0;padding:20px var(--m) 40px;display:grid;gap:14px;animation:up .25s ease-out}
+.nav .plus svg{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}.nav .plus.on svg{transform:rotate(135deg)}
+.nav .plus{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}.nav .plus:active{transform:scale(.9)}
+.drawer{position:absolute;inset:0;bottom:calc(var(--bot) + var(--nav));z-index:35;background:rgba(58,46,43,.32);visibility:hidden;opacity:0;transition:opacity .35s ease .15s,visibility 0s .5s}
+.drawer.on{visibility:visible;opacity:1;transition:opacity .45s ease}
+.drawer>div{position:absolute;left:0;right:0;bottom:58px;display:flex;justify-content:center;gap:34px}
+.drawer .pop-btn{width:104px;height:104px;border-radius:50%;font-weight:700;font-size:17px;border:3px solid var(--ink);background:var(--orange);color:var(--ink);opacity:0;transform:translate(69px,96px) scale(.15) rotate(-35deg);transition:transform .4s cubic-bezier(.5,-.3,.7,.4),opacity .3s ease .1s}
+.drawer .pop-btn+.pop-btn{background:var(--deep);color:var(--bg);transform:translate(-69px,96px) scale(.15) rotate(35deg)}
+.drawer.on .pop-btn{opacity:1;transform:none;transition:transform .75s cubic-bezier(.34,1.65,.55,1) .05s,opacity .25s ease .05s}
+.drawer.on .pop-btn+.pop-btn{transition-delay:.18s}
+.drawer.on .pop-btn:active{transform:scale(.92);transition-duration:.1s;transition-delay:0s}
 .splash{position:absolute;inset:0;z-index:95;background:var(--bg);display:none;align-items:center;justify-content:center;overflow:hidden;transition:opacity .8s ease,transform .8s ease}
 .splash.on{display:flex}
 .splash.leaving{opacity:0;transform:scale(1.04);pointer-events:none}
@@ -420,8 +426,8 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 <div class="pop-wrap" id="popw"><div class="pop" id="pop" role="dialog"></div></div>
 <div class="menu-catch" id="menu-catch"></div>
 <div class="drawer" id="drawer"><div>
-  <button class="btn" data-go="write">Mellow</button>
-  <button class="btn ghost" data-go="record">Bummer</button>
+  <button class="pop-btn" data-go="write">Mellow</button>
+  <button class="pop-btn" data-go="record">Bummer</button>
 </div></div>
 <nav class="nav" id="nav">
   <button data-tab="you"><i id="nav-ani"></i>You</button>
@@ -435,14 +441,14 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 </div>
 <div class="rotate"><div><div class="weed-ic" style="width:80px;height:80px;margin:0 auto 12px;color:var(--ink)"></div><p style="margin:0;font-weight:600;font-size:18px">Turn your phone upright.</p><p class="small" style="margin:4px 0 0">Tumbleweed only rolls one way.</p></div></div>
 
-<script src="stories/friendship.js?v=18"></script>
-<script src="stories/family.js?v=18"></script>
-<script src="stories/arts-and-crafts.js?v=18"></script>
-<script src="stories/nature.js?v=18"></script>
-<script src="stories/love.js?v=18"></script>
-<script src="stories/sanctuary.js?v=18"></script>
-<script src="data.js?v=18"></script>
-<script src="keyboard.js?v=18"></script>
-<script src="app.js?v=18"></script>
+<script src="stories/friendship.js?v=19"></script>
+<script src="stories/family.js?v=19"></script>
+<script src="stories/arts-and-crafts.js?v=19"></script>
+<script src="stories/nature.js?v=19"></script>
+<script src="stories/love.js?v=19"></script>
+<script src="stories/sanctuary.js?v=19"></script>
+<script src="data.js?v=19"></script>
+<script src="keyboard.js?v=19"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>
