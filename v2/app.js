@@ -652,4 +652,13 @@ addEventListener('popstate', e => {
 });
 addEventListener('resize', () => { if ($('#kbdock').classList.contains('on')) $('#app').style.setProperty('--kbh', $('#kbdock').offsetHeight + 'px'); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }
+
+/* ---------- the floating bar: one outline that goes all the way round and rises over the plus ---------- */
+function drawNav() {
+  const nav = $('#nav'), W = nav.clientWidth, H = nav.clientHeight; if (!W) return;
+  const y = 1.5, cx = W / 2, R = 41, f = 14, d = Math.sqrt(R * R + 2 * R * f), tx = d * R / (R + f), ty = y - f * R / (R + f);
+  const l = 12, r = W - 12, b = H - 2.5, c = 28;
+  $('#nav-shape path').setAttribute('d', `M${l} ${y + c} A${c} ${c} 0 0 1 ${l + c} ${y} H${cx - d} A${f} ${f} 0 0 0 ${cx - tx} ${ty} A${R} ${R} 0 0 1 ${cx + tx} ${ty} A${f} ${f} 0 0 0 ${cx + d} ${y} H${r - c} A${c} ${c} 0 0 1 ${r} ${y + c} V${b - c} A${c} ${c} 0 0 1 ${r - c} ${b} H${l + c} A${c} ${c} 0 0 1 ${l} ${b - c} Z`);
+}
+new ResizeObserver(drawNav).observe($('#nav'));
 }
