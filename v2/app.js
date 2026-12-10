@@ -490,6 +490,10 @@ $('#drawer').addEventListener('click', e => { if (e.target.id === 'drawer') clos
 let dy0 = null;
 $('#drawer').addEventListener('touchstart', e => dy0 = e.touches[0].clientY, { passive: true });
 $('#drawer').addEventListener('touchend', e => { if (dy0 !== null && e.changedTouches[0].clientY - dy0 > 50) closeCompose(); dy0 = null; });
+$('#legend').onclick = () => {
+  popover(`<div class="kinds"><b>Two kinds of moments</b><p><i class="dot m"></i><span><b>Mellow</b>: a good, slow moment. You write it, others can read it.</span></p><p><i class="dot b"></i><span><b>Bummer</b>: something to get off your chest. You say it, only you see it. The audio is never saved.</span></p></div>`);
+  $('#pop').style.top = ($('#legend').getBoundingClientRect().bottom - $('#app').getBoundingClientRect().top + 6) + 'px';
+};
 $('#coin-btn').onclick = () => popover(`<b>Coins</b>${COIN_TEXT}`, $('#coin-btn'));
 $('#hint-x').onclick = () => { hintOn = false; S.hintSeen = true; save(); $('#hint').hidden = true; };
 $('#me').onclick = () => go('drift');
