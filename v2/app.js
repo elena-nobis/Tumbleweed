@@ -146,7 +146,7 @@ function playFire(stage) {
 }
 
 /* ---------- storage ---------- */
-const KEY = 'tumbleweed.site.v2-ui';
+const KEY = 'tumbleweed.site.v2-ui-2';
 let MEM = null;
 const load = () => { try { const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : MEM; } catch (e) { return MEM; } };
 const save = () => { MEM = S; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -514,6 +514,7 @@ $('#banner-x').onclick = e => { e.stopPropagation(); S.banner = false; save(); $
 $('#cat-rows').addEventListener('click', e => { const r = e.target.closest('[data-cat]'); if (r) { listCat = r.dataset.cat; go('list'); } });
 
 let listCat = 'Friendship', openPost = null, sentT = null;
+const isOpen = () => !!(S.unlocked && S.unlocked[listCat]);
 const feedFor = (cat, batch = 0) => D.FEED.filter(p => p.cat === cat && (p.batch || 0) === batch);
 // two refreshes a day, then that's it until tomorrow
 const MAX_REFRESH = 2;
@@ -528,7 +529,7 @@ R.list = () => {
     return;
   }
   const fresh = ref.used ? feedFor(listCat, ref.used) : base.slice(0, 3);
-  const vis = [...fresh, ...(S.level > 0 ? base.slice(3) : [])].filter(p => !S.hidden[p.id]), locked = S.level > 0 ? [] : base.slice(3);
+  const vis = [...fresh, ...(isOpen() ? base.slice(3) : [])].filter(p => !S.hidden[p.id]), locked = isOpen() ? [] : base.slice(3);
   const again = `<button class="btn small-btn" id="refresh">${REFRESH_IC}Refresh · ${MAX_REFRESH - ref.used} left</button>`;
   if (!vis.length && !locked.length) {
     $('#list').innerHTML = `<div class="empty"><div style="width:84px;height:84px;margin:0 auto 14px">${animal('Snail')}</div><h3 style="margin:0 0 6px;font-size:22px">Nothing here.</h3><p class="small" style="margin:0 auto;max-width:280px">Nothing to catch up on. Take it easy.</p></div>` + again;
@@ -540,7 +541,7 @@ R.list = () => {
   bindRefresh();
   const u = $('#unlock'); if (u) u.onclick = () => {
     if (!S.coins) { popover(`<b>No coins yet</b>${COIN_TEXT}`); return; }
-    S.coins--; S.level = 1; save(); R.list(); toast('More mellows unlocked.');
+    S.coins--; (S.unlocked = S.unlocked || {})[listCat] = true; save(); R.list(); toast('More mellows unlocked.');
   };
 };
 function bindRefresh() {
