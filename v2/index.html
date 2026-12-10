@@ -346,13 +346,14 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 .dsheet{pointer-events:auto}
 .dsheet.m{background:linear-gradient(180deg,#F6BE9B,#FAF3E1 85%)}
 .dsheet.b{background:var(--deep);color:var(--bg)}.dsheet.b .t,.dsheet.b .hint,.dsheet.b .drow span:first-child{color:var(--bg)}.dsheet.b .grab{background:var(--bg)}
-.bubbles{display:flex;gap:10px;justify-content:center;margin-top:8px}.bubbles button{width:34px;height:34px;border-radius:50%;border:2px solid var(--bg);font-weight:700;font-size:13px;background:var(--orange);color:var(--ink)}.bubbles button.b{background:var(--deep);color:var(--bg)}.bubbles button.on{outline:3px solid var(--ink);outline-offset:1px}
+.bubbles{display:flex;gap:12px;justify-content:center;margin-top:8px}.bubbles button{width:32px;height:32px;border-radius:50%;font-weight:700;font-size:13px;background:var(--orange);color:var(--ink)}.bubbles button.b{background:var(--deep);color:var(--bg)}.bubbles button.on{box-shadow:0 0 0 2px var(--sheet),0 0 0 3.5px var(--ink)}
 .dsheet .close{position:absolute;right:12px;top:8px;width:36px;height:36px;font-size:22px}
 .pip{position:absolute;z-index:34;border-radius:50%;background:var(--deep);pointer-events:none}
-.dsheet{position:absolute;left:0;right:0;bottom:calc(var(--bot) + var(--nav));max-height:calc(100% - var(--top) - var(--bot) - var(--nav) - 24px);display:flex;flex-direction:column;background:var(--sheet);border-radius:var(--R) var(--R) 0 0;padding:6px var(--m) 36px;box-shadow:0 -8px 28px rgba(58,46,43,.14);animation:up .25s ease-out;touch-action:none;transition:top .3s ease}
+.dsheet{position:absolute;left:0;right:0;bottom:calc(var(--bot) + var(--nav));max-height:calc(100% - var(--top) - var(--bot) - var(--nav) - 24px);display:flex;flex-direction:column;background:var(--sheet);border-radius:var(--R) var(--R) 0 0;padding:6px var(--m) 36px;box-shadow:0 -8px 28px rgba(58,46,43,.14);animation:up .25s ease-out;touch-action:none}
 .dsheet.drag{transition:none}
 .dsheet{user-select:none;-webkit-user-select:none}.dsheet.exp .body{user-select:text;-webkit-user-select:text}
-.dsheet.exp{top:calc(var(--top) + 24px)}
+.dsheet.exp{height:calc(100% - var(--top) - var(--bot) - var(--nav) - 24px)}
+.dsheet.lift{border-radius:var(--R)}
 .dsheet .body{overflow:hidden;flex:1;min-height:0}
 .dsheet.exp .body{overflow-y:auto;touch-action:pan-y}
 .dsheet.exp .ex{display:block;-webkit-line-clamp:unset;font-size:16px;line-height:1.65;white-space:pre-wrap}

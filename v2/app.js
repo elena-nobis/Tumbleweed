@@ -384,10 +384,15 @@ function showDay(d, i) {
   const p = ps[openIdx], isM = p.kind === 'm';
   let h = `<div class="grab" aria-hidden="true"></div><button class="close" data-close aria-label="Close">×</button>`;
   if (ps.length > 1) h += `<div class="bubbles">${ps.map((x, k) => `<button class="${x.kind}${k === openIdx ? ' on' : ''}" data-i="${k}" aria-label="${x.kind === 'm' ? 'Mellow' : 'Bummer'} ${k + 1}">${k + 1}</button>`).join('')}</div>`;
-  h += `<div class="drow"><span>${esc(d === today() ? 'Today' : longDay(d))}${p.time ? ' · ' + esc(p.time) : ''}</span><span class="chip">${isM ? catChip(p) + 'Shared in ' + esc(p.cat) : 'Only you'}</span></div><h3>${esc(p.title)}</h3>`;
-  h += isM ? `<div class="body"><p class="ex">${esc(p.body)}</p></div><p class="hint">Slide up to read it all</p>` : `<p class="hint">Slide up to burst it for good</p>`;
+  h += `<div class="drow"><span>${esc(d === today() ? 'Today' : shortDay(d))}${p.time ? ' · ' + esc(p.time) : ''}</span><span class="chip">${isM ? catChip(p) + 'Shared in ' + esc(p.cat) : 'Only you'}</span></div><h3>${esc(p.title)}</h3>`;
+  h += isM ? `<div class="body"><p class="ex">${esc(p.body)}</p></div>` : `<p class="hint">Slide up to burst it for good</p>`;
   const sh = $('#dsheet-in'); sh.innerHTML = h; sh.classList.remove('exp', 'm', 'b'); sh.classList.add(p.kind);
+  sh.style.height = ''; sh.style.transform = '';
   $('#dsheet').classList.add('on'); $('#toast').classList.remove('on');
+  // offer "slide up" only when there is more to read
+  const ex = sh.querySelector('.ex');
+  sh.dataset.more = ex && ex.scrollHeight > ex.clientHeight + 2 ? '1' : '';
+  if (sh.dataset.more) sh.insertAdjacentHTML('beforeend', '<p class="hint">Slide up to read it all</p>');
   $$('.entry').forEach(e => e.classList.toggle('sel', e.dataset.d === d));
 }
 $('#months').addEventListener('click', e => { const b = e.target.closest('.entry'); if (b) showDay(b.dataset.d); });
@@ -418,7 +423,7 @@ function burst() {
     q.animate([{ opacity: 0, transform: `translate(${Math.cos(ang) * 55}px,${Math.sin(ang) * 55}px) scale(1)` }, { offset: .12, opacity: 1 }, { opacity: 0, transform: `translate(${Math.cos(ang) * (55 + far)}px,${Math.sin(ang) * (55 + far) + 24}px) scale(.2)` }], { duration: 700, delay: T * .8, easing: 'cubic-bezier(.15,.7,.3,1)', fill: 'both' }).onfinish = () => q.remove();
   }
   setTimeout(() => {
-    bursting = false; a.cancel(); sh.style.transform = ''; sh.getAnimations({ subtree: true }).forEach(x => x.cancel());
+    bursting = false; a.cancel(); sh.style.transform = ''; sh.classList.remove('lift'); sh.getAnimations({ subtree: true }).forEach(x => x.cancel());
     const at = S.posts.indexOf(p); if (at < 0) return;
     S.posts.splice(at, 1); save(); closeDay(); renderCal();
     toast('Gone.'); const u = document.createElement('button'); u.textContent = 'Undo';
@@ -426,22 +431,32 @@ function burst() {
     $('#toast').appendChild(u);
   }, T + 120);
 }
-// drag the sheet: up reads a whole mellow or bursts a bummer, down folds or closes it
+// drag the sheet. It stays attached to the bottom bar: a mellow grows upwards, a bummer lifts off and bursts
 {
-  const sh = $('#dsheet-in'); let y0 = null, dy = 0;
+  const sh = $('#dsheet-in'), ease = { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' };
+  let y0 = null, dy = 0, h0 = 0;
   sh.addEventListener('pointerdown', e => {
     if (e.target.closest('button')) return;
     const body = sh.querySelector('.body');
     if (sh.classList.contains('exp') && body && body.contains(e.target) && body.scrollTop > 0) return;
-    e.preventDefault(); y0 = e.clientY; dy = 0; sh.classList.add('drag'); try { sh.setPointerCapture(e.pointerId); } catch (er) {}
+    e.preventDefault(); y0 = e.clientY; dy = 0; h0 = sh.offsetHeight; sh.classList.add('drag'); try { sh.setPointerCapture(e.pointerId); } catch (er) {}
   });
-  sh.addEventListener('pointermove', e => { if (y0 === null) return; dy = e.clientY - y0; sh.style.transform = dy > 0 ? `translateY(${dy}px)` : sh.classList.contains('exp') ? '' : `translateY(${dy * (sh.classList.contains('b') ? .8 : .35)}px)`; });
+  sh.addEventListener('pointermove', e => {
+    if (y0 === null) return; dy = e.clientY - y0;
+    const exp = sh.classList.contains('exp'), up = dy < 0 && !exp, bum = sh.classList.contains('b');
+    sh.classList.toggle('lift', up && bum);
+    sh.style.transform = dy > 0 && !exp ? `translateY(${dy}px)` : up && bum ? `translateY(${dy * .8}px)` : '';
+    sh.style.height = up && !bum ? `${h0 - dy * (sh.dataset.more ? 1 : .12)}px` : dy > 0 && exp ? `${h0 - dy}px` : '';
+  });
   const end = () => {
     if (y0 === null) return; y0 = null; sh.classList.remove('drag');
-    if (dy < -40 && sh.classList.contains('b')) return burst(); // keeps its position, so there is no jump
-    sh.style.transform = '';
-    if (dy < -40) sh.classList.add('exp');
-    else if (dy > 60) { if (sh.classList.contains('exp')) { sh.classList.remove('exp'); sh.querySelector('.body').scrollTop = 0; } else closeDay(); }
+    const bum = sh.classList.contains('b');
+    if (dy < -40 && bum) return burst(); // starts from where it is, so there is no jump
+    const from = { height: sh.offsetHeight + 'px', transform: sh.style.transform || 'translateY(0px)' };
+    sh.style.height = ''; sh.style.transform = ''; sh.classList.remove('lift');
+    if (dy < -40 && sh.dataset.more) sh.classList.add('exp');
+    else if (dy > 60) { if (sh.classList.contains('exp')) { sh.classList.remove('exp'); sh.querySelector('.body').scrollTop = 0; } else return closeDay(); }
+    sh.animate([from, { height: sh.offsetHeight + 'px', transform: 'translateY(0px)' }], ease); // settles smoothly
   };
   sh.addEventListener('pointerup', end); sh.addEventListener('pointercancel', end);
 }
