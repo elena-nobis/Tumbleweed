@@ -309,9 +309,9 @@ async function startRec() {
   // green slowly turns red as the time runs out
   untint();
   const over = (el, frames) => tint.push(el.animate(frames, { duration: MAX_MS, fill: 'forwards' }));
-  // green blends into orange (45 s), orange into red (2 min 15), no jumps
+  // green blends into orange across the first half, orange into red across the second
   const G = '#5E8C4A', O = '#E07B24', Rd = '#C22F22';
-  const mix = k => [{ [k]: G, offset: 0 }, { [k]: O, offset: .25 }, { [k]: Rd, offset: .75 }, { [k]: Rd, offset: 1 }];
+  const mix = k => [{ [k]: G, offset: 0 }, { [k]: O, offset: .5 }, { [k]: Rd, offset: 1 }];
   over($('#rec-ring'), mix('stroke'));
   over($('#rec-ring'), [{ strokeDashoffset: 0 }, { strokeDashoffset: -100 }]);
   over($('#rec-btn'), mix('backgroundColor'));
