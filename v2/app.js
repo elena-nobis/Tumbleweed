@@ -324,17 +324,18 @@ function renderCal() {
   const m = byDate(), t = today(), mine = m[t] || [], dt = parse(t);
   $('#todaycard').innerHTML = `<span class="big display">Today</span><p>${WEEK[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]} · ${mine.length ? `<i class="dot ${mine[mine.length - 1].kind}" style="display:inline-block;width:10px;height:10px"></i> <b>${esc(mine[mine.length - 1].title)}</b>${mine.length > 1 ? ` +${mine.length - 1}` : ''}` : 'Nothing yet. Tap + to add.'}</p>`;
   let month = '', html = '';
-  Object.keys(m).filter(d => d < t).sort().reverse().forEach(d => {
+  Object.keys(m).filter(d => d < t).sort().forEach(d => { // oldest on top, now at the bottom
     const x = parse(d), name = MONTHS[x.getMonth()] + ' ' + x.getFullYear();
     if (name !== month) { month = name; html += `<div class="mh">${name}</div>`; }
     html += row(d, m[d]);
   });
-  $('#months').innerHTML = html;
-  $('#months').scrollTop = 0;
+  $('#past').innerHTML = html;
+  requestAnimationFrame(() => { $('#months').scrollTop = $('#months').scrollHeight; });
 }
 $('#months').addEventListener('scroll', () => {
   const el = $('#months'), s = $('#s-you');
-  if (el.scrollTop > 40 && el.scrollHeight - el.clientHeight > 220) s.classList.add('small'); else if (el.scrollTop < 5) s.classList.remove('small');
+  const up = el.scrollHeight - el.clientHeight - el.scrollTop; // how far back in time
+  if (up > 60) s.classList.add('small'); else if (up < 5) s.classList.remove('small');
 });
 function closeDay() { $('#dsheet').classList.remove('on'); $('#dsheet-in').classList.remove('exp', 'burst'); $$('.entry').forEach(e => e.classList.remove('sel')); }
 let openDay = null, openIdx = 0;
@@ -392,7 +393,7 @@ let dy0 = null;
 $('#drawer').addEventListener('touchstart', e => dy0 = e.touches[0].clientY, { passive: true });
 $('#drawer').addEventListener('touchend', e => { if (dy0 !== null && e.changedTouches[0].clientY - dy0 > 50) closeCompose(); dy0 = null; });
 $('#coin-btn').onclick = () => popover(`<b>Coins</b>${COIN_TEXT}`, $('#coin-btn'));
-$('#hint-x').onclick = () => { hintOn = false; $('#hint').hidden = true; };
+$('#hint-x').onclick = () => { hintOn = false; S.hintSeen = true; save(); $('#hint').hidden = true; };
 $('#me').onclick = () => go('drift');
 $('#p-name').addEventListener('input', e => { S.nick = e.target.value.trim() || 'You'; save(); });
 
@@ -478,22 +479,9 @@ $$('.weed-logo').forEach(i => i.innerHTML = WEED(2));
 $('#nav-ani').innerHTML = animal(S.animal);
 S.opens = (S.opens || 0) + 1; save();
 show(S.opens % 2 === 1 ? 'checkin' : 'you'); // the question shows up every other time the app opens
-const START = new URLSearchParams(location.search).get('start');
-const STEPS = [
-  () => `<div class="ani" style="width:110px;height:110px">${animal(S.animal)}</div><h2 class="h2">What should we call you?</h2><input id="i-name" data-kb inputmode="none" autocomplete="off" spellcheck="false" maxlength="20" placeholder="Your name"><p class="small">You can change it later in your profile.</p>`,
-  () => `<h2 class="h2">Two kinds of moments</h2><p><i class="dot m" style="display:inline-block"></i> <b>Mellow</b>: a good, slow moment. Written, and shared with others.</p><p><i class="dot b" style="display:inline-block"></i> <b>Bummer</b>: something to let out. Spoken, and only yours.</p>`,
-  () => `<div style="transform:scale(2.6);margin:30px">${GOLD}</div><h2 class="h2">Coins</h2><p>${COIN_TEXT}</p>`,
-];
-function intro(k) {
-  const el = $('#intro');
-  if (k >= STEPS.length) { el.classList.remove('on'); S.intro = true; save(); go('you', { reset: true }); return; }
-  el.innerHTML = `<p class="small">${k + 1} of ${STEPS.length}</p><div class="mid">${STEPS[k]()}</div><button class="btn" id="i-next">${k === STEPS.length - 1 ? 'Start' : 'Next'}</button>`;
-  el.classList.add('on');
-  $('#i-name')?.addEventListener('input', e => { S.nick = e.target.value.trim() || 'You'; save(); });
-  $('#i-next').onclick = () => { document.activeElement?.blur(); intro(k + 1); };
-}
-if (START === 'hints') { hintOn = true; go('you', { reset: true }); }
-else if (START === 'intro' || !S.intro) intro(0);
+hintOn = !S.hintSeen; if (cur === 'you') R.you();
+$('#splash').classList.add('on'); requestAnimationFrame(() => playRoll($('#splash-stage')));
+$('#start').onclick = () => { stopAnims(); $('#splash').classList.remove('on'); if (cur === 'you') R.you(); };
 // Phone back button / gesture stays inside the app, like a native one (matters most when launched from the home screen).
 const anyOverlay = () => {
   if ($('#dsheet').classList.contains('on')) { closeDay(); return true; }

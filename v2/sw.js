@@ -1,5 +1,5 @@
 // Tumbleweed service worker: keeps the app working offline once it has been opened.
-const CACHE = 'tumbleweed-new-v2';
+const CACHE = 'tumbleweed-new-v3';
 const SHELL = ['./', 'index.html', 'app.js', 'data.js', 'keyboard.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png', 'fraunces-latin-600-normal.woff2', 'fraunces-latin-700-normal.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('tumbleweed-new-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

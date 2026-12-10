@@ -179,14 +179,15 @@ h1,h2,h3,.h2,.display{font-family:Fraunces,Georgia,serif}
 .coin{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 6px;border-radius:99px;background:var(--sheet);box-shadow:inset 0 0 0 2px #C8901F;font-weight:700;font-size:14px;text-align:left;line-height:1.15;flex:none}
 .coin small{display:block;font-size:11px;font-weight:500;text-decoration:underline}
 .gold{width:30px;height:30px;flex:none}
-#s-you.small .prof .ani{width:34px;height:34px}#s-you.small #me-sub,#s-you.small .coin small{display:none}#s-you.small .todaycard .big{font-size:28px}#s-you.small .todaycard p{display:none}
-.todaycard{display:block;width:100%;text-align:left;border-radius:var(--R);background:var(--surf);padding:14px 18px;flex:none}
-.todaycard .big{display:block;font-size:46px;line-height:1.05;font-weight:700;transition:.25s}
+#s-you.small .prof .ani{width:34px;height:34px}#s-you.small #me-sub,#s-you.small .coin small{display:none}
+.todaycard{display:flex;flex-direction:column;justify-content:center;width:100%;min-height:170px;text-align:left;border-radius:var(--R);background:var(--surf);padding:18px 22px;margin-top:6px}
+.todaycard .big{display:block;font-size:56px;line-height:1.05;font-weight:700;transition:.25s}
 .todaycard p{margin:4px 0 0;font-size:14px}
-.legend{display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px;font-size:12px;flex:none}
+.legend{display:flex;justify-content:center;align-items:center;margin:16px 0 8px;font-size:12px;flex:none}
 .legend b{font-size:15px}.legend span{display:flex;align-items:center;gap:6px;margin-left:12px}.legend i,.dot{width:14px;height:14px;border-radius:50%;flex:none}
 .dot.m{background:var(--orange)}.dot.b{background:var(--deep)}
-.months{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;padding-bottom:24px}
+.months{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;padding-bottom:4px}
+#past{display:flex;flex-direction:column;justify-content:flex-end}
 .months::-webkit-scrollbar{display:none}
 .mh{font-size:13px;font-weight:600;color:var(--ink2);margin:12px 0 6px}
 .entry{display:grid;grid-template-columns:14px 52px 1fr auto;align-items:center;gap:10px;width:100%;text-align:left;min-height:56px;padding:8px 14px;margin-bottom:8px;border-radius:16px;background:var(--sheet);box-shadow:0 2px 0 var(--line)}
@@ -203,9 +204,8 @@ h1,h2,h3,.h2,.display{font-family:Fraunces,Georgia,serif}
   <div class="head"><button class="prof" id="me"><span class="ani" id="me-ani"></span><span><b id="me-nick">You</b><span class="small" id="me-sub">Edit profile ›</span></span></button>
     <button class="coin" id="coin-btn"><span class="goldslot"></span><span><span id="coin-n">1 coin</span><small>How it works</small></span></button></div>
   <div class="hintcard" id="hint" hidden><span>Tap your name to change it. Post 7 days in a row to earn a coin.</span><button id="hint-x" aria-label="Close hint">×</button></div>
-  <button class="todaycard" id="todaycard"></button>
-  <div class="legend"><b>Earlier</b><div style="display:flex"><span><i class="dot m"></i>Mellow · shared</span><span><i class="dot b"></i>Bummer · private</span></div></div>
-  <div class="months" id="months"></div>
+  <div class="legend"><div style="display:flex;margin-left:-12px"><span><i class="dot m"></i>Mellow · shared</span><span><i class="dot b"></i>Bummer · private</span></div></div>
+  <div class="months" id="months"><div id="past"></div><button class="todaycard" id="todaycard"></button></div>
 </section>
 
 <style>
@@ -325,11 +325,11 @@ h1,h2,h3,.h2,.display{font-family:Fraunces,Georgia,serif}
 .drawer{position:absolute;inset:0;bottom:calc(var(--bot) + var(--nav));z-index:35;display:none;background:rgba(58,46,43,.3)}
 .drawer.on{display:block}
 .drawer>div{position:absolute;left:0;right:0;bottom:0;background:var(--sheet);border-radius:var(--R) var(--R) 0 0;padding:20px var(--m) 40px;display:grid;gap:14px;animation:up .25s ease-out}
-.intro{position:absolute;inset:0;z-index:95;background:var(--bg);display:none;flex-direction:column;padding:calc(var(--top) + 32px) var(--m) calc(var(--bot) + 20px);text-align:center}
-.intro.on{display:flex}
-.intro .mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px}
-.intro input{border:2px solid var(--clay);border-radius:16px;background:var(--sheet);padding:13px 16px;width:100%;text-align:center;outline:none}
-#app.typing .intro{padding-bottom:var(--kbh,260px)}
+.splash{position:absolute;inset:0;z-index:95;background:var(--bg);display:none;flex-direction:column;padding:calc(var(--top) + 8vh) var(--m) calc(var(--bot) + 28px);text-align:center}
+.splash.on{display:flex}
+.splash h1{margin:0;font-size:clamp(40px,13vw,56px);line-height:1}
+.splash .stage{position:absolute;left:0;right:0;top:34%;height:34%;margin:0}
+.splash .btn{position:relative;margin-top:auto}
 .dsheet-wrap{position:absolute;inset:0;z-index:30;display:none;pointer-events:none}
 .dsheet-wrap.on{display:block}
 .dsheet{pointer-events:auto}
@@ -392,7 +392,7 @@ h1,h2,h3,.h2,.display{font-family:Fraunces,Georgia,serif}
   <button class="plus" id="plus" aria-label="New post"><svg width="26" height="26" viewBox="0 0 22 22"><path d="M11 2v18M2 11h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
   <button data-tab="mellows"><i class="weed-ic"></i>Mellows</button>
 </nav>
-<div class="intro" id="intro" role="dialog" aria-modal="true"></div>
+<div class="splash" id="splash"><h1>Tumbleweed</h1><p class="sub">Less hustle. More you.</p><div class="stage" id="splash-stage" aria-hidden="true"></div><button class="btn" id="start">Start</button></div>
 <div id="kbdock"></div>
 <div class="toast" id="toast"></div>
 <div class="yay" id="yay" aria-live="polite"><div class="ani" id="yay-ani"></div><h2 class="h2" style="margin-top:28px">Right on.</h2></div>
