@@ -478,10 +478,14 @@ $$('.weed-ic').forEach(i => i.innerHTML = WEED(2.6));
 $$('.weed-logo').forEach(i => i.innerHTML = WEED(2));
 $('#nav-ani').innerHTML = animal(S.animal);
 S.opens = (S.opens || 0) + 1; save();
-show(S.opens % 2 === 1 ? 'checkin' : 'you'); // the question shows up every other time the app opens
+show('you');
 hintOn = !S.hintSeen; if (cur === 'you') R.you();
 $('#splash').classList.add('on'); requestAnimationFrame(() => playRoll($('#splash-stage')));
-$('#start').onclick = () => { stopAnims(); $('#splash').classList.remove('on'); if (cur === 'you') R.you(); };
+setTimeout(() => $('#splash').classList.add('ready'), 2000); // the button turns up after the first roll
+$('#start').onclick = () => {
+  $('#splash').classList.add('leaving'); // fades away onto the home screen
+  setTimeout(() => { stopAnims(); $('#splash').classList.remove('on', 'ready', 'leaving'); }, 820);
+};
 // Phone back button / gesture stays inside the app, like a native one (matters most when launched from the home screen).
 const anyOverlay = () => {
   if ($('#dsheet').classList.contains('on')) { closeDay(); return true; }
@@ -497,12 +501,6 @@ addEventListener('popstate', e => {
   else if (stack.length) back();
   else { history.back(); return; }
   try { history.pushState({ tw: 1 }, ''); } catch (er) {}
-});
-// Coming back to the app after a while counts as opening it again (home-screen apps often stay in memory).
-let hiddenAt = 0;
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { hiddenAt = Date.now(); return; }
-  if (hiddenAt && Date.now() - hiddenAt > 30000) { S.opens = (S.opens || 0) + 1; save(); go(S.opens % 2 === 1 ? 'checkin' : 'you', { reset: true }); }
 });
 addEventListener('resize', () => { if ($('#kbdock').classList.contains('on')) $('#app').style.setProperty('--kbh', $('#kbdock').offsetHeight + 'px'); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }
