@@ -341,14 +341,12 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .nav .plus{justify-self:center;width:66px;height:66px;margin-top:-24px;border-radius:50%;background:var(--clay);border:3px solid var(--ink);box-shadow:0 0 0 6px var(--sheet);display:grid;place-items:center}
 .nav .plus svg{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}.nav .plus.on svg{transform:rotate(135deg)}
 .nav .plus{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}.nav .plus:active{transform:scale(.9)}
-.drawer{position:absolute;inset:0;bottom:calc(var(--bot) + var(--nav));z-index:35;background:rgba(58,46,43,.32);visibility:hidden;opacity:0;transition:opacity .35s ease .15s,visibility 0s .5s}
-.drawer.on{visibility:visible;opacity:1;transition:opacity .45s ease}
-.drawer>div{position:absolute;left:0;right:0;bottom:58px;display:flex;justify-content:center;gap:34px}
-.drawer .pop-btn{width:104px;height:104px;border-radius:50%;font-weight:700;font-size:17px;border:3px solid var(--ink);background:var(--orange);color:var(--ink);opacity:0;transform:translate(69px,96px) scale(.15) rotate(-35deg);transition:transform .4s cubic-bezier(.5,-.3,.7,.4),opacity .3s ease .1s}
-.drawer .pop-btn+.pop-btn{background:var(--deep);color:var(--bg);transform:translate(-69px,96px) scale(.15) rotate(35deg)}
-.drawer.on .pop-btn{opacity:1;transform:none;transition:transform .75s cubic-bezier(.34,1.65,.55,1) .05s,opacity .25s ease .05s}
-.drawer.on .pop-btn+.pop-btn{transition-delay:.18s}
-.drawer.on .pop-btn:active{transform:scale(.92);transition-duration:.1s;transition-delay:0s}
+.drawer{position:absolute;inset:0;bottom:calc(var(--bot) + var(--nav));z-index:35;overflow:hidden;background:rgba(58,46,43,.3);visibility:hidden;opacity:0;transition:opacity .3s ease .1s,visibility 0s .4s}
+.drawer.on{visibility:visible;opacity:1;transition:opacity .35s ease}
+.drawer>div{position:absolute;left:0;right:0;bottom:0;background:var(--sheet);border-radius:var(--R) var(--R) 0 0;padding:20px var(--m) 40px;display:grid;gap:14px;transform:translateY(100%);transition:transform .38s cubic-bezier(.4,0,.7,.4)}
+.drawer.on>div{transform:none;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.drawer .btn.mel{background:var(--orange);color:var(--ink)}
+.drawer .btn.bum{background:var(--deep);color:var(--bg)}
 .splash{position:absolute;inset:0;z-index:95;background:var(--bg);display:none;align-items:center;justify-content:center;overflow:hidden;transition:opacity .8s ease,transform .8s ease}
 .splash.on{display:flex}
 .splash.leaving{opacity:0;transform:scale(1.04);pointer-events:none}
@@ -426,8 +424,8 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 <div class="pop-wrap" id="popw"><div class="pop" id="pop" role="dialog"></div></div>
 <div class="menu-catch" id="menu-catch"></div>
 <div class="drawer" id="drawer"><div>
-  <button class="pop-btn" data-go="write">Mellow</button>
-  <button class="pop-btn" data-go="record">Bummer</button>
+  <button class="btn mel" data-go="write">Mellow</button>
+  <button class="btn bum" data-go="record">Bummer</button>
 </div></div>
 <nav class="nav" id="nav">
   <button data-tab="you"><i id="nav-ani"></i>You</button>
@@ -441,14 +439,14 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 </div>
 <div class="rotate"><div><div class="weed-ic" style="width:80px;height:80px;margin:0 auto 12px;color:var(--ink)"></div><p style="margin:0;font-weight:600;font-size:18px">Turn your phone upright.</p><p class="small" style="margin:4px 0 0">Tumbleweed only rolls one way.</p></div></div>
 
-<script src="stories/friendship.js?v=20"></script>
-<script src="stories/family.js?v=20"></script>
-<script src="stories/arts-and-crafts.js?v=20"></script>
-<script src="stories/nature.js?v=20"></script>
-<script src="stories/love.js?v=20"></script>
-<script src="stories/sanctuary.js?v=20"></script>
-<script src="data.js?v=20"></script>
-<script src="keyboard.js?v=20"></script>
-<script src="app.js?v=20"></script>
+<script src="stories/friendship.js?v=21"></script>
+<script src="stories/family.js?v=21"></script>
+<script src="stories/arts-and-crafts.js?v=21"></script>
+<script src="stories/nature.js?v=21"></script>
+<script src="stories/love.js?v=21"></script>
+<script src="stories/sanctuary.js?v=21"></script>
+<script src="data.js?v=21"></script>
+<script src="keyboard.js?v=21"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>
