@@ -363,7 +363,8 @@ R.you = () => {
 const catChip = p => p.cat ? `<span class="cat-ic" style="width:18px;height:18px;display:inline-grid;vertical-align:-4px;margin-right:4px">${catIcon(p.cat)}</span>` : '';
 const row = (d, ps) => { const p = ps[ps.length - 1], dt = parse(d);
   return `<button class="entry${p.feel === 'cute' ? ' loved' : ''}" data-d="${d}" aria-label="${esc(longDay(d))}"><i class="dot ${p.kind}"></i><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><strong>${catChip(p)}${esc(p.title)}</strong>${ps.length > 1 ? `<em>+${ps.length - 1}</em>` : '<span></span>'}</button>`; };
-function renderCal() {
+function renderCal(keep) { // keep: leave the list where the person had scrolled it
+  const list = $('#months'), was = list.scrollTop, atNow = list.scrollHeight - list.clientHeight - was < 5;
   const m = byDate(), t = today(), mine = m[t] || [], dt = parse(t);
   $('#todaycard').innerHTML = `<div class="thead"><span class="big display">Today</span><p>${WEEK[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]}</p></div>` +
     mine.map((p, i) => i < mine.length - 2 ? '' : `<button class="tline${p.feel === 'cute' ? ' loved' : ''}" data-i="${i}"><i class="dot ${p.kind}"></i><span>${catChip(p)}${esc(p.title)}</span><small>${esc(p.time || '')}</small></button>`).join('') +
@@ -375,7 +376,8 @@ function renderCal() {
     html += row(d, m[d]);
   });
   $('#past').innerHTML = html;
-  requestAnimationFrame(() => { $('#months').scrollTop = $('#months').scrollHeight; });
+  if (keep) list.scrollTop = atNow ? list.scrollHeight : was;
+  else requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
 }
 $('#months').addEventListener('scroll', () => {
   const el = $('#months'), s = $('#s-you');
@@ -448,9 +450,9 @@ function burst() {
   setTimeout(() => {
     bursting = false; a.cancel(); sh.style.opacity = ''; sh.style.transform = ''; sh.classList.remove('lift'); sh.getAnimations({ subtree: true }).forEach(x => x.cancel());
     const at = S.posts.indexOf(p); if (at < 0) return;
-    S.posts.splice(at, 1); save(); closeDay(); renderCal();
+    S.posts.splice(at, 1); save(); closeDay(); renderCal(true);
     toast('Gone.'); const u = document.createElement('button'); u.textContent = 'Undo';
-    u.onclick = () => { S.posts.splice(at, 0, p); save(); renderCal(); $('#toast').classList.remove('on'); };
+    u.onclick = () => { S.posts.splice(at, 0, p); save(); renderCal(true); $('#toast').classList.remove('on'); };
     $('#toast').appendChild(u);
   }, T + 40);
 }
