@@ -410,9 +410,9 @@ function burst() {
   const cx = r.left - app.left + w / 2, cy = r.top - app.top + hh / 2 - lift;
   const round = `inset(${(hh - d) / 2}px ${(w - d) / 2}px round ${d / 2}px)`;
   const slow = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const T = slow ? 1 : 950;
+  const T = slow ? 700 : 950;
   [...sh.children].forEach(c => c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T * .25, fill: 'forwards' }));
-  const a = sh.animate([
+  const a = sh.animate(slow ? [{ opacity: 1, transform: from }, { opacity: 0, transform: from }] : [
     { offset: 0, transform: from, clipPath: 'inset(0px 0px round 24px)', opacity: 1, easing: 'cubic-bezier(.4,0,.2,1)' },
     { offset: .55, transform: `translateY(${-lift * .8}px) scale(1)`, clipPath: round, opacity: 1, easing: 'ease-in-out' },
     { offset: .82, transform: `translateY(${-lift}px) scale(1.06)`, clipPath: round, opacity: 1, easing: 'ease-out' },
@@ -448,10 +448,10 @@ function burst() {
     sh.style.transform = dy > 0 && !exp ? `translateY(${dy}px)` : up && bum ? `translateY(${dy * .8}px)` : '';
     sh.style.height = up && !bum ? `${h0 - dy * (sh.dataset.more ? 1 : .12)}px` : dy > 0 && exp ? `${h0 - dy}px` : '';
   });
-  const end = () => {
-    if (y0 === null) return; y0 = null; sh.classList.remove('drag');
+  const end = e => {
+    if (y0 === null) return; if (e.type === 'pointerup') dy = e.clientY - y0; y0 = null; sh.classList.remove('drag');
     const bum = sh.classList.contains('b');
-    if (dy < -40 && bum) return burst(); // starts from where it is, so there is no jump
+    if (dy < -24 && bum) return burst(); // starts from where it is, so there is no jump
     const from = { height: sh.offsetHeight + 'px', transform: sh.style.transform || 'translateY(0px)' };
     sh.style.height = ''; sh.style.transform = ''; sh.classList.remove('lift');
     if (dy < -40 && sh.dataset.more) sh.classList.add('exp');
