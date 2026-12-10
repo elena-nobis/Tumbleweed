@@ -52,7 +52,7 @@ window.TWKeyboard = (() => {
     if (k === 'return') {
       const f = field(); if (!f) return;
       if (f.tagName === 'TEXTAREA') { insert('\n'); autoShift(); }
-      else f.dispatchEvent(new CustomEvent('kbreturn', { bubbles: true }));
+      else { f.dispatchEvent(new CustomEvent('kbreturn', { bubbles: true })); f.blur(); }
       return;
     }
     insert(layout === 'abc' && shift ? k.toUpperCase() : k);
@@ -61,6 +61,7 @@ window.TWKeyboard = (() => {
   }
   function label(k) {
     if (k === 'space') return 'space';
+    if (k === 'return') return field() && field().tagName === 'INPUT' ? 'done' : 'return';
     if (k === '⇧') return `<svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true"><path d="M11 2 2 11h5v7h8v-7h5Z" fill="${shift ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>${caps ? '<path d="M7 19h8" stroke="currentColor" stroke-width="1.8"/>' : ''}</svg>`;
     if (k === '⌫') return '<svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M8 2h15a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 23 18H8l-6.5-8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11.5 6.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
     return layout === 'abc' && shift && k.length === 1 ? k.toUpperCase() : k;
@@ -82,7 +83,7 @@ window.TWKeyboard = (() => {
       e.preventDefault(); // keep the caret in the field
       const k = b.dataset.k;
       b.classList.add('kb-down');
-      if (k.length === 1 && layout) { b.dataset.pop = label(k); }
+      if (k.length === 1 && k !== '⌫' && k !== '⇧') { b.dataset.pop = label(k); }
       press(k);
       if (k === '⌫') { clearTimeout(repeatT); clearInterval(repeatI); repeatT = setTimeout(() => { repeatI = setInterval(() => { backspace(); }, 70); }, 420); }
     });
@@ -90,5 +91,5 @@ window.TWKeyboard = (() => {
     el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('pointerleave', up);
     document.addEventListener('focusin', e => { const f = e.target.closest && e.target.closest('[data-kb]'); if (f) { target = f; if (layout !== 'abc') { layout = 'abc'; } caps = false; render(); autoShift(); } });
   }
-  return { mount, focus: f => { target = f; f.focus({ preventScroll: true }); autoShift(); }, autoShift };
+  return { mount, refresh: render, focus: f => { target = f; f.focus({ preventScroll: true }); autoShift(); }, autoShift };
 })();

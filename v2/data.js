@@ -2,22 +2,22 @@
 window.TW_DATA = (() => {
   const CATS = [
     { id: 'Friendship', desc: 'Your people, no rush' },
-    { id: 'Family', desc: 'Taking it slow with the folks' },
-    { id: 'Arts & Crafts', desc: 'Making stuff. Badly’s totally fine' },
+    { id: 'Family', desc: 'Slow time at home' },
+    { id: 'Arts & Crafts', desc: 'Making things, even badly' },
     { id: 'Nature', desc: 'Out there, nowhere to be' },
-    { id: 'Love', desc: 'Doing nothing, together. Nice.' },
-    { id: 'Sanctuary', desc: 'Your own quiet corner, man' },
+    { id: 'Love', desc: 'Doing nothing, together' },
+    { id: 'Sanctuary', desc: 'Your own quiet corner' },
   ];
 
   const PROMPTS = [
     'Whose message are you still chewing on?',
     'What did your body want today?',
-    'What little thing made you grin today?',
-    'Five minutes anywhere. Where to, man?',
-    'One thing that really got to you today',
-    'What’d you let yourself off the hook for?',
-    'What’d you pull off today?',
-    'What tune keeps rolling around in there?',
+    'What little thing made you smile today?',
+    'Five minutes anywhere. Where to?',
+    'One thing that got to you today',
+    'What did you let yourself off the hook for?',
+    'What did you pull off today?',
+    'What tune keeps playing in your head?',
     'Ten seconds to yell anything. Go.',
   ];
 
@@ -143,11 +143,11 @@ window.TW_DATA = (() => {
   const SEED_END = '2026-12-08';
 
   const DRIFT = [
-    ['Cheetah', 0, 'You’re zipping from one thing to the next, man. Fast, sure. But when’d you last look around?'],
+    ['Cheetah', 0, 'You’re zipping from one thing to the next. Fast, sure. But when’d you last look around?'],
     ['Dog', 30, 'You still chase every ball they throw. But sometimes you stop to sniff something for no reason. That’s nice.'],
     ['Lizard', 60, 'You found your patch of sun and you can just sit in it. No guilt. Well, almost no guilt.'],
-    ['Cat', 95, 'You nap without saying sorry and leave notifications hanging. The to-do list can wait outside, man.'],
-    ['Panda', 120, 'You chew slow, sit wherever’s comfy and nobody rushes you. The bamboo’s not going anywhere, man.'],
+    ['Cat', 95, 'You nap without saying sorry and leave notifications hanging. The to-do list can wait outside.'],
+    ['Panda', 120, 'You chew slow, sit wherever’s comfy and nobody rushes you. The bamboo’s not going anywhere.'],
     ['Sloth', 160, 'You only move when it’s really worth it. Some folks call it lazy. You call it knowing what matters.'],
     ['Turtle', 250, 'You carry your calm around with you. When things get loud, you just go inside for a while.'],
     ['Snail', 400, 'You leave a little trail of you wherever you go, and you’re never late. Because who’s counting?'],

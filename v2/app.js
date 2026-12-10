@@ -29,9 +29,9 @@ const ANIMALS = {
   Turtle: '<path d="M2 46C3.3 23.3 13 11.3 31 10C49 11.3 58.7 23.3 60 46Z" fill="#1A1A1A"/><path d="M13 38 18 24M18 24 31 19M18 24 10 20M31 19 44 24M31 19V12M44 24 49 38M44 24 52 20" stroke-width="1.6" stroke-linecap="round" stroke="#FAFAFA"/><ellipse cx="31" cy="42" rx="16" ry="14" fill="#1A1A1A"/><ellipse cx="31" cy="42" rx="13.5" ry="11.5" fill="none" stroke-width="2.5" stroke="#FAFAFA"/><circle cx="24" cy="39" r="4" fill="#FAFAFA"/><circle cx="38" cy="39" r="4" fill="#FAFAFA"/><circle cx="24.25" cy="39.25" r="1.75" fill="#1A1A1A"/><circle cx="38.25" cy="39.25" r="1.75" fill="#1A1A1A"/><path d="M25 49C29 51 33 51 37 49" stroke-width="1.6" stroke-linecap="round" stroke="#FAFAFA"/>',
   Snail: '<circle cx="31" cy="23" r="20" fill="#1A1A1A"/><path d="M31 23C33 23 34 22 34 20C34 17.3 32.7 16 30 16C26.7 16 25 17.7 25 21C25 25 27.3 27 32 27C36.7 27 39 24.7 39 20" stroke-width="2" stroke-linecap="round" stroke="#FAFAFA"/><path d="M24 33 19 24M38 33 43 24" stroke-width="1.8" stroke-linecap="round" stroke="#FAFAFA"/><circle cx="19" cy="23" r="2.5" fill="#FAFAFA"/><circle cx="43" cy="23" r="2.5" fill="#FAFAFA"/><ellipse cx="31" cy="44" rx="17" ry="13" fill="#1A1A1A"/><ellipse cx="31" cy="44" rx="14.5" ry="10.5" fill="none" stroke-width="2.5" stroke="#FAFAFA"/><circle cx="24" cy="41.5" r="3.5" fill="#FAFAFA"/><circle cx="38" cy="41.5" r="3.5" fill="#FAFAFA"/><circle cx="24.25" cy="41.75" r="1.75" fill="#1A1A1A"/><circle cx="38.25" cy="41.75" r="1.75" fill="#1A1A1A"/><path d="M27 49C29.7 51 32.3 51 35 49" stroke-width="1.6" stroke-linecap="round" stroke="#FAFAFA"/>',
   Lizard: '<path d="M29.1 58C17.1 54.7 9.5 46 6.1 32C4.8 17.3 12.5 8.7 29.1 6C45.8 8.7 53.5 17.3 52.1 32C48.8 46 41.1 54.7 29.1 58Z" fill="#1A1A1A"/><circle cx="26" cy="12" r="1.5" fill="#FAFAFA"/><circle cx="31" cy="10.5" r="1.5" fill="#FAFAFA"/><circle cx="36" cy="12" r="1.5" fill="#FAFAFA"/><circle cx="28.5" cy="17" r="1.5" fill="#FAFAFA"/><circle cx="33.5" cy="17" r="1.5" fill="#FAFAFA"/><ellipse cx="17" cy="29.5" rx="6" ry="6.5" fill="#FAFAFA"/><ellipse cx="45" cy="29.5" rx="6" ry="6.5" fill="#FAFAFA"/><ellipse cx="17" cy="29.5" rx="1.5" ry="5.5" fill="#1A1A1A"/><ellipse cx="45" cy="29.5" rx="1.5" ry="5.5" fill="#1A1A1A"/><path d="M19 40C27 43.3 35 43.3 43 40" stroke-width="1.6" stroke-linecap="round" stroke="#FAFAFA"/>',
-  Rock: '<path d="M5 43C2.3 33.7 5 26.3 13 21C18.3 13 25.7 10.3 35 13C45.7 14.3 51.7 20.3 53 31C55.7 40.3 52.3 46.3 43 49H15C9.7 49 6.3 47 5 43Z" fill="#1A1A1A"/><path d="M40 21C44 22.3 46.7 24.7 48 28" stroke-width="1.6" stroke-linecap="round" stroke="#FAFAFA"/><circle cx="24" cy="32" r="2" fill="#FAFAFA"/><circle cx="38" cy="32" r="2" fill="#FAFAFA"/><path d="M27 40H35" stroke-width="1.6" stroke-linecap="round" stroke="#FAFAFA"/>',
+  Rock: '<path d="M4 48 11 27 24 14 42 17 54 31 58 48Z" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/><path d="M24 14 29 25 42 17M29 25 11 27" fill="none" stroke="#FAFAFA" stroke-width="1.8" stroke-linejoin="round"/><circle cx="23" cy="36" r="2.6" fill="#FAFAFA"/><circle cx="40" cy="36" r="2.6" fill="#FAFAFA"/><path d="M27 42q4.5 3 9 0" fill="none" stroke="#FAFAFA" stroke-width="2" stroke-linecap="round"/>',
 };
-const HAPPY = {"Panda": "<circle cx=\"15.5\" cy=\"13.5\" r=\"8.5\" fill=\"#1A1A1A\"/><circle cx=\"46.5\" cy=\"13.5\" r=\"8.5\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"34\" rx=\"26\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"34\" rx=\"22.5\" ry=\"19.5\" fill=\"#FAFAFA\"/><ellipse cx=\"22\" cy=\"32\" rx=\"6\" ry=\"8\" transform=\"rotate(30 22 32)\" fill=\"#1A1A1A\"/><ellipse cx=\"40\" cy=\"32\" rx=\"6\" ry=\"8\" transform=\"rotate(-30 40 32)\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"42.75\" rx=\"4\" ry=\"2.75\" fill=\"#1A1A1A\"/><path d=\"M20 33C21.8 29 23.7 29 25.5 33\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M36.5 33C38.3 29 40.2 29 42 33\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M27 46.5C29.7 52.5 32.3 52.5 35 46.5Z\" fill=\"#1A1A1A\"/>", "Cheetah": "<circle cx=\"15.5\" cy=\"13.5\" r=\"6.5\" fill=\"#1A1A1A\"/><circle cx=\"46.5\" cy=\"13.5\" r=\"6.5\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"33\" rx=\"25\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"33\" rx=\"22\" ry=\"20\" fill=\"#FAFAFA\"/><circle cx=\"20.75\" cy=\"17.75\" r=\"1.75\" fill=\"#1A1A1A\"/><circle cx=\"27.5\" cy=\"15.5\" r=\"1.5\" fill=\"#1A1A1A\"/><circle cx=\"34.5\" cy=\"15.5\" r=\"1.5\" fill=\"#1A1A1A\"/><circle cx=\"41.75\" cy=\"17.75\" r=\"1.75\" fill=\"#1A1A1A\"/><circle cx=\"14.5\" cy=\"31.5\" r=\"1.5\" fill=\"#1A1A1A\"/><circle cx=\"47.5\" cy=\"31.5\" r=\"1.5\" fill=\"#1A1A1A\"/><path d=\"M22.9 31C21.9 36.3 22.7 41.3 25.4 46\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M38 31C39 36.3 38.2 41.3 35.5 46\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M27.5 38H34.5L31 42Z\" fill=\"#1A1A1A\"/><path d=\"M19.5 26.5C21.8 22.5 24.2 22.5 26.5 26.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M35.5 26.5C37.8 22.5 40.2 22.5 42.5 26.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M27 43C29.7 48.3 32.3 48.3 35 43Z\" fill=\"#1A1A1A\"/>", "Dog": "<path d=\"M15 11C7 12.3 3.4 19 4 31C4.7 37.7 7.4 40 12 38C14 30 16 22.3 18 15Z\" fill=\"#1A1A1A\"/><path d=\"M46 11C54 12.3 57.7 19 57 31C56.3 37.7 53.7 40 49 38C47 30 45 22.3 43 15Z\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"31\" rx=\"20\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"31\" rx=\"17\" ry=\"20\" fill=\"#FAFAFA\"/><ellipse cx=\"37.5\" cy=\"26\" rx=\"6.5\" ry=\"6\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"38.5\" rx=\"5\" ry=\"3.5\" fill=\"#1A1A1A\"/><path d=\"M20.5 25.5C22.5 21.5 24.5 21.5 26.5 25.5\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M34.5 25C36.5 21 38.5 21 40.5 25\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26 43C29.3 49.7 32.7 49.7 36 43Z\" fill=\"#1A1A1A\"/>", "Lizard": "<path d=\"M29.1 58C17.1 54.7 9.5 46 6.1 32C4.8 17.3 12.5 8.7 29.1 6C45.8 8.7 53.5 17.3 52.1 32C48.8 46 41.1 54.7 29.1 58Z\" fill=\"#1A1A1A\"/><circle cx=\"26\" cy=\"12\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"31\" cy=\"10.5\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"36\" cy=\"12\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"28.5\" cy=\"17\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"33.5\" cy=\"17\" r=\"1.5\" fill=\"#FAFAFA\"/><ellipse cx=\"17\" cy=\"29.5\" rx=\"6\" ry=\"6.5\" fill=\"#FAFAFA\"/><ellipse cx=\"45\" cy=\"29.5\" rx=\"6\" ry=\"6.5\" fill=\"#FAFAFA\"/><path d=\"M13.5 28.5C15.8 24.5 18.2 24.5 20.5 28.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M41.5 28.5C43.8 24.5 46.2 24.5 48.5 28.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M24 39C28.7 45 33.3 45 38 39Z\" fill=\"#FAFAFA\"/>", "Cat": "<path d=\"M9 30 12 5 27 16Z\" fill=\"#1A1A1A\"/><path d=\"M53 30 50 5 35 16Z\" fill=\"#1A1A1A\"/><path d=\"M13.5 21 15 11 22 16Z\" fill=\"#FAFAFA\"/><path d=\"M48.5 21 47 11 40 16Z\" fill=\"#FAFAFA\"/><ellipse cx=\"31\" cy=\"34\" rx=\"23\" ry=\"20\" fill=\"#1A1A1A\"/><path d=\"M28.5 37H33.5L31 40Z\" fill=\"#FAFAFA\"/><path d=\"M21 39 12 37M21 42 12 43M41 39 50 37M41 42 50 43\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M18 27.25C20.7 22.6 23.3 22.6 26 27.25\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M36 27.25C38.7 22.6 41.3 22.6 44 27.25\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M27 41C29.7 46.3 32.3 46.3 35 41Z\" fill=\"#FAFAFA\"/>", "Sloth": "<ellipse cx=\"31\" cy=\"32\" rx=\"24\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"33\" rx=\"19\" ry=\"17\" fill=\"#FAFAFA\"/><path d=\"M13.8 23.1C18.5 19.8 22.8 20.4 26.8 25.1C24.1 28.4 20.1 29.8 14.8 29.1C12.8 27.8 12.5 25.8 13.8 23.1Z\" fill=\"#1A1A1A\"/><path d=\"M47 23.1C42.3 19.8 38 20.4 34 25.1C36.7 28.4 40.7 29.8 46 29.1C48 27.8 48.3 25.8 47 23.1Z\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"37\" rx=\"4\" ry=\"3\" fill=\"#1A1A1A\"/><path d=\"M19.75 27.25C21.4 23.9 23.1 23.9 24.75 27.25\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M37.25 27.25C38.9 23.9 40.6 23.9 42.25 27.25\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26 41C29.3 47.7 32.7 47.7 36 41Z\" fill=\"#1A1A1A\"/>", "Turtle": "<path d=\"M2 46C3.3 23.3 13 11.3 31 10C49 11.3 58.7 23.3 60 46Z\" fill=\"#1A1A1A\"/><path d=\"M13 38 18 24M18 24 31 19M18 24 10 20M31 19 44 24M31 19V12M44 24 49 38M44 24 52 20\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><ellipse cx=\"31\" cy=\"42\" rx=\"16\" ry=\"14\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"42\" rx=\"13.5\" ry=\"11.5\" fill=\"none\" stroke-width=\"2.5\" stroke=\"#FAFAFA\"/><path d=\"M20.5 38C22.8 34 25.2 34 27.5 38\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M34.5 38C36.8 34 39.2 34 41.5 38\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26 47C29.3 52.3 32.7 52.3 36 47Z\" fill=\"#FAFAFA\"/>", "Rock": "<path d=\"M5 43C2.3 33.7 5 26.3 13 21C18.3 13 25.7 10.3 35 13C45.7 14.3 51.7 20.3 53 31C55.7 40.3 52.3 46.3 43 49H15C9.7 49 6.3 47 5 43Z\" fill=\"#1A1A1A\"/><path d=\"M40 21C44 22.3 46.7 24.7 48 28\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M21 31.5C23 27.5 25 27.5 27 31.5\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M35 31.5C37 27.5 39 27.5 41 31.5\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M27 39C29.7 44.3 32.3 44.3 35 39Z\" fill=\"#FAFAFA\"/>", "Snail": "<circle cx=\"31\" cy=\"23\" r=\"20\" fill=\"#1A1A1A\"/><path d=\"M31 23C33 23 34 22 34 20C34 17.3 32.7 16 30 16C26.7 16 25 17.7 25 21C25 25 27.3 27 32 27C36.7 27 39 24.7 39 20\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M24 33 19 24M38 33 43 24\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><circle cx=\"19\" cy=\"23\" r=\"2.5\" fill=\"#FAFAFA\"/><circle cx=\"43\" cy=\"23\" r=\"2.5\" fill=\"#FAFAFA\"/><ellipse cx=\"31\" cy=\"44\" rx=\"17\" ry=\"13\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"44\" rx=\"14.5\" ry=\"10.5\" fill=\"none\" stroke-width=\"2.5\" stroke=\"#FAFAFA\"/><path d=\"M20.5 40.5C22.8 36.5 25.2 36.5 27.5 40.5\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M34.5 40.5C36.8 36.5 39.2 36.5 41.5 40.5\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26.5 47C29.5 51.7 32.5 51.7 35.5 47Z\" fill=\"#FAFAFA\"/>"};
+const HAPPY = {"Panda": "<circle cx=\"15.5\" cy=\"13.5\" r=\"8.5\" fill=\"#1A1A1A\"/><circle cx=\"46.5\" cy=\"13.5\" r=\"8.5\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"34\" rx=\"26\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"34\" rx=\"22.5\" ry=\"19.5\" fill=\"#FAFAFA\"/><ellipse cx=\"22\" cy=\"32\" rx=\"6\" ry=\"8\" transform=\"rotate(30 22 32)\" fill=\"#1A1A1A\"/><ellipse cx=\"40\" cy=\"32\" rx=\"6\" ry=\"8\" transform=\"rotate(-30 40 32)\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"42.75\" rx=\"4\" ry=\"2.75\" fill=\"#1A1A1A\"/><path d=\"M20 33C21.8 29 23.7 29 25.5 33\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M36.5 33C38.3 29 40.2 29 42 33\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M27 46.5C29.7 52.5 32.3 52.5 35 46.5Z\" fill=\"#1A1A1A\"/>", "Cheetah": "<circle cx=\"15.5\" cy=\"13.5\" r=\"6.5\" fill=\"#1A1A1A\"/><circle cx=\"46.5\" cy=\"13.5\" r=\"6.5\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"33\" rx=\"25\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"33\" rx=\"22\" ry=\"20\" fill=\"#FAFAFA\"/><circle cx=\"20.75\" cy=\"17.75\" r=\"1.75\" fill=\"#1A1A1A\"/><circle cx=\"27.5\" cy=\"15.5\" r=\"1.5\" fill=\"#1A1A1A\"/><circle cx=\"34.5\" cy=\"15.5\" r=\"1.5\" fill=\"#1A1A1A\"/><circle cx=\"41.75\" cy=\"17.75\" r=\"1.75\" fill=\"#1A1A1A\"/><circle cx=\"14.5\" cy=\"31.5\" r=\"1.5\" fill=\"#1A1A1A\"/><circle cx=\"47.5\" cy=\"31.5\" r=\"1.5\" fill=\"#1A1A1A\"/><path d=\"M22.9 31C21.9 36.3 22.7 41.3 25.4 46\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M38 31C39 36.3 38.2 41.3 35.5 46\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M27.5 38H34.5L31 42Z\" fill=\"#1A1A1A\"/><path d=\"M19.5 26.5C21.8 22.5 24.2 22.5 26.5 26.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M35.5 26.5C37.8 22.5 40.2 22.5 42.5 26.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M27 43C29.7 48.3 32.3 48.3 35 43Z\" fill=\"#1A1A1A\"/>", "Dog": "<path d=\"M15 11C7 12.3 3.4 19 4 31C4.7 37.7 7.4 40 12 38C14 30 16 22.3 18 15Z\" fill=\"#1A1A1A\"/><path d=\"M46 11C54 12.3 57.7 19 57 31C56.3 37.7 53.7 40 49 38C47 30 45 22.3 43 15Z\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"31\" rx=\"20\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"31\" rx=\"17\" ry=\"20\" fill=\"#FAFAFA\"/><ellipse cx=\"37.5\" cy=\"26\" rx=\"6.5\" ry=\"6\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"38.5\" rx=\"5\" ry=\"3.5\" fill=\"#1A1A1A\"/><path d=\"M20.5 25.5C22.5 21.5 24.5 21.5 26.5 25.5\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M34.5 25C36.5 21 38.5 21 40.5 25\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26 43C29.3 49.7 32.7 49.7 36 43Z\" fill=\"#1A1A1A\"/>", "Lizard": "<path d=\"M29.1 58C17.1 54.7 9.5 46 6.1 32C4.8 17.3 12.5 8.7 29.1 6C45.8 8.7 53.5 17.3 52.1 32C48.8 46 41.1 54.7 29.1 58Z\" fill=\"#1A1A1A\"/><circle cx=\"26\" cy=\"12\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"31\" cy=\"10.5\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"36\" cy=\"12\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"28.5\" cy=\"17\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"33.5\" cy=\"17\" r=\"1.5\" fill=\"#FAFAFA\"/><ellipse cx=\"17\" cy=\"29.5\" rx=\"6\" ry=\"6.5\" fill=\"#FAFAFA\"/><ellipse cx=\"45\" cy=\"29.5\" rx=\"6\" ry=\"6.5\" fill=\"#FAFAFA\"/><path d=\"M13.5 28.5C15.8 24.5 18.2 24.5 20.5 28.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M41.5 28.5C43.8 24.5 46.2 24.5 48.5 28.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M24 39C28.7 45 33.3 45 38 39Z\" fill=\"#FAFAFA\"/>", "Cat": "<path d=\"M9 30 12 5 27 16Z\" fill=\"#1A1A1A\"/><path d=\"M53 30 50 5 35 16Z\" fill=\"#1A1A1A\"/><path d=\"M13.5 21 15 11 22 16Z\" fill=\"#FAFAFA\"/><path d=\"M48.5 21 47 11 40 16Z\" fill=\"#FAFAFA\"/><ellipse cx=\"31\" cy=\"34\" rx=\"23\" ry=\"20\" fill=\"#1A1A1A\"/><path d=\"M28.5 37H33.5L31 40Z\" fill=\"#FAFAFA\"/><path d=\"M21 39 12 37M21 42 12 43M41 39 50 37M41 42 50 43\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M18 27.25C20.7 22.6 23.3 22.6 26 27.25\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M36 27.25C38.7 22.6 41.3 22.6 44 27.25\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M27 41C29.7 46.3 32.3 46.3 35 41Z\" fill=\"#FAFAFA\"/>", "Sloth": "<ellipse cx=\"31\" cy=\"32\" rx=\"24\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"33\" rx=\"19\" ry=\"17\" fill=\"#FAFAFA\"/><path d=\"M13.8 23.1C18.5 19.8 22.8 20.4 26.8 25.1C24.1 28.4 20.1 29.8 14.8 29.1C12.8 27.8 12.5 25.8 13.8 23.1Z\" fill=\"#1A1A1A\"/><path d=\"M47 23.1C42.3 19.8 38 20.4 34 25.1C36.7 28.4 40.7 29.8 46 29.1C48 27.8 48.3 25.8 47 23.1Z\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"37\" rx=\"4\" ry=\"3\" fill=\"#1A1A1A\"/><path d=\"M19.75 27.25C21.4 23.9 23.1 23.9 24.75 27.25\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M37.25 27.25C38.9 23.9 40.6 23.9 42.25 27.25\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26 41C29.3 47.7 32.7 47.7 36 41Z\" fill=\"#1A1A1A\"/>", "Turtle": "<path d=\"M2 46C3.3 23.3 13 11.3 31 10C49 11.3 58.7 23.3 60 46Z\" fill=\"#1A1A1A\"/><path d=\"M13 38 18 24M18 24 31 19M18 24 10 20M31 19 44 24M31 19V12M44 24 49 38M44 24 52 20\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><ellipse cx=\"31\" cy=\"42\" rx=\"16\" ry=\"14\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"42\" rx=\"13.5\" ry=\"11.5\" fill=\"none\" stroke-width=\"2.5\" stroke=\"#FAFAFA\"/><path d=\"M20.5 38C22.8 34 25.2 34 27.5 38\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M34.5 38C36.8 34 39.2 34 41.5 38\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26 47C29.3 52.3 32.7 52.3 36 47Z\" fill=\"#FAFAFA\"/>", "Rock": "<path d=\"M4 48 11 27 24 14 42 17 54 31 58 48Z\" fill=\"#1A1A1A\" stroke=\"#1A1A1A\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M24 14 29 25 42 17M29 25 11 27\" fill=\"none\" stroke=\"#FAFAFA\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M19 37q4-5 8 0M36 37q4-5 8 0M25 41q6.5 7 13 0\" fill=\"none\" stroke=\"#FAFAFA\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>", "Snail": "<circle cx=\"31\" cy=\"23\" r=\"20\" fill=\"#1A1A1A\"/><path d=\"M31 23C33 23 34 22 34 20C34 17.3 32.7 16 30 16C26.7 16 25 17.7 25 21C25 25 27.3 27 32 27C36.7 27 39 24.7 39 20\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M24 33 19 24M38 33 43 24\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><circle cx=\"19\" cy=\"23\" r=\"2.5\" fill=\"#FAFAFA\"/><circle cx=\"43\" cy=\"23\" r=\"2.5\" fill=\"#FAFAFA\"/><ellipse cx=\"31\" cy=\"44\" rx=\"17\" ry=\"13\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"44\" rx=\"14.5\" ry=\"10.5\" fill=\"none\" stroke-width=\"2.5\" stroke=\"#FAFAFA\"/><path d=\"M20.5 40.5C22.8 36.5 25.2 36.5 27.5 40.5\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M34.5 40.5C36.8 36.5 39.2 36.5 41.5 40.5\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26.5 47C29.5 51.7 32.5 51.7 35.5 47Z\" fill=\"#FAFAFA\"/>"};
 const RAYS = '<svg class="rays" viewBox="0 0 100 100" aria-hidden="true">' + Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4 - Math.PI / 2, c = Math.cos(a), s = Math.sin(a); return `<line x1="${(50 + c * 41).toFixed(1)}" y1="${(50 + s * 41).toFixed(1)}" x2="${(50 + c * 48).toFixed(1)}" y2="${(50 + s * 48).toFixed(1)}" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" style="animation-delay:${i * 30}ms"/>`; }).join('') + '</svg>';
 const animal = (name, happy) => `<svg viewBox="0 0 62 62" width="100%" height="100%" fill="none" aria-hidden="true">${((happy ? HAPPY : ANIMALS)[name] || ANIMALS.Panda)
   .replace(/fill="#1A1A1A"/g, 'fill="currentColor"').replace(/stroke="#1A1A1A"/g, 'stroke="currentColor"')
@@ -144,7 +144,7 @@ function playFire(stage) {
 }
 
 /* ---------- storage ---------- */
-const KEY = 'tumbleweed.site.v1-new';
+const KEY = 'tumbleweed.site.v2-ui';
 let MEM = null;
 const load = () => { try { const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : MEM; } catch (e) { return MEM; } };
 const save = () => { MEM = S; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -156,7 +156,7 @@ function seed() {
     if (v.m) posts.push({ id: 'h' + i + 'm', date, time: (8 + (i * 5) % 14) + ':' + pad((i * 17) % 60), kind: 'm', title: v.m[0], cat: v.m[1], body: v.m[2] });
     if (v.b) posts.push({ id: 'h' + i + 'b', date, kind: 'b', title: v.b });
   });
-  return { v: 1, nick: 'Everyman', animal: 'Panda', since: addDays(D.H[0][0], shift), posts, coins: 1, coinDay: null, level: 0, praised: {}, hidden: {}, streakShown: null, checkin: null, banner: true, praiseTotal: 132 };
+  return { v: 1, nick: 'You', animal: 'Panda', since: addDays(D.H[0][0], shift), posts, coins: 1, coinDay: null, level: 0, praised: {}, hidden: {}, streakShown: null, checkin: null, banner: true, praiseTotal: 132 };
 }
 let S = load() || seed(); S.seen = S.seen || {}; save();
 
@@ -180,35 +180,37 @@ function popover(html, anchor) {
   $('#popw').classList.add('on');
 }
 $('#popw').addEventListener('click', () => $('#popw').classList.remove('on'));
-const COIN_TEXT = 'Seven days rolling and you get your first coin. After that it’s one a day, as long as you keep rolling.';
+const COIN_TEXT = 'Post 7 days in a row to get a coin, then one a day while you keep going. Spend a coin to read more mellows.';
+const GOLD = '<svg class="gold" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#C8901F"/><circle cx="16" cy="15" r="13" fill="#F4C34A"/><circle cx="16" cy="15" r="9" fill="none" stroke="#C8901F" stroke-width="1.6"/><path d="M16 9.5l1.7 3.6 3.9.5-2.9 2.7.8 3.9-3.5-2-3.5 2 .8-3.9-2.9-2.7 3.9-.5z" fill="#FFF1C2"/></svg>';
 
 /* ---------- router ---------- */
 let stack = [], cur = null;
 const NAV = { checkin: 'you', category: 'you', record: 'you', you: 'you', drift: 'you', mine: 'you', mellows: 'mellows', list: 'mellows', post: 'mellows', sent: 'mellows' };
-const KB = { write: '#w-title', bname: '#b-title' };
 function go(name, o = {}) {
   if (o.reset) stack = []; else if (cur && cur !== name && !o.replace) stack.push(cur);
   show(name, false, o);
 }
 function back() { const p = stack.pop(); show(p || 'you', true); }
 function show(name, isBack, o = {}) {
-  closeDay(); closeCompose(); closeMenu(); $('#popw').classList.remove('on'); clearTimeout(sentT);
+  closeDay(); closeCompose(); closeMenu(); if (document.activeElement?.matches('[data-kb]')) document.activeElement.blur(); if (name !== 'record') stopRec(true); $('#popw').classList.remove('on'); clearTimeout(sentT);
   $$('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
   cur = name;
   const tab = NAV[name];
   $('#nav').classList.toggle('on', !!tab);
   $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab && (name === 'you' || name === 'mellows' || name === 'list' || name === 'post' || name === 'mine' || name === 'drift' || name === 'sent')));
-  const kb = KB[name];
-  $('#kbdock').classList.toggle('on', !!kb);
-  if (kb) requestAnimationFrame(() => { $('#app').style.setProperty('--kbh', $('#kbdock').offsetHeight + 'px'); });
   if (R[name]) R[name](isBack, o);
-  if (kb && !isBack) setTimeout(() => TWKeyboard.focus($(kb)), 60);
 }
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if (g) { const t = g.dataset.go; go(t, { reset: t === 'you' || t === 'checkin' }); return; }
   if (e.target.closest('[data-back]')) { back(); return; }
   const tb = e.target.closest('[data-tab]'); if (tb) go(tb.dataset.tab, { reset: true });
 });
+
+// the keyboard shows up only while a field is being typed in
+const typing = on => { $('#kbdock').classList.toggle('on', on); $('#app').classList.toggle('typing', on); if (on) $('#app').style.setProperty('--kbh', $('#kbdock').offsetHeight + 'px'); };
+document.addEventListener('focusin', e => { if (e.target.matches('[data-kb]')) { typing(true); setTimeout(() => TWKeyboard.refresh(), 0); } });
+document.addEventListener('focusout', e => { if (e.target.matches('[data-kb]')) setTimeout(() => { if (!document.activeElement?.matches('[data-kb]')) typing(false); }, 0); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input[data-kb]')) e.target.blur(); });
 
 /* ---------- screens ---------- */
 const R = {};
@@ -231,12 +233,10 @@ $('#prompts').addEventListener('click', e => {
 R.write = isBack => {
   if (isBack) return;
   draft = { title: '', body: '', cat: null };
-  $('#w-title').value = ''; $('#w-body').value = ''; $('#w-body').placeholder = 'Lay it on me, man…';
+  $('#w-title').value = ''; $('#w-body').value = ''; $('#w-body').placeholder = 'Tap to write…';
   $$('.prompt').forEach(x => x.classList.remove('on')); $('#prompts').scrollLeft = 0; $('#w-go').disabled = true; autoPrompts();
 };
 $('#w-body').addEventListener('input', e => { $('#w-go').disabled = !e.target.value.trim(); });
-$('#w-title').addEventListener('kbreturn', () => TWKeyboard.focus($('#w-body')));
-$('#w-title').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); TWKeyboard.focus($('#w-body')); } });
 $('#w-go').onclick = () => {
   draft.body = $('#w-body').value.trim();
   draft.title = $('#w-title').value.trim() || draft.body.split(/\s+/).slice(0, 5).join(' ').replace(/[.,;:!?]$/, '') + '…';
@@ -252,15 +252,18 @@ $('#cat-opts').addEventListener('click', e => {
 R.category = isBack => { if (!isBack) { $$('.cat-opt').forEach(x => x.classList.toggle('on', x.dataset.c === draft.cat)); $('#cat-go').disabled = !draft.cat; } };
 $('#cat-go').onclick = () => post({ kind: 'm', title: draft.title, body: draft.body, cat: draft.cat });
 
-// 06b record a bummer (nothing is kept but the title)
-let rec = null, recT = 0, recTimer = null;
-const fmt = s => Math.floor(s / 60) + ':' + pad(s % 60);
+// record a bummer (the audio is never kept); the title lives on the same screen and is optional
+let rec = null, recTimer = null, recorded = false, ringA = null;
+const MAX_MS = 180000;
 function recUI(on) {
   $('#rec').classList.toggle('on', on);
-  $('#rec-label').textContent = on ? 'I’m all ears… tap when you’re done' : 'Whenever you’re ready, man';
+  $('#rec-label').textContent = on ? 'Listening… tap to stop' : recorded ? 'Got it. Tap to redo' : 'Tap to record';
   $('#rec-btn').setAttribute('aria-label', on ? 'Stop' : 'Record');
+  $('#b-go').disabled = on || !recorded;
 }
-R.record = isBack => { stopRec(true); recUI(false); $('#rec-time').innerHTML = '&nbsp;'; };
+const bLabel = () => { $('#b-go').textContent = $('#b-title').value.trim() ? 'Post' : 'Post without a title'; };
+$('#b-title').addEventListener('input', bLabel);
+R.record = isBack => { stopRec(true); recorded = false; ringA?.cancel(); $('#b-title').value = ''; bLabel(); recUI(false); };
 async function startRec() {
   rec = null;
   try {
@@ -269,130 +272,137 @@ async function startRec() {
     rec.onstop = () => stream.getTracks().forEach(t => t.stop()); // the audio rolls away: never stored
     rec.start();
   } catch (e) { rec = null; }
-  recT = 0; $('#rec-time').textContent = '0:00'; recUI(true);
-  recTimer = setInterval(() => { recT++; $('#rec-time').textContent = fmt(recT); if (recT >= 180) stopRec(); }, 1000);
+  if (cur !== 'record') { if (rec) rec.stop(); return; }
+  // the ring around the button is eaten away over three minutes, no numbers
+  ringA?.cancel(); ringA = $('#rec-ring').animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -100 }], { duration: MAX_MS, fill: 'forwards' });
+  recTimer = setTimeout(() => stopRec(), MAX_MS); recUI(true);
 }
 function stopRec(silent) {
-  const was = !!recTimer; clearInterval(recTimer); recTimer = null;
+  const was = !!recTimer; clearTimeout(recTimer); recTimer = null;
   if (rec && rec.state !== 'inactive') rec.stop(); rec = null;
+  ringA?.pause();
+  if (was && !silent) recorded = true;
   recUI(false);
-  if (was && !silent) setTimeout(() => go('bname'), 300);
 }
 $('#rec-btn').onclick = () => { if (recTimer) stopRec(); else startRec(); };
-
-// 06c name the bummer
-R.bname = isBack => { if (isBack) return; $('#b-title').value = ''; $('#b-go').disabled = true; };
-$('#b-title').addEventListener('input', e => { $('#b-go').disabled = !e.target.value.trim(); });
-const nameDone = () => { if (!$('#b-go').disabled) $('#b-go').click(); };
-$('#b-title').addEventListener('kbreturn', nameDone);
-$('#b-title').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); nameDone(); } });
-$('#b-go').onclick = () => post({ kind: 'b', title: $('#b-title').value.trim() });
+$('#b-go').onclick = () => post({ kind: 'b', title: $('#b-title').value.trim() || 'Untitled bummer' });
 
 // save, then the tumbleweed the first time each day
 function post(p) {
   p.id = 'u' + Date.now(); p.date = today(); p.time = clock();
   S.posts.push(p); S.checkin = today();
   if (rolling() >= 7 && S.coinDay !== today()) { S.coins++; S.coinDay = today(); }
-  const first = S.streakShown !== today();
-  S.streakShown = today(); save();
-  if (first) go('streak', { reset: true, kind: p.kind });
-  else { go('you', { reset: true }); toast(p.kind === 'm' ? 'Nice one, man. It’s on the calendar.' : 'Let it roll away, man.'); }
+  save();
+  go('streak', { reset: true, kind: p.kind }); // every post gets its tumbleweed: rolling or burning
 }
 R.streak = (isBack, o) => {
   stopAnims();
   const n = rolling();
   $('#st-title').textContent = rollText(n) + '.';
-  $('#st-sub').textContent = n >= 7 ? 'There’s a coin in it for you today, man.' : 'Keep rolling all week and there’s a coin in it for you.';
+  $('#st-sub').textContent = n >= 7 ? 'You earned today’s coin.' : 'Seven days in a row earns a coin.';
   requestAnimationFrame(() => (o.kind === 'b' ? playFire : playRoll)($('#stage')));
 };
 
-/* ---------- 11.2 You ---------- */
+/* ---------- You: today + earlier ---------- */
+let hintOn = false;
 R.you = () => {
   stopAnims();
   $('#me-ani').innerHTML = animal(S.animal); $('#nav-ani').innerHTML = animal(S.animal);
   $('#me-nick').textContent = S.nick;
-  $('#me-since').textContent = 'Taking it easy since ' + nice(S.since);
   const n = rolling();
   $('#me-roll').textContent = rollText(n);
   $('#me-meter').style.width = Math.max(4, Math.min(100, n / 7 * 100)) + '%';
-  $('#coin-n').textContent = S.coins;
+  $('#coin-n').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins');
+  $('#hint').hidden = !hintOn;
+  $('#s-you').classList.remove('small');
   renderCal();
 };
+const catChip = p => p.cat ? `<span class="cat-ic" style="width:18px;height:18px;display:inline-grid;vertical-align:-4px;margin-right:4px">${catIcon(p.cat)}</span>` : '';
+const row = (d, ps) => { const p = ps[ps.length - 1], dt = parse(d);
+  return `<button class="entry" data-d="${d}" aria-label="${esc(longDay(d))}"><i class="dot ${p.kind}"></i><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><strong>${catChip(p)}${esc(p.title)}</strong>${ps.length > 1 ? `<em>+${ps.length - 1}</em>` : '<span></span>'}</button>`; };
 function renderCal() {
-  const m = byDate(), t = today();
-  const first = parse(S.since); first.setDate(1);
-  const end = parse(t);
-  let html = '';
-  for (let y = end.getFullYear(), mo = end.getMonth(); ; mo--) {
-    if (mo < 0) { mo = 11; y--; }
-    if (new Date(y, mo, 1) < first) break;
-    const n = new Date(y, mo + 1, 0).getDate();
-    let mc = 0, bc = 0, cells = '';
-    const lead = (new Date(y, mo, 1).getDay() + 6) % 7;
-    for (let i = 0; i < lead; i++) cells += '<span></span>';
-    for (let d = 1; d <= n; d++) {
-      const ds = y + '-' + pad(mo + 1) + '-' + pad(d), ps = m[ds] || [];
-      const hasM = ps.some(p => p.kind === 'm'), hasB = ps.some(p => p.kind === 'b');
-      if (hasM) mc++; if (hasB) bc++;
-      const cls = (hasM && hasB ? 'x' : hasM ? 'm' : hasB ? 'b' : '') + (ds === t ? ' today' : '');
-      cells += ps.length ? `<button class="day ${cls}" data-d="${ds}" aria-label="${esc(longDay(ds))}">${d}</button>` : `<span class="day ${cls}">${d}</span>`;
-    }
-    html += `<section><div class="mh"><b>${MONTHS[mo]}<span>${y}</span></b><small>${mc} mellow${mc === 1 ? '' : 's'} · ${bc} bummer${bc === 1 ? '' : 's'}</small></div><div class="mgrid">${cells}</div></section>`;
-  }
+  const m = byDate(), t = today(), mine = m[t] || [], dt = parse(t);
+  $('#todaycard').innerHTML = `<span class="big display">Today</span><p>${WEEK[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]} · ${mine.length ? `<i class="dot ${mine[mine.length - 1].kind}" style="display:inline-block;width:10px;height:10px"></i> <b>${esc(mine[mine.length - 1].title)}</b>${mine.length > 1 ? ` +${mine.length - 1}` : ''}` : 'Nothing yet. Tap + to add.'}</p>`;
+  let month = '', html = '';
+  Object.keys(m).filter(d => d < t).sort().reverse().forEach(d => {
+    const x = parse(d), name = MONTHS[x.getMonth()] + ' ' + x.getFullYear();
+    if (name !== month) { month = name; html += `<div class="mh">${name}</div>`; }
+    html += row(d, m[d]);
+  });
   $('#months').innerHTML = html;
   $('#months').scrollTop = 0;
 }
-function closeDay() { $('#dsheet').classList.remove('on'); $('#dsheet-in').classList.remove('exp'); }
-$('#dsheet').addEventListener('click', e => { if (e.target.id === 'dsheet') closeDay(); });
-$('#months').addEventListener('click', e => {
-  const b = e.target.closest('button.day'); if (!b) return;
-  const d = b.dataset.d, ps = byDate()[d] || [];
-  const ms = ps.filter(p => p.kind === 'm'), bs = ps.filter(p => p.kind === 'b');
-  const when = longDay(d) + (d === today() ? ' · today' : '');
-  let h = `<div class="grab" aria-hidden="true"></div>`;
-  if (ms.length) {
-    const p = ms[ms.length - 1];
-    h += `<div class="drow"><span>${esc(when)}</span><span class="chip">Mellow</span></div><h3>${esc(p.title)}</h3><div class="body"><p class="ex">${esc(p.body)}</p></div><p class="t">${p.date === today() ? 'Just rolled in · ' : ''}${esc(p.time || '')}</p>`;
-    h += bs.map(x => `<div class="brow"><span class="chip b">Bummer</span><span>${esc(x.title)}</span></div>`).join('');
-    h += `<p class="hint">Slide it up for the whole thing, man.</p>`;
-  } else {
-    h += `<div class="drow"><span>${esc(when)}</span><span class="chip b">Bummer</span></div>` + bs.map(x => `<h3>${esc(x.title)}</h3>`).join('') + `<p class="t" style="font-size:14px;margin-top:2px">Let it roll away, man.</p>`;
-  }
-  const sh = $('#dsheet-in'); sh.innerHTML = h; sh.classList.remove('exp'); sh.dataset.mellow = ms.length ? '1' : '';
-  $('#dsheet').classList.add('on'); $('#toast').classList.remove('on');
+$('#months').addEventListener('scroll', () => {
+  const el = $('#months'), s = $('#s-you');
+  if (el.scrollTop > 40 && el.scrollHeight - el.clientHeight > 220) s.classList.add('small'); else if (el.scrollTop < 5) s.classList.remove('small');
 });
-// drag the sheet: up opens the whole text (mellows only), down folds it back or closes it
+function closeDay() { $('#dsheet').classList.remove('on'); $('#dsheet-in').classList.remove('exp', 'burst'); $$('.entry').forEach(e => e.classList.remove('sel')); }
+let openDay = null, openIdx = 0;
+function showDay(d, i) {
+  const ps = byDate()[d] || []; if (!ps.length) return closeDay();
+  openDay = d; openIdx = i ?? ps.length - 1; // opens on the latest thing posted
+  const p = ps[openIdx], isM = p.kind === 'm';
+  let h = `<div class="grab" aria-hidden="true"></div><button class="close" data-close aria-label="Close">×</button>`;
+  if (ps.length > 1) h += `<div class="bubbles">${ps.map((x, k) => `<button class="${x.kind}${k === openIdx ? ' on' : ''}" data-i="${k}" aria-label="${x.kind === 'm' ? 'Mellow' : 'Bummer'} ${k + 1}">${k + 1}</button>`).join('')}</div>`;
+  h += `<div class="drow"><span>${esc(d === today() ? 'Today' : longDay(d))}${p.time ? ' · ' + esc(p.time) : ''}</span><span class="chip">${isM ? catChip(p) + 'Shared in ' + esc(p.cat) : 'Only you'}</span></div><h3>${esc(p.title)}</h3>`;
+  h += isM ? `<div class="body"><p class="ex">${esc(p.body)}</p></div><p class="hint">Slide up to read it all</p>` : `<p class="hint">Slide up to burst it for good</p>`;
+  const sh = $('#dsheet-in'); sh.innerHTML = h; sh.classList.remove('exp', 'burst', 'm', 'b'); sh.classList.add(p.kind);
+  $('#dsheet').classList.add('on'); $('#toast').classList.remove('on');
+  $$('.entry').forEach(e => e.classList.toggle('sel', e.dataset.d === d));
+}
+$('#months').addEventListener('click', e => { const b = e.target.closest('.entry'); if (b) showDay(b.dataset.d); });
+$('#todaycard').onclick = () => { if (byDate()[today()]) showDay(today()); else toggleCompose(); };
+$('#dsheet-in').addEventListener('click', e => {
+  if (e.target.closest('[data-close]')) return closeDay();
+  const b = e.target.closest('[data-i]'); if (b) showDay(openDay, +b.dataset.i);
+});
+function burst() {
+  const sh = $('#dsheet-in'), p = (byDate()[openDay] || [])[openIdx]; if (!p || p.kind !== 'b') return;
+  sh.classList.add('burst');
+  setTimeout(() => {
+    const at = S.posts.indexOf(p); if (at < 0) return;
+    S.posts.splice(at, 1); save(); closeDay(); renderCal();
+    toast('Gone.'); const u = document.createElement('button'); u.textContent = 'Undo';
+    u.onclick = () => { S.posts.splice(at, 0, p); save(); renderCal(); $('#toast').classList.remove('on'); };
+    $('#toast').appendChild(u);
+  }, 500);
+}
+// drag the sheet: up reads a whole mellow or bursts a bummer, down folds or closes it
 {
-  const sh = $('#dsheet-in'); let y0 = null, dy = 0, fromBody = false;
+  const sh = $('#dsheet-in'); let y0 = null, dy = 0;
   sh.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
     const body = sh.querySelector('.body');
-    fromBody = sh.classList.contains('exp') && body && body.contains(e.target) && body.scrollTop > 0;
-    if (fromBody) return;
+    if (sh.classList.contains('exp') && body && body.contains(e.target) && body.scrollTop > 0) return;
     e.preventDefault(); y0 = e.clientY; dy = 0; sh.classList.add('drag'); try { sh.setPointerCapture(e.pointerId); } catch (er) {}
   });
-  sh.addEventListener('pointermove', e => {
-    if (y0 === null) return; dy = e.clientY - y0;
-    const up = dy < 0 && !sh.classList.contains('exp') && sh.dataset.mellow;
-    sh.style.transform = dy > 0 ? `translateY(${dy}px)` : up ? `translateY(${dy * .35}px)` : '';
-  });
+  sh.addEventListener('pointermove', e => { if (y0 === null) return; dy = e.clientY - y0; sh.style.transform = dy > 0 ? `translateY(${dy}px)` : sh.classList.contains('exp') ? '' : `translateY(${dy * .35}px)`; });
   const end = () => {
     if (y0 === null) return; y0 = null; sh.classList.remove('drag'); sh.style.transform = '';
-    if (dy < -40 && sh.dataset.mellow) sh.classList.add('exp');
+    if (dy < -40) { if (sh.classList.contains('b')) burst(); else sh.classList.add('exp'); }
     else if (dy > 60) { if (sh.classList.contains('exp')) { sh.classList.remove('exp'); sh.querySelector('.body').scrollTop = 0; } else closeDay(); }
   };
   sh.addEventListener('pointerup', end); sh.addEventListener('pointercancel', end);
 }
-function closeCompose() { $('#compose').classList.remove('on'); }
-$('#plus').onclick = () => $('#compose').classList.toggle('on');
-$('#coin-btn').onclick = e => popover(`<b>The coin thing</b>${COIN_TEXT}`, $('#coin-btn'));
+function closeCompose() { $('#drawer').classList.remove('on'); $('#plus').classList.remove('on'); }
+function toggleCompose() { closeDay(); const on = $('#drawer').classList.toggle('on'); $('#plus').classList.toggle('on', on); }
+$('#plus').onclick = toggleCompose;
+$('#drawer').addEventListener('click', e => { if (e.target.id === 'drawer') closeCompose(); });
+let dy0 = null;
+$('#drawer').addEventListener('touchstart', e => dy0 = e.touches[0].clientY, { passive: true });
+$('#drawer').addEventListener('touchend', e => { if (dy0 !== null && e.changedTouches[0].clientY - dy0 > 50) closeCompose(); dy0 = null; });
+$('#coin-btn').onclick = () => popover(`<b>Coins</b>${COIN_TEXT}`, $('#coin-btn'));
+$('#hint-x').onclick = () => { hintOn = false; $('#hint').hidden = true; };
 $('#me').onclick = () => go('drift');
+$('#p-name').addEventListener('input', e => { S.nick = e.target.value.trim() || 'You'; save(); });
 
 /* ---------- 11.1 Your drift ---------- */
 R.drift = () => {
+  $('#p-name').value = S.nick === 'You' ? '' : S.nick; $('#p-name').placeholder = 'Type your name';
   const i = D.DRIFT.findIndex(a => a[0] === S.animal), nxt = D.DRIFT[i + 1];
   $('#drift-sub').textContent = `${S.praiseTotal} praise so far.${nxt ? ` ${nxt[0]} at ${nxt[1]}.` : ''} No rush.`;
   $('#drift').innerHTML = D.DRIFT.map(([a, at, txt], k) => `<article class="stagecard${k === i ? ' now' : ''}"><small>STAGE ${k + 1} OF ${D.DRIFT.length}</small><div class="ani">${animal(a)}</div><h3>${a}</h3>
-    <span class="chip"${k > i ? ' style="background:var(--surf);box-shadow:inset 0 0 0 1.5px var(--clay)"' : ''}>${k < i ? 'Been there, man' : k === i ? 'That’s you, man' : 'Shows up at ' + at + ' praise'}</span><p>${esc(txt)}</p></article>`).join('');
+    <span class="chip"${k > i ? ' style="background:var(--surf);box-shadow:inset 0 0 0 1.5px var(--clay)"' : ''}>${k < i ? 'Done' : k === i ? 'You’re here' : 'Shows up at ' + at + ' praise'}</span><p>${esc(txt)}</p></article>`).join('');
   requestAnimationFrame(() => { const c = $('#drift'), card = c.children[i]; c.scrollLeft = card.offsetLeft - (c.clientWidth - card.offsetWidth) / 2; });
 };
 
@@ -411,14 +421,14 @@ R.list = () => {
   const all = feedFor(listCat), open = S.level > 0 ? all.length : 3;
   const vis = all.slice(0, open).filter(p => !S.hidden[p.id]), locked = all.slice(open);
   if (!vis.length && !locked.length) {
-    $('#list').innerHTML = `<div class="empty"><div style="width:84px;height:84px;margin:0 auto 14px">${animal('Snail')}</div><h3 style="margin:0 0 6px;font-size:22px">Huh. Nothing here, man.</h3><p class="small" style="margin:0 auto;max-width:280px">No mellows left in here. Nothing to scroll, nothing to catch up on. Just take it easy.</p></div>`;
+    $('#list').innerHTML = `<div class="empty"><div style="width:84px;height:84px;margin:0 auto 14px">${animal('Snail')}</div><h3 style="margin:0 0 6px;font-size:22px">Nothing here.</h3><p class="small" style="margin:0 auto;max-width:280px">Nothing to catch up on. Take it easy.</p></div>`;
     return;
   }
   const li = (p, lock) => `<button class="pli${!lock && S.seen[p.id] ? ' seen' : ''}" data-post="${p.id}"${lock ? ' tabindex="-1" aria-hidden="true"' : ''}><span class="av">${animal(p.animal, !lock && S.praised[p.id])}${!lock && S.praised[p.id] ? RAYS : ''}</span><span><b>${esc(p.title)}</b><p>${esc(p.body)}</p></span><span class="chev">›</span></button>`;
-  $('#list').innerHTML = vis.map(p => li(p)).join('') + (locked.length ? `<div class="locked">${locked.map(p => li(p, true)).join('')}<button class="unlock" id="unlock"><i></i><span><b>Open up three more mellows</b><span>One coin, fresh stuff everywhere</span></span></button></div>` : '');
+  $('#list').innerHTML = vis.map(p => li(p)).join('') + (locked.length ? `<div class="locked">${locked.map(p => li(p, true)).join('')}<button class="btn unlock" id="unlock">${GOLD}Use 1 coin to read more</button></div>` : '');
   const u = $('#unlock'); if (u) u.onclick = () => {
-    if (!S.coins) { popover(`<b>No coins yet, man. No sweat.</b>${COIN_TEXT}`); return; }
-    S.coins--; S.level = 1; save(); R.list(); toast('Fresh stuff everywhere, man.');
+    if (!S.coins) { popover(`<b>No coins yet</b>${COIN_TEXT}`); return; }
+    S.coins--; S.level = 1; save(); R.list(); toast('More mellows unlocked.');
   };
 };
 $('#list').addEventListener('click', e => { const b = e.target.closest('[data-post]'); if (!b) return; openPost = D.FEED.find(p => p.id === b.dataset.post); if (openPost) go('post'); });
@@ -428,7 +438,7 @@ R.post = () => {
   const p = openPost; if (!p) return;
   S.seen[p.id] = true; save();
   const on = !!S.praised[p.id];
-  $('#post').innerHTML = `<article class="post"><h2>${esc(p.title)}</h2><p>${esc(p.body)}</p></article><button class="btn${on ? ' pressed' : ''}" id="praise" aria-pressed="${on}" style="width:100%;margin:22px 0 8px">Right on!</button>`;
+  $('#post').innerHTML = `<article class="post"><h2>${esc(p.title)}</h2><p>${esc(p.body)}</p></article><button class="btn${on ? ' pressed' : ''}" id="praise" aria-pressed="${on}" style="width:100%;margin:22px 0 8px">Right on</button>`;
   $('#post').scrollTop = 0;
   $('#praise').onclick = () => {
     const b = $('#praise');
@@ -443,8 +453,8 @@ R.post = () => {
 const WARN = '<svg width="20" height="18" viewBox="0 0 22 20" aria-hidden="true"><path d="M11 1.5 21 18.5H1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 7.5v5M11 15v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const STOP = '<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 6v6.5M11 15.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const REPORT = {
-  off: [WARN, 'Something’s kinda off here', ['Feels more like a bummer, man', 'It wandered into the wrong spot', 'Not very mellow, if you ask me', 'Smells like spam, or an ad']],
-  bad: [STOP, 'Not cool, man. Not cool.', ['It’s pushing violence', 'It’s hateful, or it’s picking on someone', 'It’s encouraging self-harm', 'It’s sexually explicit', 'It’s sharing someone’s private stuff']],
+  off: [WARN, 'Something’s off', ['It’s more of a bummer', 'Wrong category', 'Not mellow', 'Spam or an ad']],
+  bad: [STOP, 'This is harmful', ['It’s pushing violence', 'It’s hateful, or it’s picking on someone', 'It’s encouraging self-harm', 'It’s sexually explicit', 'It’s sharing someone’s private stuff']],
 };
 function menu(html) { closeMenu(); const m = document.createElement('div'); m.className = 'menu'; m.id = 'menu'; m.innerHTML = html; $('#app').appendChild(m); $('#menu-catch').classList.add('on'); }
 function closeMenu() { $('#menu')?.remove(); $('#menu-catch').classList.remove('on'); }
@@ -462,17 +472,34 @@ $('#app').addEventListener('click', e => {
 
 /* ---------- start ---------- */
 TWKeyboard.mount($('#kbdock'));
+$$('.goldslot').forEach(i => i.innerHTML = GOLD);
 $$('.weed-ic').forEach(i => i.innerHTML = WEED(2.6));
 $$('.weed-logo').forEach(i => i.innerHTML = WEED(2));
 $('#nav-ani').innerHTML = animal(S.animal);
 S.opens = (S.opens || 0) + 1; save();
 show(S.opens % 2 === 1 ? 'checkin' : 'you'); // the question shows up every other time the app opens
+const START = new URLSearchParams(location.search).get('start');
+const STEPS = [
+  () => `<div class="ani" style="width:110px;height:110px">${animal(S.animal)}</div><h2 class="h2">What should we call you?</h2><input id="i-name" data-kb inputmode="none" autocomplete="off" spellcheck="false" maxlength="20" placeholder="Your name"><p class="small">You can change it later in your profile.</p>`,
+  () => `<h2 class="h2">Two kinds of moments</h2><p><i class="dot m" style="display:inline-block"></i> <b>Mellow</b>: a good, slow moment. Written, and shared with others.</p><p><i class="dot b" style="display:inline-block"></i> <b>Bummer</b>: something to let out. Spoken, and only yours.</p>`,
+  () => `<div style="transform:scale(2.6);margin:30px">${GOLD}</div><h2 class="h2">Coins</h2><p>${COIN_TEXT}</p>`,
+];
+function intro(k) {
+  const el = $('#intro');
+  if (k >= STEPS.length) { el.classList.remove('on'); S.intro = true; save(); go('you', { reset: true }); return; }
+  el.innerHTML = `<p class="small">${k + 1} of ${STEPS.length}</p><div class="mid">${STEPS[k]()}</div><button class="btn" id="i-next">${k === STEPS.length - 1 ? 'Start' : 'Next'}</button>`;
+  el.classList.add('on');
+  $('#i-name')?.addEventListener('input', e => { S.nick = e.target.value.trim() || 'You'; save(); });
+  $('#i-next').onclick = () => { document.activeElement?.blur(); intro(k + 1); };
+}
+if (START === 'hints') { hintOn = true; go('you', { reset: true }); }
+else if (START === 'intro' || !S.intro) intro(0);
 // Phone back button / gesture stays inside the app, like a native one (matters most when launched from the home screen).
 const anyOverlay = () => {
   if ($('#dsheet').classList.contains('on')) { closeDay(); return true; }
   if ($('#popw').classList.contains('on')) { $('#popw').classList.remove('on'); return true; }
   if ($('#menu')) { closeMenu(); return true; }
-  if ($('#compose').classList.contains('on')) { closeCompose(); return true; }
+  if ($('#drawer').classList.contains('on')) { closeCompose(); return true; }
   return false;
 };
 try { history.replaceState({ tw: 0 }, ''); history.pushState({ tw: 1 }, ''); } catch (e) {}
@@ -489,6 +516,6 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) { hiddenAt = Date.now(); return; }
   if (hiddenAt && Date.now() - hiddenAt > 30000) { S.opens = (S.opens || 0) + 1; save(); go(S.opens % 2 === 1 ? 'checkin' : 'you', { reset: true }); }
 });
-addEventListener('resize', () => { if (KB[cur]) $('#app').style.setProperty('--kbh', $('#kbdock').offsetHeight + 'px'); });
+addEventListener('resize', () => { if ($('#kbdock').classList.contains('on')) $('#app').style.setProperty('--kbh', $('#kbdock').offsetHeight + 'px'); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }
 }
