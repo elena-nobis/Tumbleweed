@@ -269,21 +269,21 @@ $('#cat-go').onclick = () => post({ kind: 'm', title: draft.title, body: draft.b
 
 // record a bummer (the audio is never kept); the title lives on the same screen and is optional
 let rec = null, recTimer = null, recorded = false, tint = [], audio = null, waveF = 0;
-// three waves (each repeats every 400 units, so they can drift forever)
-$('#waves').innerHTML = '<svg viewBox="0 0 800 64" preserveAspectRatio="none">' + [[100, 0, 26], [80, 30, 20], [200, 70, 28]].map(([len, off, hgt]) => { let d = ''; for (let x = 0; x <= 1200; x += 5) d += (x ? 'L' : 'M') + x + ' ' + (32 + hgt * Math.sin((x + off) / len * 2 * Math.PI)).toFixed(1); return `<path d="${d}"/>`; }).join('') + '</svg>';
+// three soft waves behind the screen (each repeats every 400 units, so they drift forever)
+$('#waves').innerHTML = '<svg viewBox="0 0 800 200" preserveAspectRatio="none">' + [[400, 0, 22, 44], [200, 70, 16, 62], [400, 210, 28, 36]].map(([len, off, hgt, mid]) => { let d = ''; for (let x = 0; x <= 1200; x += 10) d += (x ? 'L' : 'M') + x + ' ' + (mid + hgt * Math.sin((x + off) / len * 2 * Math.PI)).toFixed(1); return `<path d="${d}L1200 200L0 200Z"/>`; }).join('') + '</svg>';
 const amp = v => $('#waves').style.setProperty('--amp', v);
 // the waves follow your voice (gentle default if there is no microphone)
 function listen(stream) {
-  amp(.55);
+  amp(.65);
   try {
     audio = new (window.AudioContext || window.webkitAudioContext)();
     const an = audio.createAnalyser(); an.fftSize = 512; audio.createMediaStreamSource(stream).connect(an);
     const buf = new Uint8Array(an.fftSize);
-    const tick = () => { an.getByteTimeDomainData(buf); let s = 0; for (const v of buf) s += (v - 128) ** 2; amp(Math.min(1, .25 + Math.sqrt(s / buf.length) / 28).toFixed(2)); waveF = requestAnimationFrame(tick); };
+    const tick = () => { an.getByteTimeDomainData(buf); let s = 0; for (const v of buf) s += (v - 128) ** 2; amp(Math.min(1, .5 + Math.sqrt(s / buf.length) / 40).toFixed(2)); waveF = requestAnimationFrame(tick); };
     tick();
   } catch (e) {}
 }
-function hush() { cancelAnimationFrame(waveF); audio?.close().catch(() => {}); audio = null; amp(.18); }
+function hush() { cancelAnimationFrame(waveF); audio?.close().catch(() => {}); audio = null; amp(.35); }
 const untint = () => { tint.forEach(a => a.cancel()); tint = []; };
 const MAX_MS = 180000;
 function recUI(on) {
@@ -303,16 +303,20 @@ async function startRec() {
     rec = new MediaRecorder(stream);
     rec.onstop = () => stream.getTracks().forEach(t => t.stop()); // the audio rolls away: never stored
     rec.start(); listen(stream);
-  } catch (e) { rec = null; amp(.55); }
+  } catch (e) { rec = null; amp(.65); }
   if (cur !== 'record') { if (rec) rec.stop(); hush(); return; }
   // the ring around the button is eaten away over three minutes, no numbers
   // green slowly turns red as the time runs out
   untint();
   const over = (el, frames) => tint.push(el.animate(frames, { duration: MAX_MS, fill: 'forwards' }));
-  const G = '#5E8C4A', Y = '#C08A2E', Rd = '#B83A2E';
-  over($('#rec-ring'), [{ strokeDashoffset: 0, stroke: G }, { stroke: Y }, { strokeDashoffset: -100, stroke: Rd }]);
-  over($('#rec-btn'), [{ backgroundColor: G }, { backgroundColor: Y }, { backgroundColor: Rd }]);
-  over($('#waves'), [{ color: G }, { color: Y }, { color: Rd }]);
+  // green blends into orange (45 s), orange into red (2 min 15), no jumps
+  const G = '#5E8C4A', O = '#E07B24', Rd = '#C22F22';
+  const mix = k => [{ [k]: G, offset: 0 }, { [k]: O, offset: .25 }, { [k]: Rd, offset: .75 }, { [k]: Rd, offset: 1 }];
+  over($('#rec-ring'), mix('stroke'));
+  over($('#rec-ring'), [{ strokeDashoffset: 0 }, { strokeDashoffset: -100 }]);
+  over($('#rec-btn'), mix('backgroundColor'));
+  over($('#waves'), mix('color'));
+  over($('#rec'), mix('color'));
   recTimer = setTimeout(() => stopRec(), MAX_MS); recUI(true);
 }
 function stopRec(silent) {
