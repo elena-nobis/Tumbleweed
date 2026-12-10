@@ -519,7 +519,25 @@ $('#cat-rows').addEventListener('click', e => { const r = e.target.closest('[dat
 
 let listCat = 'Friendship', openPost = null, sentT = null;
 const isOpen = () => !!(S.unlocked && S.unlocked[listCat]);
-const feedFor = (cat, batch = 0) => D.FEED.filter(p => p.cat === cat && (p.batch || 0) === batch);
+const feedFor = cat => D.FEED.filter(p => p.cat === cat);
+// three random stories you haven't been shown yet; kept for the rest of the day
+function draw(cat, ref) {
+  const all = feedFor(cat), coin = all.slice(3, 6), pool = all.filter(p => !coin.includes(p));
+  const key = cat + '|' + ref.used;
+  ref.sets = ref.sets || {};
+  if (!ref.sets[key]) {
+    S.shown = S.shown || {};
+    let seen = S.shown[cat] || [], ids;
+    if (!seen.length && !ref.used) ids = pool.slice(0, 3).map(p => p.id); // very first visit
+    else {
+      let left = pool.filter(p => !seen.includes(p.id) && !S.hidden[p.id]);
+      if (left.length < 3) { const today3 = Object.entries(ref.sets).filter(([k]) => k.startsWith(cat + '|')).flatMap(([, v]) => v); seen = today3; left = pool.filter(p => !seen.includes(p.id) && !S.hidden[p.id]); } // all read: start the pile again
+      ids = left.map(p => [Math.random(), p.id]).sort((x, y) => x[0] - y[0]).slice(0, 3).map(x => x[1]);
+    }
+    ref.sets[key] = ids; S.shown[cat] = [...seen, ...ids]; save();
+  }
+  return ref.sets[key].map(id => all.find(p => p.id === id)).filter(Boolean);
+}
 // two refreshes a day, then that's it until tomorrow
 const MAX_REFRESH = 2;
 function refreshes() { if (!S.ref || S.ref.day !== today()) S.ref = { day: today(), used: 0, done: false }; return S.ref; }
@@ -532,8 +550,8 @@ R.list = () => {
     $('#list').innerHTML = `<div class="empty"><div style="width:84px;height:84px;margin:0 auto 14px">${animal('Snail')}</div><h3 style="margin:0 0 6px;font-size:22px">That’s all for today.</h3><p class="small" style="margin:0 auto 18px;max-width:280px">New mellows tomorrow. Take it easy.</p><button class="btn small-btn" data-back>Back</button></div>`;
     return;
   }
-  const fresh = ref.used ? feedFor(listCat, ref.used) : base.slice(0, 3);
-  const vis = [...fresh, ...(isOpen() ? base.slice(3) : [])].filter(p => !S.hidden[p.id]), locked = isOpen() ? [] : base.slice(3);
+  const fresh = draw(listCat, ref);
+  const vis = [...fresh, ...(isOpen() ? base.slice(3, 6) : [])].filter(p => !S.hidden[p.id]), locked = isOpen() ? [] : base.slice(3, 6);
   const again = `<button class="btn small-btn" id="refresh">${REFRESH_IC}Refresh · ${MAX_REFRESH - ref.used} left</button>`;
   if (!vis.length && !locked.length) {
     $('#list').innerHTML = `<div class="empty"><div style="width:84px;height:84px;margin:0 auto 14px">${animal('Snail')}</div><h3 style="margin:0 0 6px;font-size:22px">Nothing here.</h3><p class="small" style="margin:0 auto;max-width:280px">Nothing to catch up on. Take it easy.</p></div>` + again;
