@@ -338,8 +338,9 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 .splash.leaving{opacity:0;transform:scale(1.04);pointer-events:none}
 .splash h1{position:relative;margin:0;font-size:clamp(44px,14vw,62px);line-height:1}
 .splash .stage{overflow:hidden;position:absolute;left:22.5%;width:55%;top:calc(50% - 100px);height:180px;margin:0;transform:scale(1.8);opacity:.38}
-.splash .btn{position:absolute;left:var(--m);right:var(--m);bottom:calc(var(--bot) + 32px);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease,visibility 0s .6s}
-.splash.ready .btn{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease,transform .6s ease}
+.splash .btn{position:absolute;left:50%;top:calc(50% + 132px);min-height:40px;padding:0 24px;font-size:15px;white-space:nowrap;background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:12px;opacity:0;visibility:hidden;transform:translate(-50%,14px);transition:opacity .6s ease,transform .6s ease,visibility 0s .6s}
+.splash .btn:active{opacity:.6}
+.splash.ready .btn{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .6s ease,transform .6s ease}
 .dsheet-wrap{position:absolute;inset:0;z-index:30;display:none;pointer-events:none}
 .dsheet-wrap.on{display:block}
 .dsheet{pointer-events:auto}
