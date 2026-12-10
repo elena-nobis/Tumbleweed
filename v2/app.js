@@ -420,9 +420,9 @@ function showDay(d, i) {
   let h = `<div class="grab" aria-hidden="true"></div><button class="close" data-close aria-label="Close">×</button>`;
   if (ps.length > 1) h += `<div class="bubbles">${ps.map((x, k) => `<button class="${x.kind}${k === openIdx ? ' on' : ''}" data-i="${k}" aria-label="${x.kind === 'm' ? 'Mellow' : 'Bummer'} ${k + 1}">${k + 1}</button>`).join('')}</div>`;
   h += `<div class="drow"><span>${esc(d === today() ? 'Today' : shortDay(d))}${p.time ? ' · ' + esc(p.time) : ''}</span><span class="chip">${isM ? catChip(p) + 'Shared in ' + esc(p.cat) : 'Only you'}</span></div><h3>${esc(p.title)}</h3>`;
-  h += isM ? `<div class="body"><p class="ex">${esc(p.body)}</p>${memory(p, d)}</div>` : `<p class="hint">Slide up to burst it for good</p>`;
+  h += isM ? `<div class="body"><p class="ex">${esc(p.body)}</p>${memory(p, d)}</div>` : `<p class="hint">Slide up to let it fade away</p>`;
   const sh = $('#dsheet-in'); sh.innerHTML = h; sh.classList.remove('exp', 'm', 'b'); sh.classList.add(p.kind);
-  sh.style.height = ''; sh.style.transform = '';
+  sh.style.height = ''; sh.style.transform = ''; sh.style.opacity = '';
   $('#dsheet').classList.add('on'); $('#toast').classList.remove('on');
   sh.dataset.more = isM ? '1' : ''; // every mellow opens up: full text plus its little memory
   if (isM) sh.insertAdjacentHTML('beforeend', '<p class="hint">Slide up for more</p>');
@@ -440,31 +440,18 @@ let bursting = false;
 function burst() {
   const sh = $('#dsheet-in'), p = (byDate()[openDay] || [])[openIdx]; if (!p || p.kind !== 'b' || bursting) return;
   bursting = true;
-  const app = $('#app').getBoundingClientRect(), r = sh.getBoundingClientRect(), from = sh.style.transform || 'translateY(0px)';
-  const w = r.width, hh = r.height, d = 120, lift = Math.min(app.height * .3, r.top - app.top);
-  const cx = r.left - app.left + w / 2, cy = r.top - app.top + hh / 2 - lift;
-  const round = `inset(${(hh - d) / 2}px ${(w - d) / 2}px round ${d / 2}px)`;
-  const slow = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const T = slow ? 700 : 950;
-  [...sh.children].forEach(c => c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T * .25, fill: 'forwards' }));
-  const a = sh.animate(slow ? [{ opacity: 1, transform: from }, { opacity: 0, transform: from }] : [
-    { offset: 0, transform: from, clipPath: 'inset(0px 0px round 24px)', opacity: 1, easing: 'cubic-bezier(.4,0,.2,1)' },
-    { offset: .55, transform: `translateY(${-lift * .8}px) scale(1)`, clipPath: round, opacity: 1, easing: 'ease-in-out' },
-    { offset: .82, transform: `translateY(${-lift}px) scale(1.06)`, clipPath: round, opacity: 1, easing: 'ease-out' },
-    { offset: 1, transform: `translateY(${-lift}px) scale(1.3)`, clipPath: round, opacity: 0 }], { duration: T, fill: 'forwards' });
-  if (!slow) for (let i = 0; i < 14; i++) {
-    const q = document.createElement('i'), ang = i / 14 * 2 * Math.PI, s = 6 + (i % 3) * 4, far = 80 + (i % 4) * 18;
-    q.className = 'pip'; q.style.cssText = `left:${cx - s / 2}px;top:${cy - s / 2}px;width:${s}px;height:${s}px`; $('#app').appendChild(q);
-    q.animate([{ opacity: 0, transform: `translate(${Math.cos(ang) * 55}px,${Math.sin(ang) * 55}px) scale(1)` }, { offset: .12, opacity: 1 }, { opacity: 0, transform: `translate(${Math.cos(ang) * (55 + far)}px,${Math.sin(ang) * (55 + far) + 24}px) scale(.2)` }], { duration: 700, delay: T * .8, easing: 'cubic-bezier(.15,.7,.3,1)', fill: 'both' }).onfinish = () => q.remove();
-  }
+  // the card keeps going up from where the finger left it and melts into the feed
+  const from = sh.style.transform || 'translateY(0px)', dim = sh.style.opacity || 1, T = 750;
+  const gone = matchMedia('(prefers-reduced-motion: reduce)').matches ? from : `translateY(${-Math.max(260, sh.offsetHeight * 1.4)}px) scale(1.08)`;
+  const a = sh.animate([{ transform: from, opacity: dim, filter: 'blur(0px)' }, { transform: gone, opacity: 0, filter: 'blur(12px)' }], { duration: T, easing: 'cubic-bezier(.25,.6,.35,1)', fill: 'forwards' });
   setTimeout(() => {
-    bursting = false; a.cancel(); sh.style.transform = ''; sh.classList.remove('lift'); sh.getAnimations({ subtree: true }).forEach(x => x.cancel());
+    bursting = false; a.cancel(); sh.style.opacity = ''; sh.style.transform = ''; sh.classList.remove('lift'); sh.getAnimations({ subtree: true }).forEach(x => x.cancel());
     const at = S.posts.indexOf(p); if (at < 0) return;
     S.posts.splice(at, 1); save(); closeDay(); renderCal();
     toast('Gone.'); const u = document.createElement('button'); u.textContent = 'Undo';
     u.onclick = () => { S.posts.splice(at, 0, p); save(); renderCal(); $('#toast').classList.remove('on'); };
     $('#toast').appendChild(u);
-  }, T + 120);
+  }, T + 40);
 }
 // drag the sheet. It stays attached to the bottom bar: a mellow grows upwards, a bummer lifts off and bursts
 {
@@ -480,7 +467,8 @@ function burst() {
     if (y0 === null) return; dy = e.clientY - y0;
     const exp = sh.classList.contains('exp'), up = dy < 0 && !exp, bum = sh.classList.contains('b');
     sh.classList.toggle('lift', up && bum);
-    sh.style.transform = dy > 0 && !exp ? `translateY(${dy}px)` : up && bum ? `translateY(${dy * .8}px)` : '';
+    sh.style.transform = dy > 0 && !exp ? `translateY(${dy}px)` : up && bum ? `translateY(${dy}px)` : '';
+    sh.style.opacity = up && bum ? Math.max(.4, 1 + dy / 320) : '';
     sh.style.height = up && !bum ? `${h0 - dy * (sh.dataset.more ? 1 : .12)}px` : dy > 0 && exp ? `${h0 - dy}px` : '';
   });
   const end = e => {
@@ -488,7 +476,7 @@ function burst() {
     const bum = sh.classList.contains('b');
     if (dy < -24 && bum) return burst(); // starts from where it is, so there is no jump
     const from = { height: sh.offsetHeight + 'px', transform: sh.style.transform || 'translateY(0px)' };
-    sh.style.height = ''; sh.style.transform = ''; sh.classList.remove('lift');
+    sh.style.height = ''; sh.style.transform = ''; sh.style.opacity = ''; sh.classList.remove('lift');
     if (dy < -40 && sh.dataset.more) sh.classList.add('exp');
     else if (dy > 60) { if (sh.classList.contains('exp')) { sh.classList.remove('exp'); sh.querySelector('.body').scrollTop = 0; } else return closeDay(); }
     sh.animate([from, { height: sh.offsetHeight + 'px', transform: 'translateY(0px)' }], ease); // settles smoothly
