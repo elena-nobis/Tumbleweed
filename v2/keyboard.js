@@ -52,7 +52,11 @@ window.TWKeyboard = (() => {
     if (k === 'return') {
       const f = field(); if (!f) return;
       if (f.tagName === 'TEXTAREA') { insert('\n'); autoShift(); }
-      else { f.dispatchEvent(new CustomEvent('kbreturn', { bubbles: true })); f.blur(); }
+      else {
+        f.dispatchEvent(new CustomEvent('kbreturn', { bubbles: true }));
+        const close = () => { removeEventListener('pointerup', close); removeEventListener('pointercancel', close); setTimeout(() => f.blur(), 120); };
+        addEventListener('pointerup', close); addEventListener('pointercancel', close);
+      }
       return;
     }
     insert(layout === 'abc' && shift ? k.toUpperCase() : k);

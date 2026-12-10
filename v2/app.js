@@ -194,6 +194,7 @@ function go(name, o = {}) {
 }
 function back() { const p = stack.pop(); show(p || 'you', true); }
 function show(name, isBack, o = {}) {
+  if (cur === 'you' && name !== 'you') hintOn = false;
   closeDay(); closeCompose(); closeMenu(); if (document.activeElement?.matches('[data-kb]')) document.activeElement.blur(); if (name !== 'record') stopRec(true); $('#popw').classList.remove('on'); clearTimeout(sentT);
   $$('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
   cur = name;
@@ -495,7 +496,7 @@ $('#legend').onclick = () => {
   $('#pop').style.top = ($('#legend').getBoundingClientRect().bottom - $('#app').getBoundingClientRect().top + 6) + 'px';
 };
 $('#coin-btn').onclick = () => popover(`<b>Coins</b>${COIN_TEXT}`, $('#coin-btn'));
-$('#hint-x').onclick = () => { hintOn = false; S.hintSeen = true; save(); $('#hint').hidden = true; };
+$('#hint-x').onclick = () => { hintOn = false; $('#hint').hidden = true; };
 $('#me').onclick = () => go('drift');
 $('#p-name').addEventListener('input', e => { S.nick = e.target.value.trim() || 'You'; save(); });
 
@@ -624,7 +625,7 @@ $$('.weed-logo').forEach(i => i.innerHTML = WEED(2));
 $('#nav-ani').innerHTML = animal(S.animal);
 S.opens = (S.opens || 0) + 1; save();
 show('you');
-hintOn = !S.hintSeen; if (cur === 'you') R.you();
+hintOn = true; if (cur === 'you') R.you();
 $('#splash').classList.add('on'); requestAnimationFrame(() => playRoll($('#splash-stage')));
 setTimeout(() => $('#splash').classList.add('ready'), 2000); // the button turns up after the first roll
 $('#start').onclick = () => {
