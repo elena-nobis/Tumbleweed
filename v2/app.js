@@ -220,20 +220,33 @@ let draft = { title: '', body: '', cat: null };
 
 
 // 06 write a mellow
-$('#prompts').innerHTML = D.PROMPTS.map((p, i) => `<button class="prompt" data-p="${i}">${esc(p)}</button>`).join('');
-let promptT = null;
+$('#prompts').innerHTML = [0, 1].map(copy => D.PROMPTS.map((p, i) => `<button class="prompt" data-p="${i}"${copy ? ' tabindex="-1" aria-hidden="true"' : ''}>${esc(p)}</button>`).join('')).join(''); // twice, so it loops
+// glides at a steady pace; waits while you touch it, then carries on
+let glideF = 0, holdUntil = 0, holding = false;
 function autoPrompts() {
-  clearInterval(promptT); let i = 0;
-  promptT = setInterval(() => { const c = $('#prompts'); if (cur !== 'write') return clearInterval(promptT); i = (i + 1) % D.PROMPTS.length; c.scrollTo({ left: c.children[i].offsetLeft - c.children[0].offsetLeft, behavior: 'smooth' }); }, 3800);
+  cancelAnimationFrame(glideF);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = $('#prompts'); let pos = c.scrollLeft, last = 0;
+  const step = now => {
+    if (cur !== 'write') return;
+    const dt = Math.min(50, now - (last || now)); last = now;
+    const loop = c.children[D.PROMPTS.length].offsetLeft - c.children[0].offsetLeft;
+    if (holding || now < holdUntil || $('.prompt.on')) pos = c.scrollLeft;
+    else { pos += dt * .038; if (pos >= loop) pos -= loop; c.scrollLeft = pos; }
+    glideF = requestAnimationFrame(step);
+  };
+  glideF = requestAnimationFrame(step);
 }
-$('#prompts').addEventListener('pointerdown', () => clearInterval(promptT));
+$('#prompts').addEventListener('pointerdown', () => { holding = true; });
+['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => { if (holding) { holding = false; holdUntil = performance.now() + 1500; } }));
+$('#prompts').addEventListener('touchend', () => { holding = false; holdUntil = performance.now() + 1500; });
 $('#prompts').addEventListener('click', e => {
   const b = e.target.closest('.prompt'); if (!b) return;
-  $$('.prompt').forEach(x => x.classList.toggle('on', x === b));
+  $$('.prompt').forEach(x => x.classList.toggle('on', x.dataset.p === b.dataset.p));
   $('#w-body').placeholder = b.textContent; TWKeyboard.focus($('#w-body'));
 });
 R.write = isBack => {
-  if (isBack) return;
+  if (isBack) return autoPrompts();
   draft = { title: '', body: '', cat: null };
   $('#w-title').value = ''; $('#w-body').value = ''; $('#w-body').placeholder = 'Tap to write…';
   $$('.prompt').forEach(x => x.classList.remove('on')); $('#prompts').scrollLeft = 0; $('#w-go').disabled = true; autoPrompts();
@@ -347,7 +360,8 @@ const row = (d, ps) => { const p = ps[ps.length - 1], dt = parse(d);
   return `<button class="entry" data-d="${d}" aria-label="${esc(longDay(d))}"><i class="dot ${p.kind}"></i><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><strong>${catChip(p)}${esc(p.title)}</strong>${ps.length > 1 ? `<em>+${ps.length - 1}</em>` : '<span></span>'}</button>`; };
 function renderCal() {
   const m = byDate(), t = today(), mine = m[t] || [], dt = parse(t);
-  $('#todaycard').innerHTML = `<span class="big display">Today</span><p>${WEEK[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]} · ${mine.length ? `<i class="dot ${mine[mine.length - 1].kind}" style="display:inline-block;width:10px;height:10px"></i> <b>${esc(mine[mine.length - 1].title)}</b>${mine.length > 1 ? ` +${mine.length - 1}` : ''}` : 'Nothing yet. Tap + to add.'}</p>`;
+  $('#todaycard').innerHTML = `<span class="big display">Today</span><p>${WEEK[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]}</p>` +
+    mine.map((p, i) => `<button class="tline" data-i="${i}"><i class="dot ${p.kind}"></i><span>${catChip(p)}${esc(p.title)}</span><small>${esc(p.time || '')}</small></button>`).join('');
   let month = '', html = '';
   Object.keys(m).filter(d => d < t).sort().forEach(d => { // oldest on top, now at the bottom
     const x = parse(d), name = MONTHS[x.getMonth()] + ' ' + x.getFullYear();
@@ -362,7 +376,7 @@ $('#months').addEventListener('scroll', () => {
   const up = el.scrollHeight - el.clientHeight - el.scrollTop; // how far back in time
   if (up > 60) s.classList.add('small'); else if (up < 5) s.classList.remove('small');
 });
-function closeDay() { $('#dsheet').classList.remove('on'); $('#dsheet-in').classList.remove('exp', 'burst'); $$('.entry').forEach(e => e.classList.remove('sel')); }
+function closeDay() { $('#dsheet').classList.remove('on'); $('#dsheet-in').classList.remove('exp'); $$('.entry').forEach(e => e.classList.remove('sel')); }
 let openDay = null, openIdx = 0;
 function showDay(d, i) {
   const ps = byDate()[d] || []; if (!ps.length) return closeDay();
@@ -372,26 +386,45 @@ function showDay(d, i) {
   if (ps.length > 1) h += `<div class="bubbles">${ps.map((x, k) => `<button class="${x.kind}${k === openIdx ? ' on' : ''}" data-i="${k}" aria-label="${x.kind === 'm' ? 'Mellow' : 'Bummer'} ${k + 1}">${k + 1}</button>`).join('')}</div>`;
   h += `<div class="drow"><span>${esc(d === today() ? 'Today' : longDay(d))}${p.time ? ' · ' + esc(p.time) : ''}</span><span class="chip">${isM ? catChip(p) + 'Shared in ' + esc(p.cat) : 'Only you'}</span></div><h3>${esc(p.title)}</h3>`;
   h += isM ? `<div class="body"><p class="ex">${esc(p.body)}</p></div><p class="hint">Slide up to read it all</p>` : `<p class="hint">Slide up to burst it for good</p>`;
-  const sh = $('#dsheet-in'); sh.innerHTML = h; sh.classList.remove('exp', 'burst', 'm', 'b'); sh.classList.add(p.kind);
+  const sh = $('#dsheet-in'); sh.innerHTML = h; sh.classList.remove('exp', 'm', 'b'); sh.classList.add(p.kind);
   $('#dsheet').classList.add('on'); $('#toast').classList.remove('on');
   $$('.entry').forEach(e => e.classList.toggle('sel', e.dataset.d === d));
 }
 $('#months').addEventListener('click', e => { const b = e.target.closest('.entry'); if (b) showDay(b.dataset.d); });
-$('#todaycard').onclick = () => { if (byDate()[today()]) showDay(today()); else toggleCompose(); };
+$('#todaycard').addEventListener('click', e => { const b = e.target.closest('.tline'); if (b) showDay(today(), +b.dataset.i); });
 $('#dsheet-in').addEventListener('click', e => {
   if (e.target.closest('[data-close]')) return closeDay();
   const b = e.target.closest('[data-i]'); if (b) showDay(openDay, +b.dataset.i);
 });
+let bursting = false;
 function burst() {
-  const sh = $('#dsheet-in'), p = (byDate()[openDay] || [])[openIdx]; if (!p || p.kind !== 'b') return;
-  sh.classList.add('burst');
+  const sh = $('#dsheet-in'), p = (byDate()[openDay] || [])[openIdx]; if (!p || p.kind !== 'b' || bursting) return;
+  bursting = true;
+  const app = $('#app').getBoundingClientRect(), r = sh.getBoundingClientRect(), from = sh.style.transform || 'translateY(0px)';
+  const w = r.width, hh = r.height, d = 120, lift = Math.min(app.height * .3, r.top - app.top);
+  const cx = r.left - app.left + w / 2, cy = r.top - app.top + hh / 2 - lift;
+  const round = `inset(${(hh - d) / 2}px ${(w - d) / 2}px round ${d / 2}px)`;
+  const slow = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const T = slow ? 1 : 950;
+  [...sh.children].forEach(c => c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T * .25, fill: 'forwards' }));
+  const a = sh.animate([
+    { offset: 0, transform: from, clipPath: 'inset(0px 0px round 24px)', opacity: 1, easing: 'cubic-bezier(.4,0,.2,1)' },
+    { offset: .55, transform: `translateY(${-lift * .8}px) scale(1)`, clipPath: round, opacity: 1, easing: 'ease-in-out' },
+    { offset: .82, transform: `translateY(${-lift}px) scale(1.06)`, clipPath: round, opacity: 1, easing: 'ease-out' },
+    { offset: 1, transform: `translateY(${-lift}px) scale(1.3)`, clipPath: round, opacity: 0 }], { duration: T, fill: 'forwards' });
+  if (!slow) for (let i = 0; i < 14; i++) {
+    const q = document.createElement('i'), ang = i / 14 * 2 * Math.PI, s = 6 + (i % 3) * 4, far = 80 + (i % 4) * 18;
+    q.className = 'pip'; q.style.cssText = `left:${cx - s / 2}px;top:${cy - s / 2}px;width:${s}px;height:${s}px`; $('#app').appendChild(q);
+    q.animate([{ opacity: 0, transform: `translate(${Math.cos(ang) * 55}px,${Math.sin(ang) * 55}px) scale(1)` }, { offset: .12, opacity: 1 }, { opacity: 0, transform: `translate(${Math.cos(ang) * (55 + far)}px,${Math.sin(ang) * (55 + far) + 24}px) scale(.2)` }], { duration: 700, delay: T * .8, easing: 'cubic-bezier(.15,.7,.3,1)', fill: 'both' }).onfinish = () => q.remove();
+  }
   setTimeout(() => {
+    bursting = false; a.cancel(); sh.style.transform = ''; sh.getAnimations({ subtree: true }).forEach(x => x.cancel());
     const at = S.posts.indexOf(p); if (at < 0) return;
     S.posts.splice(at, 1); save(); closeDay(); renderCal();
     toast('Gone.'); const u = document.createElement('button'); u.textContent = 'Undo';
     u.onclick = () => { S.posts.splice(at, 0, p); save(); renderCal(); $('#toast').classList.remove('on'); };
     $('#toast').appendChild(u);
-  }, 500);
+  }, T + 120);
 }
 // drag the sheet: up reads a whole mellow or bursts a bummer, down folds or closes it
 {
@@ -402,10 +435,12 @@ function burst() {
     if (sh.classList.contains('exp') && body && body.contains(e.target) && body.scrollTop > 0) return;
     e.preventDefault(); y0 = e.clientY; dy = 0; sh.classList.add('drag'); try { sh.setPointerCapture(e.pointerId); } catch (er) {}
   });
-  sh.addEventListener('pointermove', e => { if (y0 === null) return; dy = e.clientY - y0; sh.style.transform = dy > 0 ? `translateY(${dy}px)` : sh.classList.contains('exp') ? '' : `translateY(${dy * .35}px)`; });
+  sh.addEventListener('pointermove', e => { if (y0 === null) return; dy = e.clientY - y0; sh.style.transform = dy > 0 ? `translateY(${dy}px)` : sh.classList.contains('exp') ? '' : `translateY(${dy * (sh.classList.contains('b') ? .8 : .35)}px)`; });
   const end = () => {
-    if (y0 === null) return; y0 = null; sh.classList.remove('drag'); sh.style.transform = '';
-    if (dy < -40) { if (sh.classList.contains('b')) burst(); else sh.classList.add('exp'); }
+    if (y0 === null) return; y0 = null; sh.classList.remove('drag');
+    if (dy < -40 && sh.classList.contains('b')) return burst(); // keeps its position, so there is no jump
+    sh.style.transform = '';
+    if (dy < -40) sh.classList.add('exp');
     else if (dy > 60) { if (sh.classList.contains('exp')) { sh.classList.remove('exp'); sh.querySelector('.body').scrollTop = 0; } else closeDay(); }
   };
   sh.addEventListener('pointerup', end); sh.addEventListener('pointercancel', end);
