@@ -361,11 +361,12 @@ R.you = () => {
 };
 const catChip = p => p.cat ? `<span class="cat-ic" style="width:18px;height:18px;display:inline-grid;vertical-align:-4px;margin-right:4px">${catIcon(p.cat)}</span>` : '';
 const row = (d, ps) => { const p = ps[ps.length - 1], dt = parse(d);
-  return `<button class="entry" data-d="${d}" aria-label="${esc(longDay(d))}"><i class="dot ${p.kind}"></i><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><strong>${catChip(p)}${esc(p.title)}</strong>${ps.length > 1 ? `<em>+${ps.length - 1}</em>` : '<span></span>'}</button>`; };
+  return `<button class="entry${p.feel === 'cute' ? ' loved' : ''}" data-d="${d}" aria-label="${esc(longDay(d))}"><i class="dot ${p.kind}"></i><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><strong>${catChip(p)}${esc(p.title)}</strong>${ps.length > 1 ? `<em>+${ps.length - 1}</em>` : '<span></span>'}</button>`; };
 function renderCal() {
   const m = byDate(), t = today(), mine = m[t] || [], dt = parse(t);
-  $('#todaycard').innerHTML = `<span class="big display">Today</span><p>${WEEK[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]}</p>` +
-    mine.map((p, i) => `<button class="tline" data-i="${i}"><i class="dot ${p.kind}"></i><span>${catChip(p)}${esc(p.title)}</span><small>${esc(p.time || '')}</small></button>`).join('');
+  $('#todaycard').innerHTML = `<div class="thead"><span class="big display">Today</span><p>${WEEK[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]}</p></div>` +
+    mine.map((p, i) => i < mine.length - 2 ? '' : `<button class="tline${p.feel === 'cute' ? ' loved' : ''}" data-i="${i}"><i class="dot ${p.kind}"></i><span>${catChip(p)}${esc(p.title)}</span><small>${esc(p.time || '')}</small></button>`).join('') +
+    (mine.length > 2 ? `<button class="tmore">+${mine.length - 2} more</button>` : '');
   let month = '', html = '';
   Object.keys(m).filter(d => d < t).sort().forEach(d => { // oldest on top, now at the bottom
     const x = parse(d), name = MONTHS[x.getMonth()] + ' ' + x.getFullYear();
@@ -382,6 +383,36 @@ $('#months').addEventListener('scroll', () => {
 });
 function closeDay() { $('#dsheet').classList.remove('on'); $('#dsheet-in').classList.remove('exp'); $$('.entry').forEach(e => e.classList.remove('sel')); }
 let openDay = null, openIdx = 0;
+const REPLY = { cute: 'Kept close. It gets a little heart.', meh: 'Fair. Not every day is a postcard.', '': '' };
+const face = f => f === 'cute' ? animal(S.animal, true) + RAYS : animal(S.animal);
+function memory(p, d) {
+  const ago = diffDays(today(), d), n = S.posts.filter(x => x.kind === 'm' && x.cat === p.cat && x.date <= p.date).length;
+  const nth = n + (n % 10 === 1 && n % 100 !== 11 ? 'st' : n % 10 === 2 && n % 100 !== 12 ? 'nd' : n % 10 === 3 && n % 100 !== 13 ? 'rd' : 'th');
+  const f = p.feel || '';
+  return `<div class="memory"><div class="face${f === 'meh' ? ' meh' : ''}">${face(f)}</div><h4>${ago ? 'Remember this one?' : 'How does it feel now?'}</h4>
+    <p class="facts">${ago === 0 ? 'Posted today' : ago === 1 ? 'Yesterday' : ago + ' days ago'} · your ${nth} ${esc(p.cat)} mellow</p>
+    <div class="pick"><button data-feel="cute" class="${f === 'cute' ? 'on' : ''}">Cute!</button><button data-feel="meh" class="${f === 'meh' ? 'on' : ''}">Meh</button></div>
+    <p class="reply" aria-live="polite">${REPLY[f]}</p><button class="another">Show me another one</button></div>`;
+}
+function feel(v) {
+  const p = (byDate()[openDay] || [])[openIdx], box = $('#dsheet-in .memory'); if (!p || !box) return;
+  const f = p.feel === v ? '' : v; p.feel = f; save(); // tap again to undo
+  box.querySelectorAll('[data-feel]').forEach(b => b.classList.toggle('on', b.dataset.feel === f));
+  const fc = box.querySelector('.face'); fc.innerHTML = face(f); fc.classList.toggle('meh', f === 'meh');
+  box.querySelector('.reply').textContent = REPLY[f];
+  $$(`.entry[data-d="${openDay}"], .tline[data-i="${openIdx}"]`).forEach(el => { if (el.matches('.entry') || openDay === today()) el.classList.toggle('loved', f === 'cute'); });
+  if (f === 'cute') {
+    fc.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'ease-out' });
+    for (let i = 0; i < 7; i++) { const q = document.createElement('i'); q.className = 'heart'; q.textContent = '♥'; fc.appendChild(q);
+      q.animate([{ opacity: 0, transform: 'translate(-50%,0) scale(.5)' }, { offset: .2, opacity: 1 }, { opacity: 0, transform: `translate(${(i - 3) * 26 - 8}px,${-60 - (i % 3) * 22}px) scale(1.2)` }], { duration: 900, delay: i * 50, easing: 'ease-out', fill: 'both' }).onfinish = () => q.remove(); }
+  }
+}
+function another() {
+  const mine = S.posts.filter(x => x.kind === 'm' && !(x.date === openDay && byDate()[openDay][openIdx] === x));
+  if (!mine.length) return;
+  const x = mine[Math.floor(Math.random() * mine.length)];
+  showDay(x.date, byDate()[x.date].indexOf(x)); $('#dsheet-in').classList.add('exp');
+}
 function showDay(d, i) {
   const ps = byDate()[d] || []; if (!ps.length) return closeDay();
   openDay = d; openIdx = i ?? ps.length - 1; // opens on the latest thing posted
@@ -389,20 +420,20 @@ function showDay(d, i) {
   let h = `<div class="grab" aria-hidden="true"></div><button class="close" data-close aria-label="Close">×</button>`;
   if (ps.length > 1) h += `<div class="bubbles">${ps.map((x, k) => `<button class="${x.kind}${k === openIdx ? ' on' : ''}" data-i="${k}" aria-label="${x.kind === 'm' ? 'Mellow' : 'Bummer'} ${k + 1}">${k + 1}</button>`).join('')}</div>`;
   h += `<div class="drow"><span>${esc(d === today() ? 'Today' : shortDay(d))}${p.time ? ' · ' + esc(p.time) : ''}</span><span class="chip">${isM ? catChip(p) + 'Shared in ' + esc(p.cat) : 'Only you'}</span></div><h3>${esc(p.title)}</h3>`;
-  h += isM ? `<div class="body"><p class="ex">${esc(p.body)}</p></div>` : `<p class="hint">Slide up to burst it for good</p>`;
+  h += isM ? `<div class="body"><p class="ex">${esc(p.body)}</p>${memory(p, d)}</div>` : `<p class="hint">Slide up to burst it for good</p>`;
   const sh = $('#dsheet-in'); sh.innerHTML = h; sh.classList.remove('exp', 'm', 'b'); sh.classList.add(p.kind);
   sh.style.height = ''; sh.style.transform = '';
   $('#dsheet').classList.add('on'); $('#toast').classList.remove('on');
-  // offer "slide up" only when there is more to read
-  const ex = sh.querySelector('.ex');
-  sh.dataset.more = ex && ex.scrollHeight > ex.clientHeight + 2 ? '1' : '';
-  if (sh.dataset.more) sh.insertAdjacentHTML('beforeend', '<p class="hint">Slide up to read it all</p>');
+  sh.dataset.more = isM ? '1' : ''; // every mellow opens up: full text plus its little memory
+  if (isM) sh.insertAdjacentHTML('beforeend', '<p class="hint">Slide up for more</p>');
   $$('.entry').forEach(e => e.classList.toggle('sel', e.dataset.d === d));
 }
 $('#months').addEventListener('click', e => { const b = e.target.closest('.entry'); if (b) showDay(b.dataset.d); });
-$('#todaycard').addEventListener('click', e => { const b = e.target.closest('.tline'); if (b) showDay(today(), +b.dataset.i); });
+$('#todaycard').addEventListener('click', e => { const b = e.target.closest('.tline'); if (b) showDay(today(), +b.dataset.i); else if (e.target.closest('.tmore')) showDay(today(), 0); });
 $('#dsheet-in').addEventListener('click', e => {
   if (e.target.closest('[data-close]')) return closeDay();
+  const f = e.target.closest('[data-feel]'); if (f) return feel(f.dataset.feel);
+  if (e.target.closest('.another')) return another();
   const b = e.target.closest('[data-i]'); if (b) showDay(openDay, +b.dataset.i);
 });
 let bursting = false;
