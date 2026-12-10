@@ -1,0 +1,17 @@
+{
+  "name": "Tumbleweed v2",
+  "short_name": "Tumbleweed v2",
+  "description": "Less hustle, man. More you.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4EBD3",
+  "theme_color": "#F4EBD3",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
