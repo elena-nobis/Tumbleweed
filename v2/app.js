@@ -315,15 +315,27 @@ function heardText(t) {
   said.push(t.trim());
   for (const w of words(t)) {
     kwCount[w] = (kwCount[w] || 0) + 1;
-    if (!kwShown.includes(w) && (kwCount[w] >= 2 || w.length > 6)) popWord(w, kwCount[w] >= 3);
+    if (!kwShown.includes(w) && (kwCount[w] >= 2 || w.length > 4)) popWord(w, kwCount[w] >= 3);
   }
 }
+// words still being spoken: show the longer ones straight away, they are counted once the sentence is done
+function hearing(t) { for (const w of words(t)) if (w.length > 5 && !kwShown.includes(w)) popWord(w); }
+const recNote = t => { const l = $('#rec-label'); if (recTimer) l.textContent = t; };
 function startSpeech() {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { recNote('Listening… (this browser can’t show your words)'); return; }
   try {
-    sr = new SR(); sr.lang = navigator.language || 'en-US'; sr.continuous = true; sr.interimResults = false;
-    sr.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) heardText(e.results[i][0].transcript); };
-    sr.onend = () => { if (sr && recTimer) try { sr.start(); } catch (e) {} }; // the browser stops after a pause: keep listening
+    const me = sr = new SR(); sr.lang = navigator.language || 'en-US'; sr.continuous = true; sr.interimResults = true;
+    sr.onresult = e => {
+      amp((.7 + Math.random() * .3).toFixed(2)); clearTimeout(sr?.calm); if (sr) sr.calm = setTimeout(() => { if (recTimer) amp(.65); }, 600); // the waves move while you talk
+      for (let i = e.resultIndex; i < e.results.length; i++) e.results[i].isFinal ? heardText(e.results[i][0].transcript) : hearing(e.results[i][0].transcript);
+    };
+    sr.onerror = e => {
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { sr = null; recNote('Listening… (allow the microphone and speech recognition to see your words)'); }
+      else if (e.error === 'audio-capture') recNote('Listening… (no microphone found)');
+      else if (e.error === 'network') { sr = null; recNote('Listening… (your words need an internet connection)'); }
+    };
+    sr.onend = () => { if (sr === me && recTimer) setTimeout(() => { if (sr === me && recTimer) try { me.start(); } catch (e) {} }, 150); }; // the browser stops after a pause: keep listening
     sr.start();
   } catch (e) { sr = null; }
 }
@@ -354,7 +366,9 @@ $('#b-title').addEventListener('input', bLabel);
 R.record = isBack => { stopRec(true); clearWords(); recorded = false; untint(); $('#b-title').value = ''; bLabel(); recUI(false); };
 async function startRec() {
   rec = null; clearWords();
-  try {
+  // phones give the microphone to one listener at a time: when the browser can turn speech into words, it gets the microphone
+  if (window.SpeechRecognition || window.webkitSpeechRecognition) amp(.65);
+  else try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     rec = new MediaRecorder(stream);
     rec.onstop = () => stream.getTracks().forEach(t => t.stop()); // the audio rolls away: never stored
