@@ -455,13 +455,11 @@ function dayStats(d) {
 }
 function openWin(btn) {
   const d = btn.dataset.d, ps = byDate()[d] || [], st = dayStats(d), w = $('#dwin');
-  let k = 0; const pane = (t, body) => `<div class="pane" role="button" tabindex="0" data-sec="${k++}"><h5>${t} <span class="more">Open ›</span></h5>${body}</div>`;
+  const pane = (k, t, body) => `<div class="pane" role="button" tabindex="0" data-sec="${k}"><h5>${t} <span class="more">Open ›</span></h5>${body}</div>`;
   w.innerHTML = `<button class="x" aria-label="Close">×</button><h3>${esc(longDay(d))}</h3><p class="sub">Swipe for more</p><div class="panes">` +
-    pane('Your day', ps.map((p, i) => `<div class="li"><i class="dot ${p.kind}"></i><span>${esc(p.title)}</span><small>${p.kind === 'm' ? esc(p.cat) : 'Only you'}</small></div>`).join('')) +
-    pane('You read', st.read.map(p => `<div class="li"><i class="dot${st.liked.includes(p) ? ' full' : ''}"></i><span>${esc(p.title)}</span><small>${esc(p.cat)}</small></div>`).join('') + '<p class="small" style="margin:8px 0 0">Full dot: you said Right on</p>') +
-    pane('Saved', st.saved.length ? st.saved.map(p => `<div class="li">${MARK}<span>${esc(p.title)}</span></div>`).join('') : '<p class="empty">Nothing saved this day.</p>') +
-    pane('In numbers', `<div class="nums"><div><b>${st.read.length}</b><span>mellows read</span></div><div><b>${st.liked.length}</b><span>Right on given</span></div><div><b>${st.got}</b><span>Right on on yours</span></div><div><b>${st.minutes}′</b><span>slow reading</span></div></div>`) +
-    `</div><div class="pdots">${[0, 1, 2, 3].map(i => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>`;
+    pane(0, 'Your day', ps.map((p, i) => `<div class="li"><i class="dot ${p.kind}"></i><span>${esc(p.title)}</span><small>${p.kind === 'm' ? esc(p.cat) : 'Only you'}</small></div>`).join('') || '<p class="empty">Nothing posted yet.</p>') +
+    pane(2, 'Saved', st.saved.length ? st.saved.map(p => `<div class="li">${MARK}<span>${esc(p.title)}</span></div>`).join('') : '<p class="empty">Nothing saved this day.</p>') +
+    `</div><div class="pdots">${[0, 1].map(i => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>`;
   // grow out of the top corner of the tab you tapped
   const a = $('#app').getBoundingClientRect(), t = btn.getBoundingClientRect();
   const top = Math.max(16, Math.min(t.top - a.top, a.height - 420 - 120));
