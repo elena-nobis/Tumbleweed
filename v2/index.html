@@ -297,19 +297,10 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .pm-days i.m{background:var(--orange);box-shadow:none}.pm-days i.b{background:var(--deep);box-shadow:none}.pm-days i.mb{background:linear-gradient(90deg,var(--orange) 50%,var(--deep) 50%);box-shadow:none}
 .pm-days i.now{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
 .pm-bar{height:5px;border-radius:3px;background:var(--surf);overflow:hidden}.pm-bar u{display:block;height:100%;background:var(--ink);border-radius:3px}
-.htiles.ytiles{grid-template-columns:1fr;gap:12px;margin-top:6px}
-.ytiles .htile{display:grid;grid-template-columns:44px 1fr auto;column-gap:14px;row-gap:2px;align-items:center;min-height:84px;padding:14px 18px 14px 14px;background:var(--sheet);box-shadow:0 3px 0 var(--line)}
-.ytiles .htile .ti{grid-column:1;grid-row:1/4;width:44px;height:44px;background:var(--t)}
-.ytiles .htile b{grid-column:2;grid-row:1;margin:0;font-size:17px}
-.ytiles .htile .small{grid-column:2;grid-row:2;font-size:13px}
-.ytiles .htile .pm-bar{grid-column:2;grid-row:3;margin-top:6px;height:5px;background:var(--surf)}
-.ytiles .htile .hlink{grid-column:3;grid-row:1/4;margin:0;padding:0;text-decoration:none;font-size:24px;font-weight:600}
 .htile{text-align:left;width:100%;transition:transform .15s}.htile:active{transform:scale(.97)}
 .htile .hlink{margin-top:auto;padding-top:10px;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .twodots{display:flex;gap:4px}.twodots .dot{width:13px;height:13px}
-.dsec.calwin{z-index:27;bottom:calc(var(--dock) + 12px)}
-.calwin .months{padding:10px 14px 14px}
-.calwin .todaycard{display:none}
+#todaycard[hidden]{display:none}
 .cal-key{margin-left:auto;display:flex;gap:10px;font-size:12px;color:var(--ink2)}.cal-key span{display:flex;align-items:center;gap:4px}.cal-key .dot{width:9px;height:9px}
 .htiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;flex:none}
 .htile,.quote,.htoday{animation:trise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms)}
@@ -418,12 +409,8 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
   <div class="head"><button class="prof" id="me"><span class="ani" id="me-ani"></span><span><b id="me-nick">You</b><span class="small" id="me-sub">Edit profile ›</span></span></button>
     <button class="coin" id="coin-btn"><span class="goldslot"></span><span><span id="coin-n">1 coin</span><small>How it works</small></span></button></div>
   <div class="hintcard" id="hint" hidden><span>Tap your name to change it. Post 7 days in a row to earn a coin.</span><button id="hint-x" aria-label="Close hint">×</button></div>
-  <div class="htiles ytiles">
-    <button class="htile" id="y-cal" style="--t:var(--surf);--i:0"><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="6" width="19" height="17" rx="3"/><path d="M4.5 11.5h19M10 3.5v5M18 3.5v5"/></svg></span><b>Calendar</b><span class="small" id="y-cal-n">0 days</span><span class="hlink">›</span></button>
-    <button class="htile" id="y-prof" style="--t:#F4CFB0;--i:1"><span class="ti ani" id="y-ani"></span><b>Edit profile</b><span class="small" id="y-next-n"></span><span class="pm-bar"><u id="y-bar"></u></span><span class="hlink">›</span></button>
-    <button class="htile" id="y-saved" style="--t:#E3C6B2;--i:2"><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.5h12v19l-6-4.5-6 4.5Z"/></svg></span><b>Saved</b><span class="small" id="y-saved-n">0 mellows</span><span class="hlink">›</span></button>
-    <button class="htile" id="legend" style="--t:var(--surf);--i:3" aria-label="What are Mellow and Bummer?"><span class="ti"><span class="twodots"><i class="dot m on"></i><i class="dot b on"></i></span></span><b>Mellow &amp; Bummer</b><span class="small">What’s the difference</span><span class="hlink">›</span></button>
-  </div>
+  <button class="legend" id="legend" aria-label="What are Mellow and Bummer?"><span><i class="dot m"></i>Mellow</span><span><i class="dot b"></i>Bummer</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 8v5M9 5v.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+  <div class="months" id="months"><div id="past"></div><div class="todaycard" id="todaycard" hidden></div></div>
 </section>
 
 <style>
@@ -447,6 +434,13 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .dstep.done{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
 .dstep.done .ds-ani{filter:grayscale(1);opacity:.35}.dstep.done .ds-t{opacity:.5}
 .dstep.now{background:var(--surf);box-shadow:inset 0 0 0 2px var(--ink)}
+.prow{width:100%;text-align:left;margin-bottom:4px}
+.prow .ti{width:40px;height:40px;border-radius:12px;background:var(--surf)}.prow .ti svg{width:22px;height:22px}
+.pinfo{padding:4px 16px 8px;margin-bottom:28px;border-radius:18px;background:var(--sheet);box-shadow:0 3px 0 var(--line)}
+.pinfo .gi{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.pinfo .gi:last-child{border-bottom:0}
+.pinfo .gi i{width:34px;height:34px;display:grid;place-items:center;font-style:normal}.pinfo .gi i svg{width:22px;height:22px}
+.pinfo .gi b{display:block;font-size:15px}.pinfo .gi span{font-size:13px;color:var(--ink2);line-height:1.45}
 .dstep.later .ds-ani{opacity:.45}.dstep.later .ds-t{opacity:.7}
 </style>
 <!-- 11.1 You – your progress -->
@@ -457,6 +451,10 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
   <input id="p-name" class="field" data-kb inputmode="none" autocomplete="off" spellcheck="false" maxlength="20" enterkeyhint="done">
   <div id="drift-sub"></div>
   <div class="drift" id="drift"></div>
+  <h4 class="dpath-h">Your things</h4>
+  <button class="dstep prow" id="p-saved"><span class="ds-ani ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.5h12v19l-6-4.5-6 4.5Z"/></svg></span><span class="ds-t"><b>Saved</b><small id="p-saved-n">Mellows you kept</small></span><span class="chev">›</span></button>
+  <h4 class="dpath-h">How it works</h4>
+  <div class="pinfo" id="p-info"></div>
 </section>
 
 <style>
@@ -678,7 +676,6 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
   <div class="gi"><i><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="3.5"/><path d="M14 4v3M14 21v3M4 14h3M21 14h3M6.9 6.9l2.1 2.1M19 19l2.1 2.1M6.9 21.1 9 19M19 9l2.1-2.1"/></svg></i><p style="margin:0"><b>Settings</b><span>On You, tap your name to change it and see your animals.</span></p></div>
   <button class="btn" id="guide-x">Got it</button>
 </div></div>
-<div class="dsec calwin" id="calwin" role="dialog" aria-label="Calendar"><div class="dsec-h"><button class="back" id="cal-x" aria-label="Close the calendar"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span><b>Calendar</b><small>Tap a day to open it</small></span><span class="cal-key"><span><i class="dot m on"></i>Mellow</span><span><i class="dot b on"></i>Bummer</span></span></div><div class="months" id="months"><div id="past"></div><div class="todaycard" id="todaycard" hidden></div></div></div>
 <div class="dwin-catch" id="dwin-catch"></div><div class="dwin" id="dwin" role="dialog"></div><div class="dsec" id="dsec" role="dialog"></div>
 <div class="pop-wrap" id="popw"><div class="pop" id="pop" role="dialog"></div></div>
 <div class="menu-catch" id="menu-catch"></div>
@@ -699,15 +696,15 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
 </div>
 <div class="rotate"><div><div class="weed-ic" style="width:80px;height:80px;margin:0 auto 12px;color:var(--ink)"></div><p style="margin:0;font-weight:600;font-size:18px">Turn your phone upright.</p><p class="small" style="margin:4px 0 0">Tumbleweed only rolls one way.</p></div></div>
 
-<script src="stories/friendship.js?v=56"></script>
-<script src="stories/family.js?v=56"></script>
-<script src="stories/arts-and-crafts.js?v=56"></script>
-<script src="stories/nature.js?v=56"></script>
-<script src="stories/love.js?v=56"></script>
-<script src="stories/sanctuary.js?v=56"></script>
-<script src="bummers.js?v=56"></script>
-<script src="data.js?v=56"></script>
-<script src="keyboard.js?v=56"></script>
-<script src="app.js?v=56"></script>
+<script src="stories/friendship.js?v=57"></script>
+<script src="stories/family.js?v=57"></script>
+<script src="stories/arts-and-crafts.js?v=57"></script>
+<script src="stories/nature.js?v=57"></script>
+<script src="stories/love.js?v=57"></script>
+<script src="stories/sanctuary.js?v=57"></script>
+<script src="bummers.js?v=57"></script>
+<script src="data.js?v=57"></script>
+<script src="keyboard.js?v=57"></script>
+<script src="app.js?v=57"></script>
 </body>
 </html>

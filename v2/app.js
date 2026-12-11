@@ -201,7 +201,7 @@ function show(name, isBack, o = {}) {
   const tab = NAV[name];
   $('#nav').classList.toggle('on', !!tab);
   $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab && (name === 'home' || name === 'you' || name === 'mellows' || name === 'list' || name === 'post' || name === 'mine' || name === 'drift' || name === 'sent')));
-  $('#plus').classList.toggle('here', tab === 'home'); closeWin(); if (tab !== 'you') closeCal();
+  $('#plus').classList.toggle('here', tab === 'home'); closeWin();
   if (R[name]) R[name](isBack, o);
 }
 document.addEventListener('click', e => {
@@ -438,11 +438,6 @@ R.you = () => {
   $('#me-meter').style.width = Math.max(4, Math.min(100, n / 7 * 100)) + '%';
   $('#coin-n').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins');
   $('#hint').hidden = !hintOn;
-  const days = Object.keys(byDate()).filter(d => d <= today()), saved = days.flatMap(d => dayStats(d).saved);
-  $('#y-cal-n').textContent = `${days.length} days you wrote`; $('#y-saved-n').textContent = `${saved.length} mellows you kept`;
-  const ai = D.DRIFT.findIndex(x => x[0] === S.animal), nx = D.DRIFT[ai + 1], pn = S.praiseTotal || 0;
-  $('#y-ani').innerHTML = animal(S.animal);
-  $('#y-next-n').textContent = nx ? `Name and animals · next: ${nx[0]}` : 'Name and animals'; $('#y-bar').style.width = (nx ? Math.min(100, pn / nx[1] * 100) : 100) + '%';
   $('#s-you').classList.remove('small');
   renderCal();
 };
@@ -503,14 +498,6 @@ function openPart(d, sec, from) {
   w.querySelector('.back').onclick = closePart;
 }
 function closePart() { $('#dsec')?.classList.remove('on'); }
-// the calendar opens in its own window, growing out of the tile you tapped
-function openCal(from) {
-  const w = $('#calwin'); renderCal();
-  const a = w.getBoundingClientRect(), r = from.getBoundingClientRect();
-  w.style.transformOrigin = `${r.left + r.width / 2 - a.left}px ${r.top + r.height / 2 - a.top}px`;
-  w.classList.add('on'); requestAnimationFrame(() => { const l = $('#months'); l.scrollTop = l.scrollHeight; });
-}
-function closeCal() { $('#calwin')?.classList.remove('on'); }
 // everything you saved, all days together, in the same kind of window
 function openSaved(from) {
   const all = Object.keys(byDate()).filter(d => d <= today()).sort().reverse().flatMap(d => dayStats(d).saved.map(p => [d, p]));
@@ -521,10 +508,7 @@ function openSaved(from) {
   w.style.transformOrigin = `${r.left + r.width / 2 - a.left}px ${r.top + r.height / 2 - a.top}px`;
   w.classList.add('on'); w.querySelector('.back').onclick = closePart;
 }
-$('#y-cal').onclick = e => openCal(e.currentTarget);
-$('#cal-x').onclick = closeCal;
-$('#y-prof').onclick = () => go('drift');
-$('#y-saved').onclick = e => openSaved(e.currentTarget);
+$('#p-saved').onclick = e => openSaved(e.currentTarget);
 function closeWin() { closePart(); $('#dwin')?.classList.remove('on'); $('#dwin-catch')?.classList.remove('on'); $$('.entry').forEach(e => e.classList.remove('sel')); }
 $('#dwin-catch').onclick = closeWin;
 // how you're doing so far: a few lines worked out from your own posts; one shows, tap for the next
@@ -784,6 +768,9 @@ R.drift = () => {
   $('#drift-sub').innerHTML = `<div class="dnow"><span class="dn-ani">${animal(S.animal)}</span><div><small>Stage ${i + 1} of ${D.DRIFT.length}</small><b>You’re a ${esc(S.animal)}</b><p>${esc(cur[2])}</p></div></div>
     <div class="dprog"><div class="dp-row"><span>${nxt ? `Next: <b>${esc(nxt[0])}</b>` : 'You found every animal'}</span><span><b>${n}</b>${nxt ? ' / ' + to : ''} Right on</span></div><div class="dp-bar"><u style="width:${pct}%"></u></div>${nxt ? `<p>${to - n} more Right on to become a ${esc(nxt[0])}. No rush.</p>` : ''}</div>
     <h4 class="dpath-h">Your path</h4>`;
+  $('#p-saved-n').textContent = `${Object.keys(byDate()).filter(d => d <= today()).flatMap(d => dayStats(d).saved).length} mellows you kept`;
+  // how the app works lives here too: the two kinds, then the same notes as the guide
+  $('#p-info').innerHTML = `<div class="gi"><i><span class="twodots"><i class="dot m on"></i><i class="dot b on"></i></span></i><p style="margin:0"><b>Mellow and Bummer</b><span>A mellow is a good, slow moment: you write it and others can read it. A bummer is something to get off your chest: you say it and only you see it. The audio is never saved, only a short summary.</span></p></div>` + [...document.querySelectorAll('#guide .gi')].map(g => g.outerHTML).join('');
   // the whole path: done ones are grey and quiet, yours is lit, the next ones wait
   $('#drift').innerHTML = D.DRIFT.map(([a, at, txt], k) => {
     const st = k < i ? 'done' : k === i ? 'now' : k === i + 1 ? 'next' : 'later';
