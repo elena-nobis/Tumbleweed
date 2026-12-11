@@ -249,12 +249,14 @@ $('#prompts').addEventListener('click', e => {
   $('#w-body').placeholder = b.textContent; TWKeyboard.focus($('#w-body'));
 });
 R.write = isBack => {
+  $('#w-sketch').innerHTML = animal(S.animal); // your animal keeps you company while you write
   if (isBack) return autoPrompts();
   draft = { title: '', body: '', cat: null };
   $('#w-title').value = ''; $('#w-body').value = ''; $('#w-body').placeholder = 'Tap to write…';
   $$('.prompt').forEach(x => x.classList.remove('on')); $('#prompts').scrollLeft = 0; $('#w-go').disabled = true; autoPrompts();
 };
 $('#w-body').addEventListener('input', e => { $('#w-go').disabled = !e.target.value.trim(); });
+{ let nt = 0; $('#w-body').addEventListener('input', () => { const w = $('#w-sketch'); if (Date.now() - nt < 1400) return; nt = Date.now(); w.classList.remove('nod'); void w.offsetWidth; w.classList.add('nod'); }); } // it nods along as you type
 $('#w-go').onclick = () => {
   draft.body = $('#w-body').value.trim();
   draft.title = $('#w-title').value.trim() || draft.body.split(/\s+/).slice(0, 5).join(' ').replace(/[.,;:!?]$/, '') + '…';

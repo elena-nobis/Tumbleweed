@@ -1,6 +1,6 @@
 // Tumbleweed service worker: keeps the app working offline once it has been opened.
-const CACHE = 'tumbleweed-new-v50';
-const SHELL = ['./', 'index.html', 'app.js?v=50', 'stories/friendship.js?v=50', 'stories/family.js?v=50', 'stories/arts-and-crafts.js?v=50', 'stories/nature.js?v=50', 'stories/love.js?v=50', 'stories/sanctuary.js?v=50', 'bummers.js?v=50', 'data.js?v=50', 'keyboard.js?v=50', 'manifest.webmanifest', 'icon-192.png?v=22', 'icon-512.png?v=22', 'icon-180.png?v=22', 'young-serif-latin-400-normal.woff2', 'figtree-latin-400-normal.woff2', 'figtree-latin-500-normal.woff2', 'figtree-latin-600-normal.woff2', 'figtree-latin-700-normal.woff2'];
+const CACHE = 'tumbleweed-new-v51';
+const SHELL = ['./', 'index.html', 'app.js?v=51', 'stories/friendship.js?v=51', 'stories/family.js?v=51', 'stories/arts-and-crafts.js?v=51', 'stories/nature.js?v=51', 'stories/love.js?v=51', 'stories/sanctuary.js?v=51', 'bummers.js?v=51', 'data.js?v=51', 'keyboard.js?v=51', 'manifest.webmanifest', 'icon-192.png?v=22', 'icon-512.png?v=22', 'icon-180.png?v=22', 'young-serif-latin-400-normal.woff2', 'figtree-latin-400-normal.woff2', 'figtree-latin-500-normal.woff2', 'figtree-latin-600-normal.woff2', 'figtree-latin-700-normal.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('tumbleweed-new-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
