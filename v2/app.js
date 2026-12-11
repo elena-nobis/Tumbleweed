@@ -187,7 +187,7 @@ const GOLD = '<svg class="gold" viewBox="0 0 32 32" aria-hidden="true"><circle c
 
 /* ---------- router ---------- */
 let stack = [], cur = null;
-const NAV = { day: 'you', home: 'home', checkin: 'you', category: 'you', record: 'you', you: 'you', drift: 'you', mine: 'you', mellows: 'mellows', list: 'mellows', post: 'mellows', sent: 'mellows' };
+const NAV = { home: 'home', checkin: 'you', category: 'you', record: 'you', you: 'you', drift: 'you', mine: 'you', mellows: 'mellows', list: 'mellows', post: 'mellows', sent: 'mellows' };
 function go(name, o = {}) {
   if (o.reset) stack = []; else if (cur && cur !== name && !o.replace) stack.push(cur);
   show(name, false, o);
@@ -200,7 +200,7 @@ function show(name, isBack, o = {}) {
   cur = name;
   const tab = NAV[name];
   $('#nav').classList.toggle('on', !!tab);
-  $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab && (name === 'day' || name === 'home' || name === 'you' || name === 'mellows' || name === 'list' || name === 'post' || name === 'mine' || name === 'drift' || name === 'sent')));
+  $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab && (name === 'home' || name === 'you' || name === 'mellows' || name === 'list' || name === 'post' || name === 'mine' || name === 'drift' || name === 'sent')));
   $('#plus').classList.toggle('here', tab === 'home'); closeWin();
   if (R[name]) R[name](isBack, o);
 }
@@ -471,28 +471,35 @@ function openWin(btn) {
   panes.onscroll = () => { const i = Math.round(panes.scrollLeft / (panes.firstElementChild.offsetWidth + 10)); w.querySelectorAll('.pdots i').forEach((x, k) => x.classList.toggle('on', k === i)); };
   w.querySelector('.x').onclick = closeWin;
   // each panel opens the whole day on its own page, at that panel's part
-  w.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => go('day', { d, sec: +b.dataset.sec }));
+  w.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => openPart(d, +b.dataset.sec, b));
 }
 // the whole day: everything you posted, read and saved, in full
-let dayOpen = null;
-R.day = (isBack, o) => {
-  if (o && o.d) dayOpen = o; const d = dayOpen?.d; if (!d) return;
+// each panel opens its own little window with just that part of the day, in full
+function dayPart(d, sec) {
   const ps = byDate()[d] || [], st = dayStats(d);
   const sum = p => p.summary ? [p.summary, p.keywords] : window.TW_BUMMERS?.SUMS[p.title] || null;
   const mine = p => p.kind === 'm'
     ? `<article class="dcard m"><div class="dk"><i class="dot m"></i>Mellow · ${catChip(p)}${esc(p.cat)}${p.time ? ' · ' + esc(p.time) : ''}</div><h3>${esc(p.title)}</h3><p>${esc(p.body || '')}</p></article>`
     : (() => { const s2 = sum(p); return `<article class="dcard b"><div class="dk"><i class="dot b"></i>Bummer · only you${p.time ? ' · ' + esc(p.time) : ''}</div><h3>${esc(p.title)}</h3>${s2 ? `<p>${esc(s2[0])}</p>${s2[1]?.length ? `<div class="tags">${s2[1].map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}` : '<p>No summary for this one.</p>'}</article>`; })();
   const theirs = (p, extra) => `<article class="dcard r"><div class="dk"><span class="av">${animal(p.animal, st.liked.includes(p))}</span>${esc(p.cat)}${st.liked.includes(p) ? ' · <b>Right on</b>' : ''}${extra || ''}</div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></article>`;
-  $('#day-h').textContent = longDay(d);
-  $('#day-body').innerHTML =
-    `<section data-part="0"><h4>Your day</h4>${ps.length ? ps.map(mine).join('') : '<p class="small">Nothing posted this day.</p>'}</section>` +
-    `<section data-part="1"><h4>You read · ${st.read.length}</h4>${st.read.map(p => theirs(p)).join('')}</section>` +
-    `<section data-part="2"><h4>Saved · ${st.saved.length}</h4>${st.saved.length ? st.saved.map(p => theirs(p, ' · ' + MARK)).join('') : '<p class="small">Nothing saved this day.</p>'}</section>` +
-    `<section data-part="3"><h4>In numbers</h4><div class="dnums"><div><b>${st.read.length}</b><span>mellows read</span></div><div><b>${st.liked.length}</b><span>Right on given</span></div><div><b>${st.got}</b><span>Right on on yours</span></div><div><b>${st.minutes}′</b><span>slow reading</span></div></div></section>`;
-  const sc = $('#day-body'); sc.scrollTop = 0;
-  if (!isBack && dayOpen.sec) requestAnimationFrame(() => { const el = sc.querySelector(`[data-part="${dayOpen.sec}"]`); if (el) sc.scrollTop = el.offsetTop - sc.offsetTop - 4; });
-};
-function closeWin() { $('#dwin')?.classList.remove('on'); $('#dwin-catch')?.classList.remove('on'); $$('.entry').forEach(e => e.classList.remove('sel')); }
+  return [
+    ['Your day', ps.length ? ps.map(mine).join('') : '<p class="small">Nothing posted this day.</p>'],
+    [`You read · ${st.read.length}`, st.read.map(p => theirs(p)).join('')],
+    [`Saved · ${st.saved.length}`, st.saved.length ? st.saved.map(p => theirs(p, ' · ' + MARK)).join('') : '<p class="small">Nothing saved this day.</p>'],
+    ['In numbers', `<div class="dnums"><div><b>${st.read.length}</b><span>mellows read</span></div><div><b>${st.liked.length}</b><span>Right on given</span></div><div><b>${st.got}</b><span>Right on on yours</span></div><div><b>${st.minutes}′</b><span>slow reading</span></div></div>`],
+  ][sec];
+}
+function openPart(d, sec, from) {
+  const [t, html] = dayPart(d, sec), w = $('#dsec');
+  w.innerHTML = `<div class="dsec-h"><button class="back" aria-label="Back to the day"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span><b>${esc(t)}</b><small>${esc(longDay(d))}</small></span></div><div class="dsec-b">${html}</div>`;
+  // it grows out of the panel you tapped
+  const a = w.getBoundingClientRect(), r = from.getBoundingClientRect();
+  w.style.transformOrigin = `${r.left + r.width / 2 - a.left}px ${r.top + r.height / 2 - a.top}px`;
+  w.classList.add('on');
+  w.querySelector('.back').onclick = closePart;
+}
+function closePart() { $('#dsec')?.classList.remove('on'); }
+function closeWin() { closePart(); $('#dwin')?.classList.remove('on'); $('#dwin-catch')?.classList.remove('on'); $$('.entry').forEach(e => e.classList.remove('sel')); }
 $('#dwin-catch').onclick = closeWin;
 R.home = () => {
   const t = today(), m = byDate(), dt = parse(t), mon = addDays(t, -((dt.getDay() + 6) % 7));
