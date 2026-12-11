@@ -412,9 +412,8 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 <!-- You: today and past days -->
 <section class="screen nav-pad" id="s-you">
   <div class="ytop">
-    <button class="coin ycoin" id="coin-btn" aria-label="Your coins, how they work"><span class="goldslot"></span><span id="coin-n">1 coin</span></button>
-    <div class="yhero"><span class="ani" id="me-ani"></span><div><b id="me-nick">You</b><span id="me-sub">Your animal: Panda</span></div></div>
-    <button class="yedit" id="me" aria-label="Edit your profile"><span class="ye-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5l5 5L11 22H6v-5z"/><path d="M15 8l5 5"/></svg></span><b>Edit profile</b><small>Name, your animal, help</small></button>
+    <div class="yhero"><span class="ani" id="me-ani"></span><div><b id="me-nick">You</b><span id="me-sub">Your animal: Panda</span></div><button class="coin ycoin" id="coin-btn" aria-label="Your coins, how they work"><span class="goldslot"></span><span id="coin-n">1 coin</span></button></div>
+    <button class="yedit" id="me" aria-label="Edit your profile"><span class="ye-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5l5 5L11 22H6v-5z"/><path d="M15 8l5 5"/></svg></span><b>Edit profile</b><small>Name, your animal, help</small><span class="ye-go">›</span></button>
   </div>
   <div class="hintcard" id="hint" hidden><span>Tap Edit profile to change your name. Post 7 days in a row to earn a coin.</span><button id="hint-x" aria-label="Close hint">×</button></div>
   <h4 class="ysec">So far</h4>
@@ -429,22 +428,24 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 
 <style>
 #s-you{overflow-y:auto;scrollbar-width:none}#s-you::-webkit-scrollbar{display:none}
-.ytop{display:grid;grid-template-columns:1fr 118px;gap:10px;align-items:stretch;margin:calc(-8px - var(--top)) calc(-1 * var(--m)) 0;padding:calc(var(--top) + 26px) var(--m) 20px;background:linear-gradient(180deg,var(--surf),rgba(244,217,189,.35));border-radius:0 0 28px 28px;flex:none}
+.ytop{display:flex;flex-direction:column;gap:16px;margin:calc(-8px - var(--top)) calc(-1 * var(--m)) 0;padding:calc(var(--top) + 26px) var(--m) 20px;background:linear-gradient(180deg,var(--surf),rgba(244,217,189,.35));border-radius:0 0 28px 28px;flex:none}
 .yhero{display:flex;align-items:center;gap:12px;min-width:0}
+.yhero>div{flex:1;min-width:0}
 .yhero .ani{width:64px;height:64px;flex:none;padding:6px;border-radius:20px;background:rgba(255,250,240,.7)}
 .yhero b{display:block;font:400 26px/1.1 "Young Serif",Georgia,serif}
 .yhero span{display:block;font-size:13.5px;color:var(--ink2);margin-top:4px}
-.yedit{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:12px;border-radius:18px;background:var(--ink);color:var(--sheet);text-align:left;box-shadow:0 3px 0 rgba(58,46,43,.25);transition:transform .15s}
+.yedit{display:flex;flex-direction:row;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:var(--ink);color:var(--sheet);text-align:left;box-shadow:0 3px 0 rgba(58,46,43,.25);transition:transform .15s}
 .yedit:active{transform:scale(.96)}
 .ye-ic svg{width:20px;height:20px}
-.yedit b{font-size:15px;font-weight:700;margin-top:4px}.yedit small{font-size:11px;opacity:.75;line-height:1.3}
+.yedit b{font-size:15px;font-weight:700}.yedit small{font-size:12px;opacity:.7;flex:1}.ye-go{font-size:22px;line-height:1;opacity:.8}
+.ye-ic{display:flex}
 .ysec{margin:18px 0 10px;font:400 20px/1.2 "Young Serif",Georgia,serif;flex:none}
 #s-you .htiles{margin:0}
 .yroll{margin-top:6px}
-.ytop{position:relative;padding-top:calc(var(--top) + 58px)}
-.ycoin{position:absolute;top:calc(var(--top) + 12px);right:var(--m);min-height:0;padding:4px 12px 4px 4px;gap:7px;font-size:14px;box-shadow:inset 0 0 0 2px #C8901F}
-.ycoin .goldslot{width:28px;height:28px}
-.ycoin .goldslot,.ycoin .goldslot svg{display:flex;width:28px;height:28px}
+.ycoin{flex:none;align-self:flex-start;margin-top:4px;min-height:0;padding:4px 12px 4px 4px;gap:7px;font-size:14px;box-shadow:inset 0 0 0 2px #C8901F}
+.ycoin .goldslot,.ycoin .goldslot svg{display:flex;width:26px;height:26px}
+#s-you .hintcard{background:var(--sheet);color:var(--ink2);box-shadow:inset 0 0 0 1.5px var(--line);margin:12px 0 0}
+#s-you .hintcard button{color:var(--ink2);font-size:18px}
 .ycal{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;margin:12px 0 24px;padding:14px 18px 14px 14px;border-radius:20px;background:var(--sheet);box-shadow:0 3px 0 var(--line);flex:none;transition:transform .15s}
 .ycal:active{transform:scale(.98)}
 .ycal .ti{background:var(--surf)}
@@ -482,7 +483,8 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .burnhint{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;font-weight:600;opacity:.75}
 .burnhint b{animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:none}50%{transform:translateX(5px)}}
-.dcard.ash{color:#6f6660;background:radial-gradient(circle at 20% 30%,rgba(0,0,0,.06) 0 2px,transparent 3px) 0 0/14px 14px,radial-gradient(circle at 70% 60%,rgba(255,255,255,.35) 0 1.5px,transparent 2.5px) 0 0/11px 11px,linear-gradient(160deg,#cfc7bf,#aaa098 60%,#958b83);box-shadow:inset 0 0 0 1px rgba(58,46,43,.12)}
+.dcard.ash{position:relative;color:#6f6660;background:linear-gradient(160deg,#d6cec6,#bdb3aa);box-shadow:inset 0 0 0 1px rgba(58,46,43,.1);padding-right:120px;min-height:104px}
+.ashpic{position:absolute;right:10px;bottom:6px;width:104px;height:88px;pointer-events:none}
 .dcard.ash h3{color:#5d5550;text-decoration:line-through;text-decoration-color:rgba(58,46,43,.35)}
 .dcard.ash .dk{opacity:.8}
 .li.ash span{color:var(--ink3);text-decoration:line-through}

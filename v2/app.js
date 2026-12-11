@@ -448,6 +448,7 @@ R.you = () => {
 const catChip = p => p.cat ? `<span class="cat-ic" style="width:18px;height:18px;display:inline-grid;vertical-align:-4px;margin-right:4px">${catIcon(p.cat)}</span>` : '';
 const MARK = '<svg class="mark" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.5h12v15l-6-4.5-6 4.5Z" fill="currentColor"/></svg>', MARK0 = MARK.replace('fill="currentColor"', 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"');
 // each tab: the day, a dot for mellow and one for bummer (full when you posted one), the latest title and a bookmark if you saved something
+const ASHPIC = '<svg class="ashpic" viewBox="0 0 104 88" aria-hidden="true" fill="none" stroke-linecap="round"><path d="M46 44c-5-5 3-9-1-15s3-10 0-16" stroke="#8d847d" stroke-width="1.8" opacity=".45"/><path d="M60 46c4-6-3-8 1-14" stroke="#8d847d" stroke-width="1.8" opacity=".3"/><path d="M10 80c3-4 7-5 10-8 3-2 4-6 8-7s6 1 9-2 6-6 10-5 5 4 9 3 6-3 9-1 3 5 7 6 6 2 8 5 6 5 9 9z" fill="#a39992"/><path d="M24 80c3-3 6-6 10-7s5-3 9-4 6 1 9 0 5-2 8 0 4 4 7 5 5 3 7 6z" fill="#857b74"/><path d="M38 74l4-3 3 2M58 72l3-2 4 3M48 77l3-2" stroke="#3A2E2B" stroke-width="1.6" opacity=".45"/><circle cx="52" cy="75" r="2.4" fill="#D9793F" opacity=".85"/><circle cx="63" cy="77" r="1.5" fill="#E9A060" opacity=".75"/><g fill="#a39992"><circle cx="16" cy="70" r="1.4"/><circle cx="88" cy="66" r="1.2"/><circle cx="80" cy="56" r="1"/><circle cx="26" cy="60" r=".9"/><circle cx="94" cy="76" r="1.5"/><circle cx="6" cy="78" r="1.2"/></g></svg>';
 const burned = p => !!(S.burned && S.burned[p.id]);
 const row = (d, ps) => { const p = ps[ps.length - 1], dt = parse(d), m = ps.some(x => x.kind === 'm'), bs = ps.filter(x => x.kind === 'b'), b = bs.length, ash = b && bs.every(burned), sv = dayStats(d).saved.length;
   return `<button class="entry${p.feel === 'cute' ? ' loved' : ''}${burned(p) ? ' ash' : ''}" data-d="${d}" aria-label="${esc(longDay(d))}"><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><span class="dots">${m ? '<i class="dot m on"></i>' : ''}${b ? `<i class="dot b on${ash ? ' ash' : ''}"></i>` : ''}</span><strong>${esc(p.title)}</strong>${sv ? MARK.replace('class="mark"', 'class="mark on"') : MARK0}</button>`; };
@@ -484,7 +485,7 @@ function dayPart(d, sec, only) {
   const sum = p => p.summary ? [p.summary, p.keywords] : window.TW_BUMMERS?.SUMS[p.title] || null;
   const mine = p => p.kind === 'm'
     ? `<article class="dcard m"><div class="dk"><i class="dot m"></i>Mellow · ${catChip(p)}${esc(p.cat)}${p.time ? ' · ' + esc(p.time) : ''}</div><h3>${esc(p.title)}</h3><p>${esc(p.body || '')}</p></article>`
-    : burned(p) ? `<article class="dcard ash"><div class="dk">Let go · only ashes left</div><h3>${esc(p.title)}</h3></article>`
+    : burned(p) ? `<article class="dcard ash"><div class="dk">Let go · only ashes left</div><h3>${esc(p.title)}</h3>${ASHPIC}</article>`
     : (() => { const s2 = sum(p), can = d !== today(); return `<article class="dcard b"${can ? ` data-burn="${esc(p.id)}"` : ''}><div class="dk"><i class="dot b"></i>Bummer · only you${p.time ? ' · ' + esc(p.time) : ''}</div><h3>${esc(p.title)}</h3>${s2 ? `<p>${esc(s2[0])}</p>${s2[1]?.length ? `<div class="tags">${s2[1].map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}` : '<p>No summary for this one.</p>'}<p class="burnhint">${can ? 'Slide right to let it go <b>→</b>' : 'From tomorrow you can let it go.'}</p></article>`; })();
   const theirs = (p, extra) => `<article class="dcard r"><div class="dk"><span class="av">${animal(p.animal, st.liked.includes(p))}</span>${esc(p.cat)}${st.liked.includes(p) ? ' · <b>Right on</b>' : ''}${extra || ''}</div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></article>`;
   return [
@@ -515,10 +516,10 @@ function openPart(d, sec, from, only) {
     const after = () => {
       (S.burned = S.burned || {})[id] = today(); save();
       const p = S.posts.find(x => x.id === id);
-      c.outerHTML = `<article class="dcard ash"><div class="dk">Let go · only ashes left</div><h3>${esc(p ? p.title : '')}</h3></article>`;
+      c.outerHTML = `<article class="dcard ash"><div class="dk">Let go · only ashes left</div><h3>${esc(p ? p.title : '')}</h3>${ASHPIC}</article>`;
       renderCal(); toast('Let go. Only ashes left.');
     };
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }).onfinish = after; else dust(c, after);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }).onfinish = after; else dust(c, after, true);
   };
   $('#dsec').addEventListener('pointerup', end); $('#dsec').addEventListener('pointercancel', end);
 }
@@ -713,20 +714,20 @@ function burst() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) sh.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }).onfinish = done;
   else dust(sh, done);
 }
-function dust(sh, done) {
+function dust(sh, done, across) { // across: crumbles from left to right, like the slide
   const app = $('#app').getBoundingClientRect(), box = sh.getBoundingClientRect(), W = Math.round(box.width), H = Math.round(Math.min(box.height, app.bottom - box.top));
   // a rough picture of the card, only to give every grain the colour of the spot it comes from
   const pic = document.createElement('canvas'); pic.width = W; pic.height = H; const g = pic.getContext('2d', { willReadFrequently: true });
   g.fillStyle = getComputedStyle(sh).backgroundColor; g.fillRect(0, 0, W, H);
   sh.querySelectorAll('.memory, .memory button, .chip, .face svg').forEach(el => { const r = el.getBoundingClientRect(), c = getComputedStyle(el).backgroundColor;
     g.fillStyle = el.matches('svg') || el.matches('button') ? '#3A2E2B' : c; if (el.matches('button')) { g.strokeStyle = g.fillStyle; g.lineWidth = 2; g.strokeRect(r.left - box.left, r.top - box.top, r.width, r.height); } else if (el.matches('svg')) { g.beginPath(); g.arc(r.left - box.left + r.width / 2, r.top - box.top + r.height / 2, r.width * .4, 0, 7); g.fill(); } else g.fillRect(r.left - box.left, r.top - box.top, r.width, r.height); });
-  sh.querySelectorAll('h3, h4, .facts, .memory button, .drow span').forEach(el => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+  sh.querySelectorAll('h3, h4, .facts, .memory button, .drow span, .dk, p').forEach(el => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
     g.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; g.fillStyle = cs.color; g.textBaseline = 'middle'; const mid = el.matches('h4, .facts, button'); g.textAlign = mid ? 'center' : 'left';
     g.fillText(el.textContent.trim(), r.left - box.left + (mid ? r.width / 2 : 0), r.top - box.top + r.height / 2); });
   const px = g.getImageData(0, 0, W, H).data, SWEEP = 900, LIFE = 900, step = 4, bits = [];
   for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) {
     const i = (y * W + x) * 4; if (px[i + 3] < 40) continue;
-    bits.push({ x, y, c: `rgb(${px[i]},${px[i + 1]},${px[i + 2]})`, t: (y / H) * SWEEP + Math.random() * 220, vx: 30 + Math.random() * 130, vy: -20 - Math.random() * 110, w: Math.random() * 6.28, s: 2 + Math.random() * 2.5 });
+    bits.push({ x, y, c: `rgb(${px[i]},${px[i + 1]},${px[i + 2]})`, t: (across ? x / W : y / H) * SWEEP + Math.random() * 220, vx: (across ? 60 : 30) + Math.random() * 130, vy: -20 - Math.random() * 110, w: Math.random() * 6.28, s: 2 + Math.random() * 2.5 });
   }
   const cv = document.createElement('canvas'), dpr = Math.min(2, devicePixelRatio || 1); cv.width = app.width * dpr; cv.height = app.height * dpr;
   cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:39;pointer-events:none'; $('#app').appendChild(cv);
@@ -735,8 +736,8 @@ function dust(sh, done) {
   const frame = now => {
     const t = now - t0, edge = t / SWEEP * 100; // the part of the card that is still whole
     // mask positions are in pixels of the visible card (it may reach below the screen)
-    const at = edge / 100 * H;
-    const m = edge < 112 ? `linear-gradient(180deg,transparent ${at - 30}px,#000 ${at + 40}px)` : 'linear-gradient(transparent,transparent)';
+    const at = edge / 100 * (across ? W : H);
+    const m = edge < 112 ? `linear-gradient(${across ? 90 : 180}deg,transparent ${at - 30}px,#000 ${at + 40}px)` : 'linear-gradient(transparent,transparent)';
     sh.style.maskImage = sh.style.webkitMaskImage = m;
     c.clearRect(0, 0, app.width, app.height);
     for (const b of bits) {
