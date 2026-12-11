@@ -201,7 +201,7 @@ function show(name, isBack, o = {}) {
   const tab = NAV[name];
   $('#nav').classList.toggle('on', !!tab);
   $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab && (name === 'home' || name === 'you' || name === 'mellows' || name === 'list' || name === 'post' || name === 'mine' || name === 'drift' || name === 'sent')));
-  $('#plus').classList.toggle('here', tab === 'home'); closeWin();
+  $('#plus').classList.toggle('here', tab === 'home'); closeWin(); if (tab !== 'you') closeCal();
   if (R[name]) R[name](isBack, o);
 }
 document.addEventListener('click', e => {
@@ -438,6 +438,11 @@ R.you = () => {
   $('#me-meter').style.width = Math.max(4, Math.min(100, n / 7 * 100)) + '%';
   $('#coin-n').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins');
   $('#hint').hidden = !hintOn;
+  const days = Object.keys(byDate()).filter(d => d <= today()), saved = days.flatMap(d => dayStats(d).saved);
+  $('#y-cal-n').textContent = `${days.length} days you wrote`; $('#y-saved-n').textContent = `${saved.length} mellows you kept`;
+  const ai = D.DRIFT.findIndex(x => x[0] === S.animal), nx = D.DRIFT[ai + 1], pn = S.praiseTotal || 0;
+  $('#y-ani').innerHTML = animal(S.animal);
+  $('#y-next-n').textContent = nx ? `Name and animals · next: ${nx[0]}` : 'Name and animals'; $('#y-bar').style.width = (nx ? Math.min(100, pn / nx[1] * 100) : 100) + '%';
   $('#s-you').classList.remove('small');
   renderCal();
 };
@@ -498,6 +503,28 @@ function openPart(d, sec, from) {
   w.querySelector('.back').onclick = closePart;
 }
 function closePart() { $('#dsec')?.classList.remove('on'); }
+// the calendar opens in its own window, growing out of the tile you tapped
+function openCal(from) {
+  const w = $('#calwin'); renderCal();
+  const a = w.getBoundingClientRect(), r = from.getBoundingClientRect();
+  w.style.transformOrigin = `${r.left + r.width / 2 - a.left}px ${r.top + r.height / 2 - a.top}px`;
+  w.classList.add('on'); requestAnimationFrame(() => { const l = $('#months'); l.scrollTop = l.scrollHeight; });
+}
+function closeCal() { $('#calwin')?.classList.remove('on'); }
+// everything you saved, all days together, in the same kind of window
+function openSaved(from) {
+  const all = Object.keys(byDate()).filter(d => d <= today()).sort().reverse().flatMap(d => dayStats(d).saved.map(p => [d, p]));
+  const w = $('#dsec');
+  w.innerHTML = `<div class="dsec-h"><button class="back" aria-label="Back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span><b>Saved · ${all.length}</b><small>Mellows you kept</small></span></div><div class="dsec-b">` +
+    (all.length ? all.map(([d, p]) => `<article class="dcard r"><div class="dk"><span class="av">${animal(p.animal)}</span>${esc(p.cat)} · ${esc(longDay(d))} · ${MARK}</div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></article>`).join('') : '<p class="small">Nothing saved yet.</p>') + '</div>';
+  const a = w.getBoundingClientRect(), r = from.getBoundingClientRect();
+  w.style.transformOrigin = `${r.left + r.width / 2 - a.left}px ${r.top + r.height / 2 - a.top}px`;
+  w.classList.add('on'); w.querySelector('.back').onclick = closePart;
+}
+$('#y-cal').onclick = e => openCal(e.currentTarget);
+$('#cal-x').onclick = closeCal;
+$('#y-prof').onclick = () => go('drift');
+$('#y-saved').onclick = e => openSaved(e.currentTarget);
 function closeWin() { closePart(); $('#dwin')?.classList.remove('on'); $('#dwin-catch')?.classList.remove('on'); $$('.entry').forEach(e => e.classList.remove('sel')); }
 $('#dwin-catch').onclick = closeWin;
 // how you're doing so far: a few lines worked out from your own posts; one shows, tap for the next
@@ -579,7 +606,7 @@ function renderCal(keep) { // keep: leave the list where the person had scrolled
     mine.map((p, i) => i < mine.length - 2 ? '' : `<button class="tline${p.feel === 'cute' ? ' loved' : ''}" data-i="${i}"><i class="dot ${p.kind}"></i><span>${catChip(p)}${esc(p.title)}</span><small>${esc(p.time || '')}</small></button>`).join('') +
     (mine.length > 2 ? `<button class="tmore">+${mine.length - 2} more</button>` : '');
   let month = '', html = '';
-  Object.keys(m).filter(d => d < t).sort().forEach(d => { // oldest on top, now at the bottom
+  Object.keys(m).filter(d => d <= t).sort().forEach(d => { // oldest on top, now at the bottom
     const x = parse(d), name = MONTHS[x.getMonth()] + ' ' + x.getFullYear();
     if (name !== month) { month = name; html += `<div class="mh">${name}</div>`; }
     html += row(d, m[d]);
@@ -588,11 +615,7 @@ function renderCal(keep) { // keep: leave the list where the person had scrolled
   if (keep) list.scrollTop = atNow ? list.scrollHeight : was;
   else requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
 }
-$('#months').addEventListener('scroll', () => {
-  const el = $('#months'), s = $('#s-you');
-  const up = el.scrollHeight - el.clientHeight - el.scrollTop; // how far back in time
-  if (up > 60) s.classList.add('small'); else if (up < 5) s.classList.remove('small');
-});
+
 function closeDay() { $('#dsheet').classList.remove('on'); $('#dsheet-in').classList.remove('exp'); $$('.entry').forEach(e => e.classList.remove('sel')); }
 let openDay = null, openIdx = 0;
 const REPLY = { cute: 'Kept close. It gets a little heart.', meh: 'Fair. Not every day is a postcard.', '': '' };
