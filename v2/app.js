@@ -200,7 +200,7 @@ function show(name, isBack, o = {}) {
   cur = name;
   const tab = NAV[name];
   $('#nav').classList.toggle('on', !!tab);
-  $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab && (name === 'you' || name === 'mellows' || name === 'list' || name === 'post' || name === 'mine' || name === 'drift' || name === 'sent')));
+  $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab && (name === 'home' || name === 'you' || name === 'mellows' || name === 'list' || name === 'post' || name === 'mine' || name === 'drift' || name === 'sent')));
   $('#plus').classList.toggle('here', tab === 'home'); closeWin();
   if (R[name]) R[name](isBack, o);
 }

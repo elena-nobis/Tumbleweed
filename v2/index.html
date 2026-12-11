@@ -18,7 +18,7 @@
 /* VOICE: laid-back and kind. IDEA: a quiet porch at sunset where stories roll in like tumbleweeds.
    PICTURE: the tumbleweed, rolling and burning. COLOUR: cream ground, clay, sunset orange, warm brown ink.
    TYPE: Young Serif headings, Figtree text. LAYOUT: one phone column that fills any phone held upright; 5-column grid, 28px margins. */
-:root{--bg:#F4EBD3;--ink:#3A2E2B;--ink2:rgba(58,46,43,.75);--ink3:rgba(58,46,43,.45);--clay:#C98F80;--deep:#8C5A4F;--orange:#F3AC86;--surf:#F4D9BD;--sheet:#FAF3E1;--line:rgba(58,46,43,.16);--r:12px;--R:24px;--m:clamp(18px,7vw,28px);--top:env(safe-area-inset-top);--bot:env(safe-area-inset-bottom);--nav:64px;--float:6px;--dock:calc(var(--bot) + var(--nav) + var(--float));color-scheme:light}
+:root{--bg:#F4EBD3;--ink:#3A2E2B;--ink2:rgba(58,46,43,.75);--ink3:rgba(58,46,43,.45);--clay:#C98F80;--deep:#8C5A4F;--orange:#F3AC86;--surf:#F4D9BD;--sheet:#FAF3E1;--line:rgba(58,46,43,.16);--r:12px;--R:24px;--m:clamp(18px,7vw,28px);--top:env(safe-area-inset-top);--bot:env(safe-area-inset-bottom);--nav:64px;--float:0px;--dock:calc(var(--bot) + var(--nav) + var(--float));color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
@@ -513,6 +513,12 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
 .kb-down[data-pop]::after{content:attr(data-pop);position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);min-width:130%;height:110%;border-radius:8px;background:#FFFBF2;box-shadow:0 2px 8px rgba(58,46,43,.25);display:grid;place-items:center;font-size:30px;z-index:3;padding:0 6px}
 </style>
 <div class="dsheet-wrap" id="dsheet"><div class="dsheet" id="dsheet-in" role="dialog" aria-modal="true"></div></div>
+<style>
+.nav{bottom:0;height:calc(var(--nav) + var(--bot));padding-bottom:var(--bot);grid-template-columns:repeat(3,1fr);background:var(--sheet);border-top:1.5px solid var(--line)}
+.nav-shape{display:none}
+.nav button[data-tab]{position:relative}
+.nav button[data-tab].on::after{content:"";position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--ink)}
+</style>
 <div class="dwin-catch" id="dwin-catch"></div><div class="dwin" id="dwin" role="dialog"></div>
 <div class="pop-wrap" id="popw"><div class="pop" id="pop" role="dialog"></div></div>
 <div class="menu-catch" id="menu-catch"></div>
@@ -523,7 +529,7 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
 <nav class="nav" id="nav">
   <svg class="nav-shape" id="nav-shape" aria-hidden="true"><path class="base"/><path class="bar"/></svg>
   <button data-tab="you"><i id="nav-ani"></i>You</button>
-  <button class="plus" id="plus" aria-label="Home"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M5 13 14 5l9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H6a1 1 0 0 1-1-1Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></button>
+  <button data-tab="home" id="plus" aria-label="Home"><i><svg width="30" height="30" viewBox="0 0 28 28"><path d="M5 13 14 5l9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H6a1 1 0 0 1-1-1Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></i>Home</button>
   <button data-tab="mellows"><i class="weed-ic"></i>Mellows</button>
 </nav>
 <div class="splash" id="splash"><div class="stage" id="splash-stage" aria-hidden="true"></div><h1>Tumbleweed</h1><button class="btn" id="start">Get started</button></div>
@@ -533,15 +539,15 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
 </div>
 <div class="rotate"><div><div class="weed-ic" style="width:80px;height:80px;margin:0 auto 12px;color:var(--ink)"></div><p style="margin:0;font-weight:600;font-size:18px">Turn your phone upright.</p><p class="small" style="margin:4px 0 0">Tumbleweed only rolls one way.</p></div></div>
 
-<script src="stories/friendship.js?v=40"></script>
-<script src="stories/family.js?v=40"></script>
-<script src="stories/arts-and-crafts.js?v=40"></script>
-<script src="stories/nature.js?v=40"></script>
-<script src="stories/love.js?v=40"></script>
-<script src="stories/sanctuary.js?v=40"></script>
-<script src="bummers.js?v=40"></script>
-<script src="data.js?v=40"></script>
-<script src="keyboard.js?v=40"></script>
-<script src="app.js?v=40"></script>
+<script src="stories/friendship.js?v=41"></script>
+<script src="stories/family.js?v=41"></script>
+<script src="stories/arts-and-crafts.js?v=41"></script>
+<script src="stories/nature.js?v=41"></script>
+<script src="stories/love.js?v=41"></script>
+<script src="stories/sanctuary.js?v=41"></script>
+<script src="bummers.js?v=41"></script>
+<script src="data.js?v=41"></script>
+<script src="keyboard.js?v=41"></script>
+<script src="app.js?v=41"></script>
 </body>
 </html>
