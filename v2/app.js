@@ -201,6 +201,7 @@ function show(name, isBack, o = {}) {
   const tab = NAV[name];
   $('#nav').classList.toggle('on', !!tab);
   $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab && (name === 'you' || name === 'mellows' || name === 'list' || name === 'post' || name === 'mine' || name === 'drift' || name === 'sent')));
+  closeWin();
   if (R[name]) R[name](isBack, o);
 }
 document.addEventListener('click', e => {
@@ -439,8 +440,40 @@ R.you = () => {
   renderCal();
 };
 const catChip = p => p.cat ? `<span class="cat-ic" style="width:18px;height:18px;display:inline-grid;vertical-align:-4px;margin-right:4px">${catIcon(p.cat)}</span>` : '';
-const row = (d, ps) => { const p = ps[ps.length - 1], dt = parse(d);
-  return `<button class="entry${p.feel === 'cute' ? ' loved' : ''}" data-d="${d}" aria-label="${esc(longDay(d))}"><i class="dot ${p.kind}"></i><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><strong>${catChip(p)}${esc(p.title)}</strong>${ps.length > 1 ? `<em>+${ps.length - 1}</em>` : '<span></span>'}</button>`; };
+const MARK = '<svg class="mark" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.5h12v15l-6-4.5-6 4.5Z" fill="currentColor"/></svg>', MARK0 = MARK.replace('fill="currentColor"', 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"');
+// each tab: the day, a dot for mellow and one for bummer (full when you posted one), the latest title and a bookmark if you saved something
+const row = (d, ps) => { const p = ps[ps.length - 1], dt = parse(d), m = ps.some(x => x.kind === 'm'), b = ps.some(x => x.kind === 'b'), sv = dayStats(d).saved.length;
+  return `<button class="entry${p.feel === 'cute' ? ' loved' : ''}" data-d="${d}" aria-label="${esc(longDay(d))}"><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><span class="dots"><i class="dot m${m ? ' on' : ''}"></i><i class="dot b${b ? ' on' : ''}"></i></span><strong>${catChip(p)}${esc(p.title)}</strong>${sv ? MARK.replace('class="mark"', 'class="mark on"') : MARK0}</button>`; };
+// prototype: what you read, liked and saved each day is made up, the same for a given day every time
+function dayStats(d) {
+  let h = 0; for (const c of d) h = (h * 31 + c.charCodeAt(0)) | 0;
+  const r = () => ((h = (h * 1103515245 + 12345) | 0) >>> 0) / 4294967296;
+  const feed = D.FEED.filter(p => !p.demo), read = [];
+  const n = 3 + Math.floor(r() * 5); while (read.length < n) { const p = feed[Math.floor(r() * feed.length)]; if (!read.includes(p)) read.push(p); }
+  const liked = read.filter(() => r() < .45), saved = read.filter(() => r() < .25);
+  return { read, liked, saved, got: Math.floor(r() * 15), minutes: 3 + Math.floor(r() * 20) };
+}
+function openWin(btn) {
+  const d = btn.dataset.d, ps = byDate()[d] || [], st = dayStats(d), w = $('#dwin');
+  const pane = (t, body) => `<div class="pane"><h5>${t}</h5>${body}</div>`;
+  w.innerHTML = `<button class="x" aria-label="Close">×</button><h3>${esc(longDay(d))}</h3><p class="sub">Swipe for more</p><div class="panes">` +
+    pane('Your day', ps.map((p, i) => `<button class="li" data-open="${i}"><i class="dot ${p.kind}"></i><span>${esc(p.title)}</span><small>${p.kind === 'm' ? esc(p.cat) : 'Only you'}</small></button>`).join('')) +
+    pane('You read', st.read.map(p => `<div class="li"><i class="dot${st.liked.includes(p) ? ' full' : ''}"></i><span>${esc(p.title)}</span><small>${esc(p.cat)}</small></div>`).join('') + '<p class="small" style="margin:8px 0 0">Full dot: you said Right on</p>') +
+    pane('Saved', st.saved.length ? st.saved.map(p => `<div class="li">${MARK}<span>${esc(p.title)}</span></div>`).join('') : '<p class="empty">Nothing saved this day.</p>') +
+    pane('In numbers', `<div class="nums"><div><b>${st.read.length}</b><span>mellows read</span></div><div><b>${st.liked.length}</b><span>Right on given</span></div><div><b>${st.got}</b><span>Right on on yours</span></div><div><b>${st.minutes}′</b><span>slow reading</span></div></div>`) +
+    `</div><div class="pdots">${[0, 1, 2, 3].map(i => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>`;
+  // grow out of the top corner of the tab you tapped
+  const a = $('#app').getBoundingClientRect(), t = btn.getBoundingClientRect();
+  const top = Math.max(16, Math.min(t.top - a.top, a.height - 420 - 120));
+  w.style.top = top + 'px'; w.style.transformOrigin = `${t.left - a.left - 12}px ${t.top - a.top - top}px`;
+  w.classList.add('on'); $('#dwin-catch').classList.add('on'); $$('.entry').forEach(e => e.classList.toggle('sel', e === btn));
+  const panes = w.querySelector('.panes');
+  panes.onscroll = () => { const i = Math.round(panes.scrollLeft / (panes.firstElementChild.offsetWidth + 10)); w.querySelectorAll('.pdots i').forEach((x, k) => x.classList.toggle('on', k === i)); };
+  w.querySelector('.x').onclick = closeWin;
+  w.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { closeWin(); showDay(d, +b.dataset.open); });
+}
+function closeWin() { $('#dwin')?.classList.remove('on'); $('#dwin-catch')?.classList.remove('on'); $$('.entry').forEach(e => e.classList.remove('sel')); }
+$('#dwin-catch').onclick = closeWin;
 function renderCal(keep) { // keep: leave the list where the person had scrolled it
   const list = $('#months'), was = list.scrollTop, atNow = list.scrollHeight - list.clientHeight - was < 5;
   const m = byDate(), t = today(), mine = m[t] || [], dt = parse(t);
@@ -519,7 +552,7 @@ function showDay(d, i) {
   if (isM) sh.insertAdjacentHTML('beforeend', '<p class="hint">Slide up for more</p>');
   $$('.entry').forEach(e => e.classList.toggle('sel', e.dataset.d === d));
 }
-$('#months').addEventListener('click', e => { const b = e.target.closest('.entry'); if (b) showDay(b.dataset.d); });
+$('#months').addEventListener('click', e => { const b = e.target.closest('.entry'); if (b) openWin(b); });
 $('#todaycard').addEventListener('click', e => { const b = e.target.closest('.tline'); if (b) showDay(today(), +b.dataset.i); else if (e.target.closest('.tmore')) showDay(today(), 0); });
 $('#dsheet-in').addEventListener('click', e => {
   if (e.target.closest('[data-close]')) return closeDay();
