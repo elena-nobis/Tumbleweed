@@ -445,7 +445,7 @@ const catChip = p => p.cat ? `<span class="cat-ic" style="width:18px;height:18px
 const MARK = '<svg class="mark" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.5h12v15l-6-4.5-6 4.5Z" fill="currentColor"/></svg>', MARK0 = MARK.replace('fill="currentColor"', 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"');
 // each tab: the day, a dot for mellow and one for bummer (full when you posted one), the latest title and a bookmark if you saved something
 const row = (d, ps) => { const p = ps[ps.length - 1], dt = parse(d), m = ps.some(x => x.kind === 'm'), b = ps.some(x => x.kind === 'b'), sv = dayStats(d).saved.length;
-  return `<button class="entry${p.feel === 'cute' ? ' loved' : ''}" data-d="${d}" aria-label="${esc(longDay(d))}"><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><span class="dots"><i class="dot m${m ? ' on' : ''}"></i><i class="dot b${b ? ' on' : ''}"></i></span><strong>${catChip(p)}${esc(p.title)}</strong>${sv ? MARK.replace('class="mark"', 'class="mark on"') : MARK0}</button>`; };
+  return `<button class="entry${p.feel === 'cute' ? ' loved' : ''}" data-d="${d}" aria-label="${esc(longDay(d))}"><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><span class="dots">${m ? '<i class="dot m on"></i>' : ''}${b ? '<i class="dot b on"></i>' : ''}</span><strong>${esc(p.title)}</strong>${sv ? MARK.replace('class="mark"', 'class="mark on"') : MARK0}</button>`; };
 // prototype: what you read, liked and saved each day is made up, the same for a given day every time
 function dayStats(d) {
   let h = 0; for (const c of d) h = (h * 31 + c.charCodeAt(0)) | 0;
@@ -500,7 +500,8 @@ function openPart(d, sec, from) {
 function closePart() { $('#dsec')?.classList.remove('on'); }
 // everything you saved, all days together, in the same kind of window
 function openSaved(from) {
-  const all = Object.keys(byDate()).filter(d => d <= today()).sort().reverse().flatMap(d => dayStats(d).saved.map(p => [d, p]));
+  const mine = Object.entries(S.kept || {}).map(([id, d]) => [d, D.FEED.find(p => p.id === id)]).filter(x => x[1]).sort((x, y) => x[0] < y[0] ? 1 : -1);
+  const all = [...mine, ...Object.keys(byDate()).filter(d => d <= today()).sort().reverse().flatMap(d => dayStats(d).saved.map(p => [d, p]))];
   const w = $('#dsec');
   w.innerHTML = `<div class="dsec-h"><button class="back" aria-label="Back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span><b>Saved · ${all.length}</b><small>Mellows you kept</small></span></div><div class="dsec-b">` +
     (all.length ? all.map(([d, p]) => `<article class="dcard r"><div class="dk"><span class="av">${animal(p.animal)}</span>${esc(p.cat)} · ${esc(longDay(d))} · ${MARK}</div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></article>`).join('') : '<p class="small">Nothing saved yet.</p>') + '</div>';
@@ -545,14 +546,14 @@ R.home = () => {
   $('#h-week-n').textContent = days.filter(d => m[d]).length;
   const ai = D.DRIFT.findIndex(x => x[0] === S.animal), nx = D.DRIFT[ai + 1], n = S.praiseTotal || 0, goal = nx ? nx[1] : n || 1;
   $('#h-ani').innerHTML = animal(S.animal); $('#h-next-ani').textContent = nx ? `Next: ${nx[0]}` : S.animal;
-  $('#h-next-bar').style.width = Math.min(100, n / goal * 100) + '%'; $('#h-next-n').textContent = nx ? `${n}/${goal} Right on` : 'You made it. No rush now.';
+  $('#h-next-bar').style.width = Math.min(100, n / goal * 100) + '%'; $('#h-next-n').textContent = nx ? 'Growing slowly' : 'You made it. No rush now.'; // no counts here: just the bar
   $('#h-date').textContent = `${WEEK[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]}`;
   showQuote(); // fresh numbers every time you come back
   requestAnimationFrame(() => R.homeSlider && R.homeSlider());
   // today's notes sit in one tab, like a day in the calendar; it opens into the same window
   const mine = m[t] || [], p = mine[mine.length - 1], a = mine.some(x => x.kind === 'm'), b = mine.some(x => x.kind === 'b');
   $('#h-today').innerHTML = `<button class="htoday" aria-label="Today’s notes"><span class="hh"><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="4.5"/><path d="M14 3.5v2.5M14 22v2.5M3.5 14H6M22 14h2.5M6.6 6.6l1.8 1.8M19.6 19.6l1.8 1.8M6.6 21.4l1.8-1.8M19.6 8.4l1.8-1.8"/></svg></span><b>Today’s notes</b><span class="new${mine.length ? '' : ' done'}">${mine.length ? mine.length + ' posted' : 'Nothing yet'}</span></span>` +
-    (mine.length ? mine.slice(-3).reverse().map(x => `<span class="tl"><i class="dot ${x.kind === 'b' ? 'b' : 'm'} on"></i><span>${catChip(x)}${esc(x.title)}</span><small>${x.time || ''}</small></span>`).join('') : '<span class="tl empty">No rush. Write or say something when it comes.</span>') + '</button>';
+    (mine.length ? mine.slice(-3).reverse().map(x => `<span class="tl"><i class="dot ${x.kind === 'b' ? 'b' : 'm'} on"></i><span>${esc(x.title)}</span><small>${x.time || ''}</small></span>`).join('') : '<span class="tl empty">No rush. Write or say something when it comes.</span>') + '</button>';
 };
 // today's tab opens straight onto everything you posted today, in full
 $('#h-today').addEventListener('click', e => { const b = e.target.closest('.htoday'); if (b) openPart(today(), 0, b); });
@@ -768,7 +769,7 @@ R.drift = () => {
   $('#drift-sub').innerHTML = `<div class="dnow"><span class="dn-ani">${animal(S.animal)}</span><div><small>Stage ${i + 1} of ${D.DRIFT.length}</small><b>You’re a ${esc(S.animal)}</b><p>${esc(cur[2])}</p></div></div>
     <div class="dprog"><div class="dp-row"><span>${nxt ? `Next: <b>${esc(nxt[0])}</b>` : 'You found every animal'}</span><span><b>${n}</b>${nxt ? ' / ' + to : ''} Right on</span></div><div class="dp-bar"><u style="width:${pct}%"></u></div>${nxt ? `<p>${to - n} more Right on to become a ${esc(nxt[0])}. No rush.</p>` : ''}</div>
     <h4 class="dpath-h">Your path</h4>`;
-  $('#p-saved-n').textContent = `${Object.keys(byDate()).filter(d => d <= today()).flatMap(d => dayStats(d).saved).length} mellows you kept`;
+  $('#p-saved-n').textContent = `${Object.keys(S.kept || {}).length + Object.keys(byDate()).filter(d => d <= today()).flatMap(d => dayStats(d).saved).length} mellows you kept`;
   // how the app works lives here too: the two kinds, then the same notes as the guide
   $('#p-info').innerHTML = `<div class="gi"><i><span class="twodots"><i class="dot m on"></i><i class="dot b on"></i></span></i><p style="margin:0"><b>Mellow and Bummer</b><span>A mellow is a good, slow moment: you write it and others can read it. A bummer is something to get off your chest: you say it and only you see it. The audio is never saved, only a short summary.</span></p></div>` + [...document.querySelectorAll('#guide .gi')].map(g => g.outerHTML).join('');
   // the whole path: done ones are grey and quiet, yours is lit, the next ones wait
@@ -847,8 +848,16 @@ R.post = () => {
   const p = openPost; if (!p) return;
   S.seen[p.id] = true; save();
   const on = !!S.praised[p.id];
-  $('#post').innerHTML = `<article class="post"><h2>${esc(p.title)}</h2><p>${esc(p.body)}</p></article><button class="btn${on ? ' pressed' : ''}" id="praise" aria-pressed="${on}" style="width:100%;margin:22px 0 8px">Right on</button>`;
+  S.kept = S.kept || {}; const kept = !!S.kept[p.id];
+  $('#post').innerHTML = `<article class="post"><div class="post-h"><h2>${esc(p.title)}</h2><button class="keep${kept ? ' on' : ''}" id="keep" aria-pressed="${kept}" aria-label="Save this mellow">${kept ? MARK : MARK0}</button></div><p>${esc(p.body)}</p></article><button class="btn${on ? ' pressed' : ''}" id="praise" aria-pressed="${on}" style="width:100%;margin:22px 0 8px">Right on</button>`;
   $('#post').scrollTop = 0;
+  // the bookmark in the corner keeps the mellow in your Saved
+  $('#keep').onclick = () => {
+    const k = $('#keep'), on = !S.kept[p.id];
+    if (on) S.kept[p.id] = today(); else delete S.kept[p.id];
+    save(); k.classList.toggle('on', on); k.setAttribute('aria-pressed', on); k.innerHTML = on ? MARK : MARK0;
+    toast(on ? 'Saved. You’ll find it in your profile.' : 'Removed from Saved.');
+  };
   $('#praise').onclick = () => {
     const b = $('#praise');
     if (S.praised[p.id]) {

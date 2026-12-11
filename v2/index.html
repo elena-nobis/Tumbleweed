@@ -307,7 +307,7 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .htile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;border-radius:20px;background:var(--t);box-shadow:0 2px 0 rgba(58,46,43,.10)}
 .htile b{font-size:22px;font-weight:700;line-height:1.15;margin-top:6px}
 .htile .small{font-size:12.5px;color:var(--ink2)}
-.htile .pm-days{margin-top:10px;gap:4px}.htile .pm-days i{width:11px;height:11px}
+.htile .pm-days{margin-top:12px;gap:9px}.htile .pm-days i{width:11px;height:11px}
 .htile .pm-bar{align-self:stretch;margin-top:auto;height:6px;background:rgba(255,250,240,.7)}
 .ti{width:42px;height:42px;border-radius:14px;background:rgba(255,250,240,.65);display:grid;place-items:center;flex:none}
 .ti svg{width:24px;height:24px}
@@ -535,6 +535,11 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 <style>
 .post{padding:6px 0 0}
 .post h2{font-size:clamp(22px,6.6vw,26px);line-height:1.2;margin:0 0 12px}
+.post-h{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.keep{width:40px;height:40px;margin-top:-4px;display:grid;place-items:center;border-radius:12px;color:var(--ink)}
+.keep .mark{width:20px;height:22px}.keep:active{transform:scale(.9)}
+.keep.on .mark{animation:keepin .3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes keepin{from{transform:scale(.6)}to{transform:none}}
 .post p{margin:0;font-size:15px;line-height:1.6;white-space:pre-wrap}
 .dots{width:44px;height:44px;display:grid;place-items:center;font-size:20px;font-weight:700;letter-spacing:1px;margin-right:-10px}
 .menu{position:absolute;left:var(--m);right:var(--m);top:calc(var(--top) + 60px);z-index:70;background:var(--sheet);border:1.5px solid var(--ink);border-radius:var(--r);box-shadow:0 10px 30px rgba(58,46,43,.18);overflow:hidden;animation:pop .16s ease-out}
@@ -696,15 +701,15 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
 </div>
 <div class="rotate"><div><div class="weed-ic" style="width:80px;height:80px;margin:0 auto 12px;color:var(--ink)"></div><p style="margin:0;font-weight:600;font-size:18px">Turn your phone upright.</p><p class="small" style="margin:4px 0 0">Tumbleweed only rolls one way.</p></div></div>
 
-<script src="stories/friendship.js?v=57"></script>
-<script src="stories/family.js?v=57"></script>
-<script src="stories/arts-and-crafts.js?v=57"></script>
-<script src="stories/nature.js?v=57"></script>
-<script src="stories/love.js?v=57"></script>
-<script src="stories/sanctuary.js?v=57"></script>
-<script src="bummers.js?v=57"></script>
-<script src="data.js?v=57"></script>
-<script src="keyboard.js?v=57"></script>
-<script src="app.js?v=57"></script>
+<script src="stories/friendship.js?v=58"></script>
+<script src="stories/family.js?v=58"></script>
+<script src="stories/arts-and-crafts.js?v=58"></script>
+<script src="stories/nature.js?v=58"></script>
+<script src="stories/love.js?v=58"></script>
+<script src="stories/sanctuary.js?v=58"></script>
+<script src="bummers.js?v=58"></script>
+<script src="data.js?v=58"></script>
+<script src="keyboard.js?v=58"></script>
+<script src="app.js?v=58"></script>
 </body>
 </html>
