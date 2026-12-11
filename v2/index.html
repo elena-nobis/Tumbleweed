@@ -146,14 +146,27 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 .rec .ripple{position:absolute;inset:4%;border-radius:50%;border:2px solid currentColor;opacity:0;pointer-events:none}
 .rec.on .ripple{animation:ripple 2.4s ease-out infinite}.rec.on .ripple+.ripple{animation-delay:1.2s}
 @keyframes ripple{from{transform:scale(1);opacity:.55}to{transform:scale(1.4);opacity:0}}
+.kw{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.kw span{position:absolute;padding:6px 14px;border-radius:999px;border:1.5px solid currentColor;color:var(--deep);background:rgba(250,243,225,.55);font-weight:600;font-size:14px;white-space:nowrap;transform:translate(-50%,-50%) scale(.6);opacity:0;animation:kwpop .45s cubic-bezier(.3,1.6,.5,1) forwards}
+.kw span.big{font-size:17px}
+@keyframes kwpop{to{transform:translate(-50%,-50%) scale(1);opacity:.85}}
+#s-record>.kw{position:absolute;z-index:0}
+#app.typing #s-record .kw{display:none}
+.bsum{display:none;margin-top:18px;padding:18px 16px;border-radius:20px;background:rgba(250,243,225,.12);border:1.5px solid rgba(244,235,211,.35)}
+.dsheet.exp .bsum{display:block;animation:pop .35s ease-out}
+.bsum h5{margin:0 0 8px;font:400 18px/1.2 "Young Serif",Georgia,serif}
+.bsum p{margin:0;font-size:15px;line-height:1.6;white-space:pre-wrap}
+.bsum .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.bsum .tags span{padding:4px 11px;border-radius:999px;border:1.5px solid currentColor;font-size:13px;font-weight:600}
 #app.typing #s-record .waves{display:none}
 #app.typing #s-record .recarea,#app.typing #s-record .rechead{display:none}
 </style>
 <!-- 06b New bummer – record and title -->
 <section class="screen nav-pad" id="s-record">
   <div class="waves" id="waves" aria-hidden="true"></div>
+  <div class="kw" id="kw" aria-hidden="true"></div>
   <div class="bar"><button class="back" data-back aria-label="Back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-  <div class="rechead" style="text-align:center"><h2 class="h2">Let it out.</h2><p class="sub">Your audio is never saved. Up to 3 minutes.</p></div>
+  <div class="rechead" style="text-align:center"><h2 class="h2">Let it out.</h2><p class="sub">Your audio is never saved, only a short summary for you. Up to 3 minutes.</p></div>
   <div class="recarea" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center">
     <div class="rec" id="rec"><i class="ripple"></i><i class="ripple"></i><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46"/><circle class="left" id="rec-ring" cx="50" cy="50" r="46" pathLength="100"/></svg><button id="rec-btn" aria-label="Record">Start</button></div>
     <p id="rec-label" style="margin:0;font-weight:600;font-size:15px">Tap to record</p>
@@ -451,14 +464,14 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
 </div>
 <div class="rotate"><div><div class="weed-ic" style="width:80px;height:80px;margin:0 auto 12px;color:var(--ink)"></div><p style="margin:0;font-weight:600;font-size:18px">Turn your phone upright.</p><p class="small" style="margin:4px 0 0">Tumbleweed only rolls one way.</p></div></div>
 
-<script src="stories/friendship.js?v=35"></script>
-<script src="stories/family.js?v=35"></script>
-<script src="stories/arts-and-crafts.js?v=35"></script>
-<script src="stories/nature.js?v=35"></script>
-<script src="stories/love.js?v=35"></script>
-<script src="stories/sanctuary.js?v=35"></script>
-<script src="data.js?v=35"></script>
-<script src="keyboard.js?v=35"></script>
-<script src="app.js?v=35"></script>
+<script src="stories/friendship.js?v=36"></script>
+<script src="stories/family.js?v=36"></script>
+<script src="stories/arts-and-crafts.js?v=36"></script>
+<script src="stories/nature.js?v=36"></script>
+<script src="stories/love.js?v=36"></script>
+<script src="stories/sanctuary.js?v=36"></script>
+<script src="data.js?v=36"></script>
+<script src="keyboard.js?v=36"></script>
+<script src="app.js?v=36"></script>
 </body>
 </html>

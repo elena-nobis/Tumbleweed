@@ -286,6 +286,60 @@ function listen(stream) {
   } catch (e) {}
 }
 function hush() { cancelAnimationFrame(waveF); audio?.close().catch(() => {}); audio = null; amp(.35); }
+// while you talk, the words that keep coming back pop up behind you; at the end they make a short summary.
+// Speech is turned into text by the browser itself; only the summary and the keywords are kept, never the audio.
+const STOPW = new Set(('a about after again all also am an and any are as at be because been before being but by can could did do does doing done dont down even ever every for from get gets getting got had has have having he her here him his how i if im in into is it its ive just know like make me more most much my myself no not now of off oh ok okay on once one only or other our out over really right said same say says she should so some still such than that thats the their them then there these they thing things think this those though through to too up us very was way we well went were what when where which while who why will with would yeah yes you your youre ' +
+  'anche ancora avere aveva avevo che chi con cosa cosi così come da dal dalla dei del della delle dello di dire dove ed era ero essere fare fatto gli già ha hai hanno ho il in io la le lei li lo loro lui ma me mi mia mie mio molto ne nei nel nella no noi non nostro o per perché però piu più poi proprio può quale quando quanto quella quelle quello questa queste questo qui se sei sempre si sia siamo sono sto su sua sue suo sul sulla te ti tra tu tua tuo tutti tutto un una uno va vabbè voi volta ' +
+  'thinking feel felt feeling want wanted going something anything everything kind maybe today yesterday tomorrow pensavo pensando sento sentito voglio volevo qualcuno adesso allora bene cioè comunque dice dici dopo fa fai insomma niente nulla oggi okay po praticamente qualcosa quindi sai sì solo tipo troppo vero').split(' '));
+let sr = null, said = [], heard = '', kwCount = {}, kwShown = [];
+const words = t => (t.toLowerCase().match(/[\p{L}']+/gu) || []).map(w => w.replace(/^'+|'+$/g, '')).filter(w => w.length > 3 && !STOPW.has(w) && !STOPW.has(w.replace(/'.*$/, '')));
+function popWord(w, big) {
+  const box = $('#kw'); if (kwShown.length >= 12) { box.firstElementChild?.remove(); kwShown.shift(); }
+  // somewhere in the open space: not over the text, the button or the other words
+  const B = box.getBoundingClientRect(), pad = 8;
+  const avoid = ['.rechead', '#rec', '#rec-label', '#b-title', '#b-go', '.bar'].map(q => $('#s-record ' + q)?.getBoundingClientRect()).filter(r => r && r.width)
+    .concat([...box.children].map(c => c.getBoundingClientRect()));
+  const pw = Math.min(B.width - 16, 24 + w.length * (big ? 10 : 8.5)), ph = big ? 36 : 32;
+  let x = 0, y = 0, best = null;
+  for (let n = 0; n < 60; n++) {
+    x = pw / 2 + 8 + Math.random() * (B.width - pw - 16); y = ph / 2 + 8 + Math.random() * (B.height * .72 - ph);
+    const hit = avoid.filter(r => x + pw / 2 + pad > r.left - B.left && x - pw / 2 - pad < r.right - B.left && y + ph / 2 + pad > r.top - B.top && y - ph / 2 - pad < r.bottom - B.top).length;
+    if (!best || hit < best[2]) best = [x, y, hit];
+    if (!hit) break;
+  }
+  [x, y] = best; x = x / B.width * 100; y = y / B.height * 100;
+  const el = document.createElement('span'); el.textContent = w; el.className = big ? 'big' : '';
+  el.style.left = x + '%'; el.style.top = y + '%'; box.appendChild(el); kwShown.push(w);
+}
+function heardText(t) {
+  said.push(t.trim());
+  for (const w of words(t)) {
+    kwCount[w] = (kwCount[w] || 0) + 1;
+    if (!kwShown.includes(w) && (kwCount[w] >= 2 || w.length > 6)) popWord(w, kwCount[w] >= 3);
+  }
+}
+function startSpeech() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return;
+  try {
+    sr = new SR(); sr.lang = navigator.language || 'en-US'; sr.continuous = true; sr.interimResults = false;
+    sr.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) heardText(e.results[i][0].transcript); };
+    sr.onend = () => { if (sr && recTimer) try { sr.start(); } catch (e) {} }; // the browser stops after a pause: keep listening
+    sr.start();
+  } catch (e) { sr = null; }
+}
+function stopSpeech() { const s = sr; sr = null; try { s?.stop(); } catch (e) {} }
+const topWords = n => Object.entries(kwCount).sort((a, b) => b[1] - a[1] || b[0].length - a[0].length).slice(0, n).map(x => x[0]);
+// a short summary made from what you said: the sentences that carry the most of your keywords, in the order you said them
+function summarize() {
+  const top = topWords(8); if (!said.length) return null;
+  const parts = said.flatMap(t => t.split(/(?<=[.!?])\s+/)).map(t => t.trim()).filter(Boolean);
+  const scored = parts.map((t, i) => ({ t, i, s: words(t).reduce((a, w) => a + (top.includes(w) ? kwCount[w] : 0), 0) / Math.sqrt(words(t).length || 1) }));
+  const pick = scored.filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 3).sort((a, b) => a.i - b.i);
+  let text = (pick.length ? pick : scored.slice(0, 2)).map(x => x.t.charAt(0).toUpperCase() + x.t.slice(1)).map(t => /[.!?]$/.test(t) ? t : t + '.').join(' ');
+  if (text.length > 420) text = text.slice(0, 417).replace(/\s+\S*$/, '') + '…';
+  return { text, keywords: top.slice(0, 6) };
+}
+function clearWords() { said = []; kwCount = {}; kwShown = []; $('#kw').innerHTML = ''; }
 const untint = () => { tint.forEach(a => a.cancel()); tint = []; };
 const MAX_MS = 180000;
 function recUI(on) {
@@ -297,9 +351,9 @@ function recUI(on) {
 }
 const bLabel = () => { $('#b-go').textContent = $('#b-title').value.trim() ? 'Post' : 'Post without a title'; };
 $('#b-title').addEventListener('input', bLabel);
-R.record = isBack => { stopRec(true); recorded = false; untint(); $('#b-title').value = ''; bLabel(); recUI(false); };
+R.record = isBack => { stopRec(true); clearWords(); recorded = false; untint(); $('#b-title').value = ''; bLabel(); recUI(false); };
 async function startRec() {
-  rec = null;
+  rec = null; clearWords();
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     rec = new MediaRecorder(stream);
@@ -319,17 +373,20 @@ async function startRec() {
   over($('#rec-btn'), mix('backgroundColor'));
   over($('#waves'), mix('color'));
   over($('#rec'), mix('color'));
-  recTimer = setTimeout(() => stopRec(), MAX_MS); recUI(true);
+  recTimer = setTimeout(() => stopRec(), MAX_MS); recUI(true); startSpeech();
 }
 function stopRec(silent) {
   const was = !!recTimer; clearTimeout(recTimer); recTimer = null;
-  if (rec && rec.state !== 'inactive') rec.stop(); rec = null;
+  if (rec && rec.state !== 'inactive') rec.stop(); rec = null; stopSpeech();
   tint.forEach(a => a.pause()); hush();
   if (was && !silent) recorded = true;
   recUI(false);
 }
 $('#rec-btn').onclick = () => { if (recTimer) stopRec(); else startRec(); };
-$('#b-go').onclick = () => post({ kind: 'b', title: $('#b-title').value.trim() || 'Untitled bummer' });
+$('#b-go').onclick = () => {
+  // the browser may hand over the last words a moment after you stop
+  setTimeout(() => { const sum = summarize(); post({ kind: 'b', title: $('#b-title').value.trim() || 'Untitled bummer', ...(sum ? { summary: sum.text, keywords: sum.keywords } : {}) }); clearWords(); }, 300);
+};
 
 // save, then the tumbleweed the first time each day
 function post(p) {
@@ -418,9 +475,10 @@ function another() {
   showDay(x.date, byDate()[x.date].indexOf(x)); $('#dsheet-in').classList.add('exp');
 }
 // a bummer shows only its title; slid open, it asks what to do with it
-function decide(d) {
+function decide(d, p) {
   const ago = diffDays(today(), d);
-  return `<div class="memory"><div class="face">${animal(S.animal)}</div><h4>Still carrying this one?</h4>
+  const sum = p && p.summary ? `<div class="bsum"><h5>What you said</h5><p>${esc(p.summary)}</p>${p.keywords?.length ? `<div class="tags">${p.keywords.map(k => `<span>${esc(k)}</span>`).join('')}</div>` : ''}</div>` : '';
+  return sum + `<div class="memory"><div class="face">${animal(S.animal)}</div><h4>Still carrying this one?</h4>
     <p class="facts">${ago === 0 ? 'Posted today' : ago === 1 ? 'Yesterday' : ago + ' days ago'} · only you can see it</p>
     <div class="pick"><button data-let="go">Let it go</button><button data-let="keep">Keep it</button></div></div>`;
 }
@@ -431,7 +489,7 @@ function showDay(d, i) {
   let h = `<div class="grab" aria-hidden="true"></div><button class="close" data-close aria-label="Close">×</button>`;
   if (ps.length > 1) h += `<div class="bubbles">${ps.map((x, k) => `<button class="${x.kind}${k === openIdx ? ' on' : ''}" data-i="${k}" aria-label="${x.kind === 'm' ? 'Mellow' : 'Bummer'} ${k + 1}">${k + 1}</button>`).join('')}</div>`;
   h += `<div class="drow"><span>${esc(d === today() ? 'Today' : shortDay(d))}${p.time ? ' · ' + esc(p.time) : ''}</span><span class="chip">${isM ? catChip(p) + 'Shared in ' + esc(p.cat) : 'Only you'}</span></div><h3>${esc(p.title)}</h3>`;
-  h += isM ? `<div class="body"><p class="ex">${esc(p.body)}</p>${memory(p, d)}</div>` : `<div class="body">${decide(d)}</div><p class="hint">Slide up to keep it or let it go</p>`;
+  h += isM ? `<div class="body"><p class="ex">${esc(p.body)}</p>${memory(p, d)}</div>` : `<div class="body">${decide(d, p)}</div><p class="hint">Slide up to keep it or let it go</p>`;
   const sh = $('#dsheet-in'); sh.innerHTML = h; sh.classList.remove('exp', 'm', 'b'); sh.classList.add(p.kind);
   sh.style.height = ''; sh.style.transform = ''; sh.style.opacity = '';
   $('#dsheet').classList.add('on'); $('#toast').classList.remove('on');
@@ -533,7 +591,7 @@ let dy0 = null;
 $('#drawer').addEventListener('touchstart', e => dy0 = e.touches[0].clientY, { passive: true });
 $('#drawer').addEventListener('touchend', e => { if (dy0 !== null && e.changedTouches[0].clientY - dy0 > 50) closeCompose(); dy0 = null; });
 $('#legend').onclick = () => {
-  popover(`<div class="kinds"><b>Two kinds of moments</b><p><i class="dot m"></i><span><b>Mellow</b>: a good, slow moment. You write it, others can read it.</span></p><p><i class="dot b"></i><span><b>Bummer</b>: something to get off your chest. You say it, only you see it. The audio is never saved.</span></p></div>`);
+  popover(`<div class="kinds"><b>Two kinds of moments</b><p><i class="dot m"></i><span><b>Mellow</b>: a good, slow moment. You write it, others can read it.</span></p><p><i class="dot b"></i><span><b>Bummer</b>: something to get off your chest. You say it, only you see it. The audio is never saved, only a short summary of what you said.</span></p></div>`);
   $('#pop').style.top = ($('#legend').getBoundingClientRect().bottom - $('#app').getBoundingClientRect().top + 6) + 'px';
 };
 $('#coin-btn').onclick = () => popover(`<b>Coins</b>${COIN_TEXT}`, $('#coin-btn'));
