@@ -561,7 +561,7 @@ $('#cat-rows').addEventListener('click', e => { const r = e.target.closest('[dat
 
 let listCat = 'Friendship', openPost = null, sentT = null;
 const isOpen = () => !!(S.unlocked && S.unlocked[listCat]);
-const feedFor = cat => D.FEED.filter(p => p.cat === cat && !p.demo);
+const feedFor = cat => D.FEED.filter(p => p.cat === cat && !p.demo).slice(0, 6); // 6 per category: 3 open, 3 behind a coin
 // two made-up posts that deserve a report, to show how reporting works; they sit on top of Friendship
 const DEMO = [
   { id: 'demo-ad', demo: true, cat: 'Friendship', animal: 'Cheetah', title: '50% off slow candles!!!', body: 'Feeling stressed? Buy our Ultra Chill candles TODAY and get 50% off with code RELAX50. Limited time only, hurry up, only a few left! Click the link in my profile and tell all your friends. No refunds.' },
@@ -592,7 +592,7 @@ if (location.search.includes('reset')) { delete S.ref; ['demo-ad', 'demo-mean'].
 R.list = () => {
   $('#list-h').textContent = listCat;
   const ref = refreshes(), base = feedFor(listCat);
-  const fresh = [...DEMO.filter(p => p.cat === listCat), ...draw(listCat, ref)];
+  const fresh = [...DEMO.filter(p => p.cat === listCat), ...draw(listCat, ref)].filter(p => !S.hidden[p.id]).slice(0, 3); // always 3 open
   const vis = [...fresh, ...(isOpen() ? base.slice(3, 6) : [])].filter(p => !S.hidden[p.id]), locked = isOpen() ? [] : base.slice(3, 6);
   if (!vis.length && !locked.length) {
     $('#list').innerHTML = `<div class="empty"><div style="width:84px;height:84px;margin:0 auto 14px">${animal('Snail')}</div><h3 style="margin:0 0 6px;font-size:22px">Nothing here.</h3><p class="small" style="margin:0 auto;max-width:280px">Nothing to catch up on. Take it easy.</p></div>`;
