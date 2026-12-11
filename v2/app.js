@@ -586,39 +586,25 @@ function draw(cat, ref) {
   }
   return ref.sets[key].map(id => all.find(p => p.id === id)).filter(Boolean);
 }
-// two refreshes a day for each category; after that the stories simply stay
-const MAX_REFRESH = 2;
+// each category shows the same three all day, new ones the next day
 function refreshes() { if (!S.ref || S.ref.day !== today() || typeof S.ref.used !== 'object') S.ref = { day: today(), used: {} }; return S.ref; }
 if (location.search.includes('reset')) { delete S.ref; ['demo-ad', 'demo-mean'].forEach(id => delete S.hidden[id]); save(); } // for testing: .../v2/?reset
-const REFRESH_IC = '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.7-4M12.2 1v3.4H8.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 R.list = () => {
   $('#list-h').textContent = listCat;
   const ref = refreshes(), base = feedFor(listCat);
   const fresh = [...DEMO.filter(p => p.cat === listCat), ...draw(listCat, ref)];
   const vis = [...fresh, ...(isOpen() ? base.slice(3, 6) : [])].filter(p => !S.hidden[p.id]), locked = isOpen() ? [] : base.slice(3, 6);
-  const left = MAX_REFRESH - (ref.used[listCat] || 0);
-  const again = left > 0 ? `<button class="btn small-btn" id="refresh">${REFRESH_IC}Refresh · ${left} left</button>` : '<p class="small" style="text-align:center;margin:18px 0">No more refreshes here today. New ones tomorrow.</p>';
   if (!vis.length && !locked.length) {
-    $('#list').innerHTML = `<div class="empty"><div style="width:84px;height:84px;margin:0 auto 14px">${animal('Snail')}</div><h3 style="margin:0 0 6px;font-size:22px">Nothing here.</h3><p class="small" style="margin:0 auto;max-width:280px">Nothing to catch up on. Take it easy.</p></div>` + again;
-    bindRefresh();
+    $('#list').innerHTML = `<div class="empty"><div style="width:84px;height:84px;margin:0 auto 14px">${animal('Snail')}</div><h3 style="margin:0 0 6px;font-size:22px">Nothing here.</h3><p class="small" style="margin:0 auto;max-width:280px">Nothing to catch up on. Take it easy.</p></div>`;
     return;
   }
   const li = (p, lock) => `<button class="pli${!lock && S.seen[p.id] ? ' seen' : ''}" data-post="${p.id}"${lock ? ' tabindex="-1" aria-hidden="true"' : ''}><span class="av">${animal(p.animal, !lock && S.praised[p.id])}${!lock && S.praised[p.id] ? RAYS : ''}</span><span><b>${esc(p.title)}</b><p>${esc(p.body)}</p></span><span class="chev">›</span></button>`;
-  $('#list').innerHTML = vis.map(p => li(p)).join('') + (locked.length ? `<div class="locked">${locked.map(p => li(p, true)).join('')}<button class="btn unlock" id="unlock">${GOLD}Use 1 coin to read more</button></div>` : '') + again;
-  bindRefresh();
+  $('#list').innerHTML = vis.map(p => li(p)).join('') + (locked.length ? `<div class="locked">${locked.map(p => li(p, true)).join('')}<button class="btn unlock" id="unlock">${GOLD}Use 1 coin to read more</button></div>` : '');
   const u = $('#unlock'); if (u) u.onclick = () => {
     if (!S.coins) { popover(`<b>No coins yet</b>${COIN_TEXT}`); return; }
     S.coins--; (S.unlocked = S.unlocked || {})[listCat] = true; save(); R.list(); toast('More mellows unlocked.');
   };
 };
-function bindRefresh() {
-  if ($('#refresh')) $('#refresh').onclick = () => {
-    const ref = refreshes();
-    if ((ref.used[listCat] || 0) < MAX_REFRESH) ref.used[listCat] = (ref.used[listCat] || 0) + 1;
-    save(); R.list(); $('#list').scrollTop = 0;
-    $('#list').animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'ease-out' });
-  };
-}
 $('#list').addEventListener('click', e => { const b = e.target.closest('[data-post]'); if (!b) return; openPost = D.FEED.find(p => p.id === b.dataset.post); if (openPost) go('post'); });
 
 /* ---------- 20.x Post ---------- */
