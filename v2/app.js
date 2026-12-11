@@ -770,7 +770,7 @@ R.mellows = () => {
   const ref = refreshes(); let fresh = 0, total = 0;
   $('#cat-rows').innerHTML = D.CATS.map((c, i) => {
     const open = [...DEMO.filter(p => p.cat === c.id), ...draw(c.id, ref)].filter(p => !S.hidden[p.id]).slice(0, 3), n = open.filter(p => !S.seen[p.id]).length; fresh += n; total += open.length;
-    return `<button class="tile" data-cat="${esc(c.id)}" style="--t:${TINT[i % TINT.length]};--i:${i}"><span class="new${n ? '' : ' done'}">${n ? n + ' new' : 'All read'}</span><span class="ti"><span class="cat-ic">${catIcon(c.id)}</span></span><b>${esc(c.id)}</b><span class="small">${esc(c.desc)}</span><span class="who">${open.map(p => `<span>${animal(p.animal)}</span>`).join('')}<em>${isOpenCat(c.id) ? '+3 open' : '<svg viewBox="0 0 14 16" width="11" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="1.5" y="7" width="11" height="8" rx="2"/><path d="M4 7V5a3 3 0 0 1 6 0v2"/></svg> +3'}</em></span></button>`;
+    return `<button class="tile" data-cat="${esc(c.id)}" style="--t:${TINT[i % TINT.length]};--i:${i}"><span class="new${n ? '' : ' done'}">${n ? n + ' new' : 'All read'}</span><span class="ti"><span class="cat-ic">${catIcon(c.id)}</span></span><b>${esc(c.id)}</b><span class="small">${esc(c.desc)}</span><span class="who">${open.map(p => `<span>${animal(p.animal)}</span>`).join('')}</span></button>`;
   }).join('');
   const read = total - fresh; // the count of new ones is the same every day, so say what changes: how much you've read
   $('#m-live').innerHTML = !fresh ? 'All read for today. New ones tomorrow morning.' : read ? `<i></i>You’ve read ${read} today. No rush with the rest.` : '<i></i>Fresh mellows every morning. Read at your pace.';
