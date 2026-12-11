@@ -192,7 +192,7 @@ function go(name, o = {}) {
   if (o.reset) stack = []; else if (cur && cur !== name && !o.replace) stack.push(cur);
   show(name, false, o);
 }
-function back() { const p = stack.pop(); show(p || 'you', true); }
+function back() { const p = stack.pop(); show(p || 'home', true); }
 function show(name, isBack, o = {}) {
   if (cur === 'you' && name !== 'you') hintOn = false;
   closeDay(); closeCompose(); closeMenu(); if (document.activeElement?.matches('[data-kb]')) document.activeElement.blur(); if (name !== 'record') stopRec(true); $('#popw').classList.remove('on'); clearTimeout(sentT);
@@ -429,8 +429,8 @@ R.streak = (isBack, o) => {
 let hintOn = false;
 R.you = () => {
   stopAnims();
-  $('#me-ani').innerHTML = animal(S.animal); $('#nav-ani').innerHTML = animal(S.animal);
-  $('#me-nick').textContent = S.nick;
+  $('#me-ani').innerHTML = animal(S.animal);
+  $('#me-nick').textContent = S.nick; $('#me-sub').innerHTML = `<span style="display:block;white-space:nowrap">Your animal: ${esc(S.animal)}</span>Edit profile ›`;
   const n = rolling();
   $('#me-roll').textContent = rollText(n);
   $('#me-meter').style.width = Math.max(4, Math.min(100, n / 7 * 100)) + '%';
@@ -456,17 +456,16 @@ function dayStats(d) {
 function openWin(btn) {
   const d = btn.dataset.d, ps = byDate()[d] || [], st = dayStats(d), w = $('#dwin');
   const pane = (k, t, body) => `<div class="pane" role="button" tabindex="0" data-sec="${k}"><h5>${t} <span class="more">Open ›</span></h5>${body}</div>`;
-  w.innerHTML = `<button class="x" aria-label="Close">×</button><h3>${esc(longDay(d))}</h3><p class="sub">Swipe for more</p><div class="panes">` +
+  w.innerHTML = `<button class="x" aria-label="Close">×</button><h3>${esc(longDay(d))}</h3><p class="sub">Tap a box to open it</p><div class="panes">` +
     pane(0, 'Your day', ps.map((p, i) => `<div class="li"><i class="dot ${p.kind}"></i><span>${esc(p.title)}</span><small>${p.kind === 'm' ? esc(p.cat) : 'Only you'}</small></div>`).join('') || '<p class="empty">Nothing posted yet.</p>') +
     pane(2, 'Saved', st.saved.length ? st.saved.map(p => `<div class="li">${MARK}<span>${esc(p.title)}</span></div>`).join('') : '<p class="empty">Nothing saved this day.</p>') +
-    `</div><div class="pdots">${[0, 1].map(i => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>`;
+    `</div>`;
   // grow out of the top corner of the tab you tapped
   const a = $('#app').getBoundingClientRect(), t = btn.getBoundingClientRect();
   const top = Math.max(16, Math.min(t.top - a.top, a.height - 420 - 120));
   w.style.top = top + 'px'; w.style.transformOrigin = `${t.left - a.left - 12}px ${t.top - a.top - top}px`;
   w.classList.add('on'); $('#dwin-catch').classList.add('on'); $$('.entry').forEach(e => e.classList.toggle('sel', e === btn));
   const panes = w.querySelector('.panes');
-  panes.onscroll = () => { const i = Math.round(panes.scrollLeft / (panes.firstElementChild.offsetWidth + 10)); w.querySelectorAll('.pdots i').forEach((x, k) => x.classList.toggle('on', k === i)); };
   w.querySelector('.x').onclick = closeWin;
   // each panel opens the whole day on its own page, at that panel's part
   w.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => openPart(d, +b.dataset.sec, b));
@@ -532,16 +531,19 @@ R.home = () => {
   const days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i));
   $('#h-week').innerHTML = days.map(d => { const ps = m[d] || [], a = ps.some(p => p.kind === 'm'), b = ps.some(p => p.kind === 'b'); return `<i class="${a && b ? 'mb' : a ? 'm' : b ? 'b' : ''}${d === t ? ' now' : ''}"></i>`; }).join('');
   $('#h-week-n').textContent = days.filter(d => m[d]).length;
-  const goal = 160, n = S.praiseTotal || 0; $('#h-next-bar').style.width = Math.min(100, n / goal * 100) + '%'; $('#h-next-n').textContent = `${n}/${goal}`;
+  const ai = D.DRIFT.findIndex(x => x[0] === S.animal), nx = D.DRIFT[ai + 1], n = S.praiseTotal || 0, goal = nx ? nx[1] : n || 1;
+  $('#h-ani').innerHTML = animal(S.animal); $('#h-next-ani').textContent = nx ? `Next: ${nx[0]}` : S.animal;
+  $('#h-next-bar').style.width = Math.min(100, n / goal * 100) + '%'; $('#h-next-n').textContent = nx ? `${n}/${goal} Right on` : 'You made it. No rush now.';
   $('#h-date').textContent = `${WEEK[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]}`;
   showQuote(); // fresh numbers every time you come back
   requestAnimationFrame(() => R.homeSlider && R.homeSlider());
   // today's notes sit in one tab, like a day in the calendar; it opens into the same window
   const mine = m[t] || [], p = mine[mine.length - 1], a = mine.some(x => x.kind === 'm'), b = mine.some(x => x.kind === 'b');
-  $('#h-today').innerHTML = `<button class="entry" data-d="${t}" aria-label="Today’s notes"><small>Today</small><span class="dots"><i class="dot m${a ? ' on' : ''}"></i><i class="dot b${b ? ' on' : ''}"></i></span><strong>${p ? catChip(p) + esc(p.title) : 'Nothing yet. No rush.'}</strong>${mine.length > 1 ? `<em>${mine.length}</em>` : '<span></span>'}</button>`;
+  $('#h-today').innerHTML = `<button class="htoday" aria-label="Today’s notes"><span class="hh"><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="4.5"/><path d="M14 3.5v2.5M14 22v2.5M3.5 14H6M22 14h2.5M6.6 6.6l1.8 1.8M19.6 19.6l1.8 1.8M6.6 21.4l1.8-1.8M19.6 8.4l1.8-1.8"/></svg></span><b>Today’s notes</b><span class="new${mine.length ? '' : ' done'}">${mine.length ? mine.length + ' posted' : 'Nothing yet'}</span></span>` +
+    (mine.length ? mine.slice(-3).reverse().map(x => `<span class="tl"><i class="dot ${x.kind === 'b' ? 'b' : 'm'} on"></i><span>${catChip(x)}${esc(x.title)}</span><small>${x.time || ''}</small></span>`).join('') : '<span class="tl empty">No rush. Write or say something when it comes.</span>') + '</button>';
 };
 // today's tab opens straight onto everything you posted today, in full
-$('#h-today').addEventListener('click', e => { const b = e.target.closest('.entry'); if (b) openPart(today(), 0, b); });
+$('#h-today').addEventListener('click', e => { const b = e.target.closest('.htoday'); if (b) openPart(today(), 0, b); });
 // the slider: the dark thumb follows the cards as you swipe them, and dragging or tapping the slider moves the cards
 (() => {
   const sw = $('#kswitch'), mk = $('#makers'), max = () => mk.scrollWidth - mk.clientWidth || 1;
@@ -630,7 +632,7 @@ function decide(d, p) {
   const sum = text ? `<div class="bsum"><h5>What you said</h5><p>${esc(text)}</p>${keys?.length ? `<div class="tags">${keys.map(k => `<span>${esc(k)}</span>`).join('')}</div>` : ''}</div>` : '';
   return sum + `<div class="memory"><div class="face">${animal(S.animal)}</div><h4>Still carrying this one?</h4>
     <p class="facts">${ago === 0 ? 'Posted today' : ago === 1 ? 'Yesterday' : ago + ' days ago'} · only you can see it</p>
-    <div class="pick"><button data-let="go">Let it go</button><button data-let="keep">Keep it</button></div></div>`;
+    ${ago === 0 ? '<p class="facts" style="margin:0">Sleep on it. From tomorrow you can choose to let it go.</p>' : '<div class="pick"><button data-let="go">Let it go</button><button data-let="keep">Keep it</button></div>'}</div>`;
 }
 function showDay(d, i) {
   const ps = byDate()[d] || []; if (!ps.length) return closeDay();
@@ -639,7 +641,7 @@ function showDay(d, i) {
   let h = `<div class="grab" aria-hidden="true"></div><button class="close" data-close aria-label="Close">×</button>`;
   if (ps.length > 1) h += `<div class="bubbles">${ps.map((x, k) => `<button class="${x.kind}${k === openIdx ? ' on' : ''}" data-i="${k}" aria-label="${x.kind === 'm' ? 'Mellow' : 'Bummer'} ${k + 1}">${k + 1}</button>`).join('')}</div>`;
   h += `<div class="drow"><span>${esc(d === today() ? 'Today' : shortDay(d))}${p.time ? ' · ' + esc(p.time) : ''}</span><span class="chip">${isM ? catChip(p) + 'Shared in ' + esc(p.cat) : 'Only you'}</span></div><h3>${esc(p.title)}</h3>`;
-  h += isM ? `<div class="body"><p class="ex">${esc(p.body)}</p>${memory(p, d)}</div>` : `<div class="body">${decide(d, p)}</div><p class="hint">Slide up to keep it or let it go</p>`;
+  h += isM ? `<div class="body"><p class="ex">${esc(p.body)}</p>${memory(p, d)}</div>` : `<div class="body">${decide(d, p)}</div><p class="hint">${d === today() ? 'Slide up to see what you said' : 'Slide up to keep it or let it go'}</p>`;
   const sh = $('#dsheet-in'); sh.innerHTML = h; sh.classList.remove('exp', 'm', 'b'); sh.classList.add(p.kind);
   sh.style.height = ''; sh.style.transform = ''; sh.style.opacity = '';
   $('#dsheet').classList.add('on'); $('#toast').classList.remove('on');
@@ -762,13 +764,19 @@ R.drift = () => {
 /* ---------- 10 Mellows ---------- */
 R.mellows = () => {
   $('#banner').hidden = !S.banner;
-  $('#cat-rows').innerHTML = D.CATS.map(c => `<button class="row" data-cat="${esc(c.id)}"><span class="cat-ic">${catIcon(c.id)}</span><span><b>${esc(c.id)}</b><span class="small">${esc(c.desc)}</span></span><span class="chev">›</span></button>`).join('');
+  const TINT = ['var(--surf)', '#F4CFB0', '#E3C6B2', 'var(--surf)', '#F4CFB0', '#E3C6B2']; // only the app's palette: sand, light peach, light clay
+  const ref = refreshes(); let fresh = 0;
+  $('#cat-rows').innerHTML = D.CATS.map((c, i) => {
+    const open = [...DEMO.filter(p => p.cat === c.id), ...draw(c.id, ref)].filter(p => !S.hidden[p.id]).slice(0, 3), n = open.filter(p => !S.seen[p.id]).length; fresh += n;
+    return `<button class="tile" data-cat="${esc(c.id)}" style="--t:${TINT[i % TINT.length]};--i:${i}"><span class="new${n ? '' : ' done'}">${n ? n + ' new' : 'All read'}</span><span class="ti"><span class="cat-ic">${catIcon(c.id)}</span></span><b>${esc(c.id)}</b><span class="small">${esc(c.desc)}</span><span class="who">${open.map(p => `<span>${animal(p.animal)}</span>`).join('')}<em>${isOpenCat(c.id) ? '+3 open' : '<svg viewBox="0 0 14 16" width="11" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="1.5" y="7" width="11" height="8" rx="2"/><path d="M4 7V5a3 3 0 0 1 6 0v2"/></svg> +3'}</em></span></button>`;
+  }).join('');
+  $('#m-live').innerHTML = fresh ? `<i></i>${fresh} new mellows waiting for you today` : 'You’re all caught up. New ones tomorrow.';
 };
 $('#banner-x').onclick = e => { e.stopPropagation(); S.banner = false; save(); $('#banner').hidden = true; };
 $('#cat-rows').addEventListener('click', e => { const r = e.target.closest('[data-cat]'); if (r) { listCat = r.dataset.cat; go('list'); } });
 
 let listCat = 'Friendship', openPost = null, sentT = null;
-const isOpen = () => !!(S.unlocked && S.unlocked[listCat]);
+const isOpenCat = c => !!(S.unlocked && S.unlocked[c]), isOpen = () => isOpenCat(listCat);
 const feedFor = cat => D.FEED.filter(p => p.cat === cat && !p.demo).slice(0, 6); // 6 per category: 3 open, 3 behind a coin
 // two made-up posts that deserve a report, to show how reporting works; they sit on top of Friendship
 const DEMO = [
@@ -860,10 +868,9 @@ TWKeyboard.mount($('#kbdock'));
 $$('.goldslot').forEach(i => i.innerHTML = GOLD);
 $$('.weed-ic').forEach(i => i.innerHTML = WEED(2.6));
 $$('.weed-logo').forEach(i => i.innerHTML = WEED(2));
-$('#nav-ani').innerHTML = animal(S.animal);
 S.opens = (S.opens || 0) + 1; save();
-show('you');
-hintOn = true; if (cur === 'you') R.you();
+show('home');
+hintOn = true;
 $('#splash').classList.add('on'); requestAnimationFrame(() => playRoll($('#splash-stage')));
 setTimeout(() => $('#splash').classList.add('ready'), 2000); // the button turns up after the first roll
 $('#start').onclick = () => {
@@ -900,4 +907,10 @@ function drawNav() {
   $('#nav-shape .bar').setAttribute('d', `M${l} ${y + c} A${c} ${c} 0 0 1 ${l + c} ${y} H${cx - d} A${f} ${f} 0 0 0 ${cx - tx} ${ty} A${R} ${R} 0 0 1 ${cx + tx} ${ty} A${f} ${f} 0 0 0 ${cx + d} ${y} H${r - c} A${c} ${c} 0 0 1 ${r} ${y + c} V${b - c} A${c} ${c} 0 0 1 ${r - c} ${b} H${l + c} A${c} ${c} 0 0 1 ${l} ${b - c} Z`);
 }
 new ResizeObserver(drawNav).observe($('#nav'));
+// a short tour of the app: shown once, then from the ? on Home
+function guide(on) { $('#guide').classList.toggle('on', on); if (!on && !S.guided) { S.guided = true; save(); } }
+$('#guide-btn').onclick = () => guide(true);
+$('#guide-x').onclick = () => guide(false);
+$('#guide').addEventListener('click', e => { if (e.target.id === 'guide') guide(false); });
+$('#start').addEventListener('click', () => { if (!S.guided) setTimeout(() => guide(true), 900); });
 }
