@@ -479,8 +479,8 @@ function openWin(btn) {
 }
 // the whole day: everything you posted, read and saved, in full
 // each panel opens its own little window with just that part of the day, in full
-function dayPart(d, sec) {
-  const ps = byDate()[d] || [], st = dayStats(d);
+function dayPart(d, sec, only) {
+  const ps = (byDate()[d] || []).filter((x, k) => only == null || k === only), st = dayStats(d);
   const sum = p => p.summary ? [p.summary, p.keywords] : window.TW_BUMMERS?.SUMS[p.title] || null;
   const mine = p => p.kind === 'm'
     ? `<article class="dcard m"><div class="dk"><i class="dot m"></i>Mellow · ${catChip(p)}${esc(p.cat)}${p.time ? ' · ' + esc(p.time) : ''}</div><h3>${esc(p.title)}</h3><p>${esc(p.body || '')}</p></article>`
@@ -493,8 +493,8 @@ function dayPart(d, sec) {
     ['In numbers', `<div class="dnums"><div><b>${st.read.length}</b><span>mellows read</span></div><div><b>${st.liked.length}</b><span>Right on given</span></div><div><b>${st.got}</b><span>Right on on yours</span></div><div><b>${st.minutes}′</b><span>slow reading</span></div></div>`],
   ][sec];
 }
-function openPart(d, sec, from) {
-  const [t, html] = dayPart(d, sec), w = $('#dsec');
+function openPart(d, sec, from, only) {
+  const [t, html] = dayPart(d, sec, only), w = $('#dsec');
   w.innerHTML = `<div class="dsec-h"><button class="back" aria-label="Back to the day"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span><b>${esc(t)}</b><small>${esc(longDay(d))}</small></span></div><div class="dsec-b">${html}</div>`;
   // it grows out of the panel you tapped
   const a = w.getBoundingClientRect(), r = from.getBoundingClientRect();
@@ -569,11 +569,12 @@ R.home = () => {
   requestAnimationFrame(() => R.homeSlider && R.homeSlider());
   // today's notes sit in one tab, like a day in the calendar; it opens into the same window
   const mine = m[t] || [], p = mine[mine.length - 1], a = mine.some(x => x.kind === 'm'), b = mine.some(x => x.kind === 'b');
-  $('#h-today').innerHTML = `<button class="htoday" aria-label="Today’s notes"><span class="hh"><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="4.5"/><path d="M14 3.5v2.5M14 22v2.5M3.5 14H6M22 14h2.5M6.6 6.6l1.8 1.8M19.6 19.6l1.8 1.8M6.6 21.4l1.8-1.8M19.6 8.4l1.8-1.8"/></svg></span><b>Today’s notes</b><span class="new${mine.length ? '' : ' done'}">${mine.length ? mine.length + ' posted' : 'Nothing yet'}</span></span>` +
-    (mine.length ? mine.slice(-3).reverse().map(x => `<span class="tl"><i class="dot ${x.kind === 'b' ? 'b' : 'm'} on"></i><span>${esc(x.title)}</span><small>${x.time || ''}</small></span>`).join('') : '<span class="tl empty">No rush. Write or say something when it comes.</span>') + '</button>';
+  $('#h-today').innerHTML = `<div class="htoday"><span class="hh"><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="4.5"/><path d="M14 3.5v2.5M14 22v2.5M3.5 14H6M22 14h2.5M6.6 6.6l1.8 1.8M19.6 19.6l1.8 1.8M6.6 21.4l1.8-1.8M19.6 8.4l1.8-1.8"/></svg></span><b>Today’s notes</b><span class="new${mine.length ? '' : ' done'}">${mine.length ? mine.length + ' posted' : 'Nothing yet'}</span></span>` +
+    (mine.length ? mine.map((x, k) => [x, k]).reverse().map(([x, k]) => `<button class="tl" data-i="${k}"><i class="dot ${x.kind === 'b' ? 'b' : 'm'} on"></i><span>${esc(x.title)}</span><small>${x.time || ''}</small></button>`).join('') : '<span class="tl empty">No rush. Write or say something when it comes.</span>') + '</div>';
 };
 // today's tab opens straight onto everything you posted today, in full
-$('#h-today').addEventListener('click', e => { const b = e.target.closest('.htoday'); if (b) openPart(today(), 0, b); });
+// every note of today is listed; tapping one opens just that one
+$('#h-today').addEventListener('click', e => { const b = e.target.closest('.tl[data-i]'); if (b) openPart(today(), 0, b, +b.dataset.i); });
 // the slider: the dark thumb follows the cards as you swipe them, and dragging or tapping the slider moves the cards
 (() => {
   const sw = $('#kswitch'), mk = $('#makers'), max = () => mk.scrollWidth - mk.clientWidth || 1;
@@ -808,7 +809,6 @@ R.mellows = () => {
     return `<button class="tile" data-cat="${esc(c.id)}" style="--t:${TINT[i % TINT.length]};--i:${i}"><span class="new${n ? '' : ' done'}">${n ? n + ' new' : 'All read'}</span><span class="ti"><span class="cat-ic">${catIcon(c.id)}</span></span><b>${esc(c.id)}</b><span class="small">${esc(c.desc)}</span><span class="who">${open.map(p => `<span>${animal(p.animal)}</span>`).join('')}</span></button>`;
   }).join('');
   const read = total - fresh; // the count of new ones is the same every day, so say what changes: how much you've read
-  $('#m-live').innerHTML = !fresh ? 'All read for today. New ones tomorrow morning.' : read ? `<i></i>You’ve read ${read} today. No rush with the rest.` : '<i></i>Fresh mellows every morning. Read at your pace.';
 };
 $('#banner-x').onclick = e => { e.stopPropagation(); S.banner = false; save(); $('#banner').hidden = true; };
 $('#cat-rows').addEventListener('click', e => { const r = e.target.closest('[data-cat]'); if (r) { listCat = r.dataset.cat; go('list'); } });
