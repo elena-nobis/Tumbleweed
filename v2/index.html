@@ -230,6 +230,31 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .hintcard button{margin-left:auto;font-weight:700;padding:6px}
 </style>
 <style>
+/* Home: your progress on top, today underneath with the two ways to post */
+.prog{background:var(--ink);color:var(--bg);border-radius:20px;padding:14px 16px;flex:none;margin-top:6px}
+.prog .prow{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+.prog .pbig{font:400 26px/1 "Young Serif",Georgia,serif}
+.pweek{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0 10px}
+.pweek div{text-align:center;font-size:10px;font-weight:600;opacity:.75}
+.pweek i{display:block;height:26px;border-radius:9px;margin-bottom:4px;box-shadow:inset 0 0 0 1.5px rgba(244,235,211,.35)}
+.pweek i.m{background:var(--orange);box-shadow:none}.pweek i.b{background:#B88378;box-shadow:none}.pweek i.mb{background:linear-gradient(90deg,var(--orange) 50%,#B88378 50%);box-shadow:none}
+.pweek i.now{box-shadow:inset 0 0 0 2px var(--bg)}
+.pnext{display:flex;align-items:center;gap:10px;font-size:12px}
+.pnext .pbar{flex:1;height:6px;border-radius:3px;background:rgba(244,235,211,.25)}.pnext .pbar u{display:block;height:100%;background:var(--bg);border-radius:3px}
+.hday{display:flex;align-items:baseline;justify-content:space-between;margin:18px 0 10px;flex:none}
+.hday .big{font-size:34px;line-height:1}
+.makers{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:none}
+.maker{display:flex;flex-direction:column;justify-content:space-between;gap:6px;text-align:left;height:200px;border-radius:20px;padding:14px;box-shadow:0 2px 0 var(--line)}
+.maker.m{background:linear-gradient(180deg,#F6BE9B,var(--sheet) 90%)}.maker.b{background:var(--deep);color:var(--bg)}
+.maker .k{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.maker.b .dot{background:var(--bg)}
+.maker b{display:block;margin-bottom:4px;font:400 19px/1.2 "Young Serif",Georgia,serif}
+.maker small{font-size:12px;opacity:.8}
+.maker .go{align-self:flex-end;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:22px}
+.maker.b .go{background:var(--bg);color:var(--ink)}
+.hlist{margin-top:14px;flex:1;min-height:0;overflow-y:auto}
+.hlist .none{font-size:13px;color:var(--ink2);text-align:center;margin:14px 0}
+.nav .plus.here{background:var(--ink);color:var(--bg)}
 /* You: a day opens out of the corner of its tab */
 .entry .dots{display:flex;gap:3px}.entry .dots .dot{width:11px;height:11px;box-shadow:inset 0 0 0 1.5px var(--ink3);background:transparent}
 .entry .dots .dot.m.on{background:var(--orange);box-shadow:none}.entry .dots .dot.b.on{background:var(--deep);box-shadow:none}
@@ -257,6 +282,21 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .pane .empty{font-size:13px;color:var(--ink2)}
 .pdots{display:flex;justify-content:center;gap:6px;margin-top:10px}.pdots i{width:6px;height:6px;border-radius:50%;background:var(--ink3)}.pdots i.on{background:var(--ink)}
 </style>
+<!-- Home: progress, then today and the two ways to post -->
+<section class="screen nav-pad" id="s-home">
+  <div class="prog">
+    <div class="prow"><span>This week</span><span><span class="pbig" id="h-week-n">0</span> / 7 days</span></div>
+    <div class="pweek" id="h-week"></div>
+    <div class="pnext"><span id="h-next-ani">Sloth</span><span class="pbar"><u id="h-next-bar"></u></span><span id="h-next-n"></span></div>
+  </div>
+  <div class="hday"><span class="big display">Today</span><span class="small" id="h-date"></span></div>
+  <div class="makers">
+    <button class="maker m" data-go="write"><span class="k"><i class="dot m"></i>Mellow</span><span><b>A good, slow moment</b><small>Write it, others can read it</small></span><span class="go">+</span></button>
+    <button class="maker b" data-go="record"><span class="k"><i class="dot b"></i>Bummer</span><span><b>Get it off your chest</b><small>Say it, only you see it</small></span><span class="go">+</span></button>
+  </div>
+  <div class="hlist" id="h-list"></div>
+</section>
+
 <!-- You: today and past days -->
 <section class="screen nav-pad" id="s-you">
   <div class="meter" style="margin-top:6px"><i id="me-meter" style="width:14%"></i></div>
@@ -483,7 +523,7 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
 <nav class="nav" id="nav">
   <svg class="nav-shape" id="nav-shape" aria-hidden="true"><path class="base"/><path class="bar"/></svg>
   <button data-tab="you"><i id="nav-ani"></i>You</button>
-  <button class="plus" id="plus" aria-label="New post"><svg width="26" height="26" viewBox="0 0 22 22"><path d="M11 2v18M2 11h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+  <button class="plus" id="plus" aria-label="Home"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M5 13 14 5l9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H6a1 1 0 0 1-1-1Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></button>
   <button data-tab="mellows"><i class="weed-ic"></i>Mellows</button>
 </nav>
 <div class="splash" id="splash"><div class="stage" id="splash-stage" aria-hidden="true"></div><h1>Tumbleweed</h1><button class="btn" id="start">Get started</button></div>
@@ -493,15 +533,15 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
 </div>
 <div class="rotate"><div><div class="weed-ic" style="width:80px;height:80px;margin:0 auto 12px;color:var(--ink)"></div><p style="margin:0;font-weight:600;font-size:18px">Turn your phone upright.</p><p class="small" style="margin:4px 0 0">Tumbleweed only rolls one way.</p></div></div>
 
-<script src="stories/friendship.js?v=39"></script>
-<script src="stories/family.js?v=39"></script>
-<script src="stories/arts-and-crafts.js?v=39"></script>
-<script src="stories/nature.js?v=39"></script>
-<script src="stories/love.js?v=39"></script>
-<script src="stories/sanctuary.js?v=39"></script>
-<script src="bummers.js?v=39"></script>
-<script src="data.js?v=39"></script>
-<script src="keyboard.js?v=39"></script>
-<script src="app.js?v=39"></script>
+<script src="stories/friendship.js?v=40"></script>
+<script src="stories/family.js?v=40"></script>
+<script src="stories/arts-and-crafts.js?v=40"></script>
+<script src="stories/nature.js?v=40"></script>
+<script src="stories/love.js?v=40"></script>
+<script src="stories/sanctuary.js?v=40"></script>
+<script src="bummers.js?v=40"></script>
+<script src="data.js?v=40"></script>
+<script src="keyboard.js?v=40"></script>
+<script src="app.js?v=40"></script>
 </body>
 </html>

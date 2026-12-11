@@ -187,7 +187,7 @@ const GOLD = '<svg class="gold" viewBox="0 0 32 32" aria-hidden="true"><circle c
 
 /* ---------- router ---------- */
 let stack = [], cur = null;
-const NAV = { checkin: 'you', category: 'you', record: 'you', you: 'you', drift: 'you', mine: 'you', mellows: 'mellows', list: 'mellows', post: 'mellows', sent: 'mellows' };
+const NAV = { home: 'home', checkin: 'you', category: 'you', record: 'you', you: 'you', drift: 'you', mine: 'you', mellows: 'mellows', list: 'mellows', post: 'mellows', sent: 'mellows' };
 function go(name, o = {}) {
   if (o.reset) stack = []; else if (cur && cur !== name && !o.replace) stack.push(cur);
   show(name, false, o);
@@ -201,7 +201,7 @@ function show(name, isBack, o = {}) {
   const tab = NAV[name];
   $('#nav').classList.toggle('on', !!tab);
   $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab && (name === 'you' || name === 'mellows' || name === 'list' || name === 'post' || name === 'mine' || name === 'drift' || name === 'sent')));
-  closeWin();
+  $('#plus').classList.toggle('here', tab === 'home'); closeWin();
   if (R[name]) R[name](isBack, o);
 }
 document.addEventListener('click', e => {
@@ -474,6 +474,17 @@ function openWin(btn) {
 }
 function closeWin() { $('#dwin')?.classList.remove('on'); $('#dwin-catch')?.classList.remove('on'); $$('.entry').forEach(e => e.classList.remove('sel')); }
 $('#dwin-catch').onclick = closeWin;
+R.home = () => {
+  const t = today(), m = byDate(), dt = parse(t), mon = addDays(t, -((dt.getDay() + 6) % 7));
+  const days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i));
+  $('#h-week').innerHTML = days.map((d, i) => { const ps = m[d] || [], a = ps.some(p => p.kind === 'm'), b = ps.some(p => p.kind === 'b'); return `<div><i class="${a && b ? 'mb' : a ? 'm' : b ? 'b' : ''}${d === t ? ' now' : ''}"></i>${'MTWTFSS'[i]}</div>`; }).join('');
+  $('#h-week-n').textContent = days.filter(d => m[d]).length;
+  const goal = 160, n = S.praiseTotal || 0; $('#h-next-bar').style.width = Math.min(100, n / goal * 100) + '%'; $('#h-next-n').textContent = `${n} / ${goal} Right on`;
+  $('#h-date').textContent = `${WEEK[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]}`;
+  const mine = m[t] || [];
+  $('#h-list').innerHTML = mine.length ? mine.map((p, i) => `<button class="tline" data-i="${i}"><i class="dot ${p.kind}"></i><span>${catChip(p)}${esc(p.title)}</span><small>${esc(p.time || '')}</small></button>`).join('') : '<p class="none">Nothing yet today. No rush.</p>';
+};
+$('#h-list').addEventListener('click', e => { const b = e.target.closest('.tline'); if (b) { go('you', { reset: true }); showDay(today(), +b.dataset.i); } });
 function renderCal(keep) { // keep: leave the list where the person had scrolled it
   const list = $('#months'), was = list.scrollTop, atNow = list.scrollHeight - list.clientHeight - was < 5;
   const m = byDate(), t = today(), mine = m[t] || [], dt = parse(t);
@@ -640,7 +651,7 @@ function dust(sh, done) {
 }
 function closeCompose() { $('#drawer').classList.remove('on'); $('#plus').classList.remove('on'); }
 function toggleCompose() { closeDay(); const on = $('#drawer').classList.toggle('on'); $('#plus').classList.toggle('on', on); }
-$('#plus').onclick = toggleCompose;
+$('#plus').onclick = () => go('home', { reset: true }); // the middle of the bar is now Home
 $('#drawer').addEventListener('click', e => { if (e.target.id === 'drawer') closeCompose(); });
 let dy0 = null;
 $('#drawer').addEventListener('touchstart', e => dy0 = e.touches[0].clientY, { passive: true });
