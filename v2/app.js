@@ -561,7 +561,13 @@ $('#cat-rows').addEventListener('click', e => { const r = e.target.closest('[dat
 
 let listCat = 'Friendship', openPost = null, sentT = null;
 const isOpen = () => !!(S.unlocked && S.unlocked[listCat]);
-const feedFor = cat => D.FEED.filter(p => p.cat === cat);
+const feedFor = cat => D.FEED.filter(p => p.cat === cat && !p.demo);
+// two made-up posts that deserve a report, to show how reporting works; they sit on top of Friendship
+const DEMO = [
+  { id: 'demo-ad', demo: true, cat: 'Friendship', animal: 'Cheetah', title: '50% off slow candles!!!', body: 'Feeling stressed? Buy our Ultra Chill candles TODAY and get 50% off with code RELAX50. Limited time only, hurry up, only a few left! Click the link in my profile and tell all your friends. No refunds.' },
+  { id: 'demo-mean', demo: true, cat: 'Friendship', animal: 'Lizard', title: 'My classmate is useless', body: 'Spent the whole group project watching this one guy mess everything up, as usual. He is so slow and clueless it is actually funny. We made a second group chat without him just to laugh about it. Honestly the best part of my week.' },
+];
+D.FEED.push(...DEMO);
 // three random stories you haven't been shown yet; kept for the rest of the day
 function draw(cat, ref) {
   const all = feedFor(cat), coin = all.slice(3, 6), pool = all.filter(p => !coin.includes(p));
@@ -583,12 +589,12 @@ function draw(cat, ref) {
 // two refreshes a day for each category; after that the stories simply stay
 const MAX_REFRESH = 2;
 function refreshes() { if (!S.ref || S.ref.day !== today() || typeof S.ref.used !== 'object') S.ref = { day: today(), used: {} }; return S.ref; }
-if (location.search.includes('reset')) { delete S.ref; save(); } // for testing: .../v2/?reset
+if (location.search.includes('reset')) { delete S.ref; ['demo-ad', 'demo-mean'].forEach(id => delete S.hidden[id]); save(); } // for testing: .../v2/?reset
 const REFRESH_IC = '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.7-4M12.2 1v3.4H8.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 R.list = () => {
   $('#list-h').textContent = listCat;
   const ref = refreshes(), base = feedFor(listCat);
-  const fresh = draw(listCat, ref);
+  const fresh = [...DEMO.filter(p => p.cat === listCat), ...draw(listCat, ref)];
   const vis = [...fresh, ...(isOpen() ? base.slice(3, 6) : [])].filter(p => !S.hidden[p.id]), locked = isOpen() ? [] : base.slice(3, 6);
   const left = MAX_REFRESH - (ref.used[listCat] || 0);
   const again = left > 0 ? `<button class="btn small-btn" id="refresh">${REFRESH_IC}Refresh · ${left} left</button>` : '<p class="small" style="text-align:center;margin:18px 0">No more refreshes here today. New ones tomorrow.</p>';
