@@ -201,7 +201,7 @@ function show(name, isBack, o = {}) {
   const tab = NAV[name];
   $('#nav').classList.toggle('on', !!tab);
   $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab && (name === 'home' || name === 'you' || name === 'mellows' || name === 'list' || name === 'post' || name === 'mine' || name === 'drift' || name === 'sent')));
-  $('#plus').classList.toggle('here', tab === 'home'); closeWin(); if (tab !== 'you') closeCal();
+  $('#plus').classList.toggle('here', tab === 'home'); closeWin();
   if (R[name]) R[name](isBack, o);
 }
 document.addEventListener('click', e => {
@@ -443,14 +443,14 @@ R.you = () => {
   const ai = D.DRIFT.findIndex(x => x[0] === S.animal), nx = D.DRIFT[ai + 1], n = S.praiseTotal || 0;
   $('#y-ani').innerHTML = animal(S.animal); $('#y-next').textContent = nx ? `Next: ${nx[0]}` : S.animal;
   $('#y-bar').style.width = (nx ? Math.min(100, n / nx[1] * 100) : 100) + '%';
-  $('#y-cal-n').textContent = `${Object.keys(m).filter(d => d <= t).length} days · see every day`;
   renderCal();
 };
 const catChip = p => p.cat ? `<span class="cat-ic" style="width:18px;height:18px;display:inline-grid;vertical-align:-4px;margin-right:4px">${catIcon(p.cat)}</span>` : '';
 const MARK = '<svg class="mark" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.5h12v15l-6-4.5-6 4.5Z" fill="currentColor"/></svg>', MARK0 = MARK.replace('fill="currentColor"', 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"');
 // each tab: the day, a dot for mellow and one for bummer (full when you posted one), the latest title and a bookmark if you saved something
-const row = (d, ps) => { const p = ps[ps.length - 1], dt = parse(d), m = ps.some(x => x.kind === 'm'), b = ps.some(x => x.kind === 'b'), sv = dayStats(d).saved.length;
-  return `<button class="entry${p.feel === 'cute' ? ' loved' : ''}" data-d="${d}" aria-label="${esc(longDay(d))}"><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><span class="dots">${m ? '<i class="dot m on"></i>' : ''}${b ? '<i class="dot b on"></i>' : ''}</span><strong>${esc(p.title)}</strong>${sv ? MARK.replace('class="mark"', 'class="mark on"') : MARK0}</button>`; };
+const burned = p => !!(S.burned && S.burned[p.id]);
+const row = (d, ps) => { const p = ps[ps.length - 1], dt = parse(d), m = ps.some(x => x.kind === 'm'), bs = ps.filter(x => x.kind === 'b'), b = bs.length, ash = b && bs.every(burned), sv = dayStats(d).saved.length;
+  return `<button class="entry${p.feel === 'cute' ? ' loved' : ''}${burned(p) ? ' ash' : ''}" data-d="${d}" aria-label="${esc(longDay(d))}"><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><span class="dots">${m ? '<i class="dot m on"></i>' : ''}${b ? `<i class="dot b on${ash ? ' ash' : ''}"></i>` : ''}</span><strong>${esc(p.title)}</strong>${sv ? MARK.replace('class="mark"', 'class="mark on"') : MARK0}</button>`; };
 // prototype: what you read, liked and saved each day is made up, the same for a given day every time
 function dayStats(d) {
   let h = 0; for (const c of d) h = (h * 31 + c.charCodeAt(0)) | 0;
@@ -464,7 +464,7 @@ function openWin(btn) {
   const d = btn.dataset.d, ps = byDate()[d] || [], st = dayStats(d), w = $('#dwin');
   const pane = (k, t, body) => `<div class="pane" role="button" tabindex="0" data-sec="${k}"><h5>${t} <span class="more">Open ›</span></h5>${body}</div>`;
   w.innerHTML = `<button class="x" aria-label="Close">×</button><h3>${esc(longDay(d))}</h3><p class="sub">Tap a box to open it</p><div class="panes">` +
-    pane(0, 'Your day', ps.map((p, i) => `<div class="li"><i class="dot ${p.kind}"></i><span>${esc(p.title)}</span><small>${p.kind === 'm' ? esc(p.cat) : 'Only you'}</small></div>`).join('') || '<p class="empty">Nothing posted yet.</p>') +
+    pane(0, 'Your day', ps.map((p, i) => `<div class="li${burned(p) ? ' ash' : ''}"><i class="dot ${p.kind}"></i><span>${esc(p.title)}</span><small>${p.kind === 'm' ? esc(p.cat) : 'Only you'}</small></div>`).join('') || '<p class="empty">Nothing posted yet.</p>') +
     pane(2, 'Saved', st.saved.length ? st.saved.map(p => `<div class="li">${MARK}<span>${esc(p.title)}</span></div>`).join('') : '<p class="empty">Nothing saved this day.</p>') +
     `</div>`;
   // grow out of the top corner of the tab you tapped
@@ -484,7 +484,8 @@ function dayPart(d, sec, only) {
   const sum = p => p.summary ? [p.summary, p.keywords] : window.TW_BUMMERS?.SUMS[p.title] || null;
   const mine = p => p.kind === 'm'
     ? `<article class="dcard m"><div class="dk"><i class="dot m"></i>Mellow · ${catChip(p)}${esc(p.cat)}${p.time ? ' · ' + esc(p.time) : ''}</div><h3>${esc(p.title)}</h3><p>${esc(p.body || '')}</p></article>`
-    : (() => { const s2 = sum(p); return `<article class="dcard b"><div class="dk"><i class="dot b"></i>Bummer · only you${p.time ? ' · ' + esc(p.time) : ''}</div><h3>${esc(p.title)}</h3>${s2 ? `<p>${esc(s2[0])}</p>${s2[1]?.length ? `<div class="tags">${s2[1].map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}` : '<p>No summary for this one.</p>'}</article>`; })();
+    : burned(p) ? `<article class="dcard ash"><div class="dk">Let go · only ashes left</div><h3>${esc(p.title)}</h3></article>`
+    : (() => { const s2 = sum(p), can = d !== today(); return `<article class="dcard b"${can ? ` data-burn="${esc(p.id)}"` : ''}><div class="dk"><i class="dot b"></i>Bummer · only you${p.time ? ' · ' + esc(p.time) : ''}</div><h3>${esc(p.title)}</h3>${s2 ? `<p>${esc(s2[0])}</p>${s2[1]?.length ? `<div class="tags">${s2[1].map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}` : '<p>No summary for this one.</p>'}<p class="burnhint">${can ? 'Slide right to let it go <b>→</b>' : 'From tomorrow you can let it go.'}</p></article>`; })();
   const theirs = (p, extra) => `<article class="dcard r"><div class="dk"><span class="av">${animal(p.animal, st.liked.includes(p))}</span>${esc(p.cat)}${st.liked.includes(p) ? ' · <b>Right on</b>' : ''}${extra || ''}</div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></article>`;
   return [
     ['Your day', ps.length ? ps.map(mine).join('') : '<p class="small">Nothing posted this day.</p>'],
@@ -502,6 +503,25 @@ function openPart(d, sec, from, only) {
   w.classList.add('on');
   w.querySelector('.back').onclick = closePart;
 }
+// slide a bummer to the right to let it go: it crumbles, then stays as ashes you can't open
+{
+  let card = null, x0 = 0, dx = 0;
+  $('#dsec').addEventListener('pointerdown', e => { const c = e.target.closest('.dcard.b[data-burn]'); if (!c) return; card = c; x0 = e.clientX; dx = 0; c.classList.add('drag'); try { c.setPointerCapture(e.pointerId); } catch (er) {} });
+  $('#dsec').addEventListener('pointermove', e => { if (!card) return; dx = Math.max(0, e.clientX - x0); card.style.transform = `translateX(${dx}px) rotate(${dx / 40}deg)`; card.style.opacity = 1 - Math.min(.35, dx / 600); });
+  const end = () => {
+    if (!card) return; const c = card; card = null; c.classList.remove('drag');
+    if (dx < 110) { c.animate([{ transform: c.style.transform }, { transform: 'none' }], { duration: 250, easing: 'ease-out' }); c.style.transform = ''; c.style.opacity = ''; return; }
+    const id = c.dataset.burn; c.style.transform = ''; c.style.opacity = '';
+    const after = () => {
+      (S.burned = S.burned || {})[id] = today(); save();
+      const p = S.posts.find(x => x.id === id);
+      c.outerHTML = `<article class="dcard ash"><div class="dk">Let go · only ashes left</div><h3>${esc(p ? p.title : '')}</h3></article>`;
+      renderCal(); toast('Let go. Only ashes left.');
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }).onfinish = after; else dust(c, after);
+  };
+  $('#dsec').addEventListener('pointerup', end); $('#dsec').addEventListener('pointercancel', end);
+}
 function closePart() { $('#dsec')?.classList.remove('on'); }
 // everything you saved, all days together, in the same kind of window
 function openSaved(from) {
@@ -515,16 +535,6 @@ function openSaved(from) {
   w.classList.add('on'); w.querySelector('.back').onclick = closePart;
 }
 $('#p-saved').onclick = e => openSaved(e.currentTarget);
-// the calendar opens in its own window, growing out of the card you tapped
-function openCal(from) {
-  const w = $('#calwin'); renderCal();
-  const a = w.getBoundingClientRect(), r = from.getBoundingClientRect();
-  w.style.transformOrigin = `${r.left + r.width / 2 - a.left}px ${r.top + r.height / 2 - a.top}px`;
-  w.classList.add('on'); requestAnimationFrame(() => { const l = $('#months'); l.scrollTop = l.scrollHeight; });
-}
-function closeCal() { $('#calwin')?.classList.remove('on'); }
-$('#y-cal').onclick = e => openCal(e.currentTarget);
-$('#cal-x').onclick = closeCal;
 function closeWin() { closePart(); $('#dwin')?.classList.remove('on'); $('#dwin-catch')?.classList.remove('on'); $$('.entry').forEach(e => e.classList.remove('sel')); }
 $('#dwin-catch').onclick = closeWin;
 // how you're doing so far: a few lines worked out from your own posts; one shows, tap for the next
@@ -602,6 +612,8 @@ $('#h-today').addEventListener('click', e => { const b = e.target.closest('.tl[d
   sw.addEventListener('pointercancel', () => { x0 = null; sw.classList.remove('drag'); mk.style.scrollSnapType = ''; });
   R.homeSlider = paint;
 })();
+let calFilter = 'all';
+$('#cfilter').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; calFilter = b.dataset.f; $$('#cfilter button').forEach(x => x.classList.toggle('on', x === b)); renderCal(); });
 function renderCal(keep) { // keep: leave the list where the person had scrolled it
   const list = $('#months'), was = list.scrollTop, atNow = list.scrollHeight - list.clientHeight - was < 5;
   const m = byDate(), t = today(), mine = m[t] || [], dt = parse(t);
@@ -609,14 +621,14 @@ function renderCal(keep) { // keep: leave the list where the person had scrolled
     mine.map((p, i) => i < mine.length - 2 ? '' : `<button class="tline${p.feel === 'cute' ? ' loved' : ''}" data-i="${i}"><i class="dot ${p.kind}"></i><span>${catChip(p)}${esc(p.title)}</span><small>${esc(p.time || '')}</small></button>`).join('') +
     (mine.length > 2 ? `<button class="tmore">+${mine.length - 2} more</button>` : '');
   let month = '', html = '';
-  Object.keys(m).filter(d => d <= t).sort().forEach(d => { // oldest on top, now at the bottom
+  Object.keys(m).filter(d => d <= t).sort().reverse().forEach(d => { // newest on top; the filter keeps only mellows or only bummers
+    const ps = calFilter === 'all' ? m[d] : m[d].filter(x => x.kind === calFilter); if (!ps.length) return;
     const x = parse(d), name = MONTHS[x.getMonth()] + ' ' + x.getFullYear();
     if (name !== month) { month = name; html += `<div class="mh">${name}</div>`; }
-    html += row(d, m[d]);
+    html += row(d, ps);
   });
+  if (!html) html = `<p class="small" style="text-align:center;margin:24px 0">${calFilter === 'b' ? 'No bummers yet.' : 'No mellows yet.'}</p>`;
   $('#past').innerHTML = html;
-  if (keep) list.scrollTop = atNow ? list.scrollHeight : was;
-  else requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
 }
 
 function closeDay() { $('#dsheet').classList.remove('on'); $('#dsheet-in').classList.remove('exp'); $$('.entry').forEach(e => e.classList.remove('sel')); }

@@ -412,6 +412,7 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 <!-- You: today and past days -->
 <section class="screen nav-pad" id="s-you">
   <div class="ytop">
+    <button class="coin ycoin" id="coin-btn" aria-label="Your coins, how they work"><span class="goldslot"></span><span id="coin-n">1 coin</span></button>
     <div class="yhero"><span class="ani" id="me-ani"></span><div><b id="me-nick">You</b><span id="me-sub">Your animal: Panda</span></div></div>
     <button class="yedit" id="me" aria-label="Edit your profile"><span class="ye-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5l5 5L11 22H6v-5z"/><path d="M15 8l5 5"/></svg></span><b>Edit profile</b><small>Name, your animal, help</small></button>
   </div>
@@ -421,8 +422,9 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
     <div class="htile" style="--t:var(--surf);--i:0"><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="6" width="19" height="17" rx="3"/><path d="M4.5 11.5h19M10 3.5v5M18 3.5v5"/></svg></span><b><span id="y-week-n">0</span>/7</b><span class="small">days this week</span><span class="pm-days" id="y-week"></span><span class="small yroll" id="me-roll"></span></div>
     <div class="htile" style="--t:#F4CFB0;--i:1"><span class="ti ani" id="y-ani"></span><b id="y-next">Next</b><span class="small">Growing slowly</span><span class="pm-bar"><u id="y-bar"></u></span></div>
   </div>
-  <button class="coin ycoin" id="coin-btn"><span class="goldslot"></span><span><span id="coin-n">1 coin</span><small>How it works</small></span></button>
-  <button class="ycal" id="y-cal"><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="6" width="19" height="17" rx="3"/><path d="M4.5 11.5h19M10 3.5v5M18 3.5v5"/></svg></span><span class="yc-t"><b>Calendar</b><small id="y-cal-n">Every day you wrote</small></span><span class="chev">›</span></button>
+  <div class="ycal-h"><h4 class="ysec">Calendar</h4><button class="legend" id="legend" aria-label="What are Mellow and Bummer?"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 8v5M9 5v.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+  <div class="cfilter" id="cfilter" role="tablist" aria-label="Show"><button data-f="all" class="on">All</button><button data-f="m"><i class="dot m on"></i>Mellows</button><button data-f="b"><i class="dot b on"></i>Bummers</button></div>
+  <div class="months" id="months"><div id="past"></div><div class="todaycard" id="todaycard" hidden></div></div>
 </section>
 
 <style>
@@ -439,15 +441,15 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .ysec{margin:18px 0 10px;font:400 20px/1.2 "Young Serif",Georgia,serif;flex:none}
 #s-you .htiles{margin:0}
 .yroll{margin-top:6px}
-.ycoin{align-self:flex-start;margin:12px 0 0}
+.ytop{position:relative;padding-top:calc(var(--top) + 58px)}
+.ycoin{position:absolute;top:calc(var(--top) + 12px);right:var(--m);min-height:0;padding:4px 12px 4px 4px;gap:7px;font-size:14px;box-shadow:inset 0 0 0 2px #C8901F}
+.ycoin .goldslot{width:28px;height:28px}
+.ycoin .goldslot,.ycoin .goldslot svg{display:flex;width:28px;height:28px}
 .ycal{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;margin:12px 0 24px;padding:14px 18px 14px 14px;border-radius:20px;background:var(--sheet);box-shadow:0 3px 0 var(--line);flex:none;transition:transform .15s}
 .ycal:active{transform:scale(.98)}
 .ycal .ti{background:var(--surf)}
 .yc-t b{display:block;font-size:17px;font-weight:700}.yc-t small{font-size:13px;color:var(--ink2)}
 .ycal .chev{font-size:24px}
-.dsec.calwin{z-index:27;bottom:calc(var(--dock) + 12px)}
-.calwin .legend{margin:8px 0 0}
-.calwin .months{padding:6px 14px 14px}
 #todaycard[hidden]{display:none}
 .tprog{margin-top:4px;padding:16px;border-radius:20px;background:var(--surf);box-shadow:0 2px 0 rgba(58,46,43,.10);flex:none;animation:trise .5s cubic-bezier(.2,.8,.2,1) both}
 .tp-h{display:flex;justify-content:space-between;align-items:baseline}
@@ -466,6 +468,24 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .dwhy b{display:block;font-size:15px;margin-bottom:4px}.dwhy p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink2)}
 .pname-l{display:flex;justify-content:space-between;margin:16px 0 4px;font-weight:600}.pname-l span{font-weight:500;color:var(--ink3)}
 .gi-dots{display:inline-flex;gap:4px;margin-left:8px;vertical-align:1px}.gi-dots u{width:10px;height:10px;border-radius:50%;text-decoration:none}.gi-dots u.m{background:var(--orange)}.gi-dots u.b{background:var(--deep)}
+.ycal-h{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.ycal-h .legend{margin:14px 0 6px;padding:6px;min-height:0}
+#s-you .months{flex:none;overflow:visible;min-height:auto;padding-bottom:24px}
+.cfilter{display:flex;gap:8px;margin:0 0 6px;flex:none}
+.cfilter button{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;background:var(--sheet);box-shadow:inset 0 0 0 1.5px var(--line);font-size:14px;font-weight:600;color:var(--ink2)}
+.cfilter button .dot{width:10px;height:10px}
+.cfilter button.on{background:var(--ink);color:var(--sheet);box-shadow:none}
+.entry.ash strong{color:var(--ink3);text-decoration:line-through;text-decoration-color:rgba(58,46,43,.3)}
+.entry .dots .dot.b.ash{background:repeating-linear-gradient(45deg,#8a817b 0 2px,#b9b0a8 2px 4px)}
+.dcard.b[data-burn]{touch-action:pan-y;user-select:none;-webkit-user-select:none;position:relative;overflow:hidden}
+.dcard.b.drag{transition:none}
+.burnhint{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;font-weight:600;opacity:.75}
+.burnhint b{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateX(5px)}}
+.dcard.ash{color:#6f6660;background:radial-gradient(circle at 20% 30%,rgba(0,0,0,.06) 0 2px,transparent 3px) 0 0/14px 14px,radial-gradient(circle at 70% 60%,rgba(255,255,255,.35) 0 1.5px,transparent 2.5px) 0 0/11px 11px,linear-gradient(160deg,#cfc7bf,#aaa098 60%,#958b83);box-shadow:inset 0 0 0 1px rgba(58,46,43,.12)}
+.dcard.ash h3{color:#5d5550;text-decoration:line-through;text-decoration-color:rgba(58,46,43,.35)}
+.dcard.ash .dk{opacity:.8}
+.li.ash span{color:var(--ink3);text-decoration:line-through}
 .drift{display:flex;flex-direction:column;gap:8px;padding:0 0 24px;flex:none}
 #drift-sub{text-align:left!important;margin:16px 0 0!important}
 .dnow{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;padding:16px;border-radius:20px;background:var(--surf)}
@@ -733,7 +753,6 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
   <div class="gi"><i><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="3.5"/><path d="M14 4v3M14 21v3M4 14h3M21 14h3M6.9 6.9l2.1 2.1M19 19l2.1 2.1M6.9 21.1 9 19M19 9l2.1-2.1"/></svg></i><p style="margin:0"><b>Settings</b><span>On You, tap Edit profile to change your name and see your animals.</span></p></div>
   <button class="btn" id="guide-x">Got it</button>
 </div></div>
-<div class="dsec calwin" id="calwin" role="dialog" aria-label="Calendar"><div class="dsec-h"><button class="back" id="cal-x" aria-label="Close the calendar"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span><b>Calendar</b><small>Tap a day to open it</small></span></div><button class="legend" id="legend" aria-label="What are Mellow and Bummer?"><span><i class="dot m"></i>Mellow</span><span><i class="dot b"></i>Bummer</span><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 8v5M9 5v.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button><div class="months" id="months"><div id="past"></div><div class="todaycard" id="todaycard" hidden></div></div></div>
 <div class="dwin-catch" id="dwin-catch"></div><div class="dwin" id="dwin" role="dialog"></div><div class="dsec" id="dsec" role="dialog"></div>
 <div class="pop-wrap" id="popw"><div class="pop" id="pop" role="dialog"></div></div>
 <div class="menu-catch" id="menu-catch"></div>
