@@ -158,9 +158,11 @@ function seed() {
     if (v.m) posts.push({ id: 'h' + i + 'm', date, time: (8 + (i * 5) % 14) + ':' + pad((i * 17) % 60), kind: 'm', title: v.m[0], cat: v.m[1], body: v.m[2] });
     if (v.b) posts.push({ id: 'h' + i + 'b', date, kind: 'b', title: v.b });
   });
-  return { v: 1, nick: 'You', animal: 'Panda', since: addDays(D.H[0][0], shift), posts, coins: 1, coinDay: null, level: 0, praised: {}, hidden: {}, streakShown: null, checkin: null, banner: true, praiseTotal: 132 };
+  return { v: 1, nick: 'You', animal: 'Panda', since: addDays(D.H[0][0], shift), posts, coins: 3, coinDay: null, level: 0, praised: {}, hidden: {}, streakShown: null, checkin: null, banner: true, praiseTotal: 132 };
 }
-let S = load() || seed(); S.seen = S.seen || {}; save();
+let S = load() || seed(); S.seen = S.seen || {};
+if (!S.coins3) { S.coins = Math.max(S.coins || 0, 3); S.coins3 = true; } // everyone starts with 3 coins
+save();
 
 /* ---------- helpers ---------- */
 const byDate = () => { const m = {}; for (const p of S.posts) (m[p.date] = m[p.date] || []).push(p); return m; };
