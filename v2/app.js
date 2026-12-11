@@ -501,17 +501,43 @@ function openPart(d, sec, from) {
 function closePart() { $('#dsec')?.classList.remove('on'); }
 function closeWin() { closePart(); $('#dwin')?.classList.remove('on'); $('#dwin-catch')?.classList.remove('on'); $$('.entry').forEach(e => e.classList.remove('sel')); }
 $('#dwin-catch').onclick = closeWin;
+// short thoughts about slowing down, one a day; tap for another
+const QUOTES = [
+  'Nothing is late. Some things just arrive slowly.',
+  'You don’t have to fill every quiet moment.',
+  'Walk a little slower today. The view is part of the trip.',
+  'Rest is not a reward. It’s part of the work.',
+  'The kettle boils at its own pace. Let it.',
+  'A slow morning is still a morning well spent.',
+  'You are allowed to do one thing at a time.',
+  'Notice one small thing today. That’s enough.',
+  'Busy is a season, not a personality.',
+  'Breathe out longer than you breathe in.',
+  'Some days the win is simply not rushing.',
+  'Look up. The sky has been there all day.',
+  'Let the message wait. The moment won’t.',
+  'Tumbleweeds go far without ever hurrying.',
+];
+let quoteN = null;
+function showQuote(next) {
+  const k = Math.floor(Date.now() / 864e5); quoteN = next ? (quoteN + 1) % QUOTES.length : k % QUOTES.length;
+  const q = $('#h-quote'); q.classList.add('fade');
+  setTimeout(() => { $('#h-quote-t').textContent = QUOTES[quoteN]; q.classList.remove('fade'); }, next ? 220 : 0);
+}
+$('#h-quote').onclick = () => showQuote(true);
 R.home = () => {
   const t = today(), m = byDate(), dt = parse(t), mon = addDays(t, -((dt.getDay() + 6) % 7));
   const days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i));
-  $('#h-week').innerHTML = days.map((d, i) => { const ps = m[d] || [], a = ps.some(p => p.kind === 'm'), b = ps.some(p => p.kind === 'b'); return `<div><i class="${a && b ? 'mb' : a ? 'm' : b ? 'b' : ''}${d === t ? ' now' : ''}"></i>${'MTWTFSS'[i]}</div>`; }).join('');
+  $('#h-week').innerHTML = days.map(d => { const ps = m[d] || [], a = ps.some(p => p.kind === 'm'), b = ps.some(p => p.kind === 'b'); return `<i class="${a && b ? 'mb' : a ? 'm' : b ? 'b' : ''}${d === t ? ' now' : ''}"></i>`; }).join('');
   $('#h-week-n').textContent = days.filter(d => m[d]).length;
-  const goal = 160, n = S.praiseTotal || 0; $('#h-next-bar').style.width = Math.min(100, n / goal * 100) + '%'; $('#h-next-n').textContent = `${n} / ${goal} Right on`;
+  const goal = 160, n = S.praiseTotal || 0; $('#h-next-bar').style.width = Math.min(100, n / goal * 100) + '%'; $('#h-next-n').textContent = `${n}/${goal}`;
   $('#h-date').textContent = `${WEEK[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]}`;
-  const mine = m[t] || [];
-  $('#h-list').innerHTML = mine.length ? mine.map((p, i) => `<button class="tline" data-i="${i}"><i class="dot ${p.kind}"></i><span>${catChip(p)}${esc(p.title)}</span><small>${esc(p.time || '')}</small></button>`).join('') : '<p class="none">Nothing yet today. No rush.</p>';
+  if (quoteN === null) showQuote();
+  // today's notes sit in one tab, like a day in the calendar; it opens into the same window
+  const mine = m[t] || [], p = mine[mine.length - 1], a = mine.some(x => x.kind === 'm'), b = mine.some(x => x.kind === 'b');
+  $('#h-today').innerHTML = `<button class="entry" data-d="${t}" aria-label="Today’s notes"><small>Today</small><span class="dots"><i class="dot m${a ? ' on' : ''}"></i><i class="dot b${b ? ' on' : ''}"></i></span><strong>${p ? catChip(p) + esc(p.title) : 'Nothing yet. No rush.'}</strong>${mine.length > 1 ? `<em>${mine.length}</em>` : '<span></span>'}</button>`;
 };
-$('#h-list').addEventListener('click', e => { const b = e.target.closest('.tline'); if (b) { go('you', { reset: true }); showDay(today(), +b.dataset.i); } });
+$('#h-today').addEventListener('click', e => { const b = e.target.closest('.entry'); if (b) openWin(b); });
 function renderCal(keep) { // keep: leave the list where the person had scrolled it
   const list = $('#months'), was = list.scrollTop, atNow = list.scrollHeight - list.clientHeight - was < 5;
   const m = byDate(), t = today(), mine = m[t] || [], dt = parse(t);

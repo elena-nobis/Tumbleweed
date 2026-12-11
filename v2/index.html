@@ -250,9 +250,23 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .maker.b .dot{background:var(--bg)}
 .maker b{display:block;margin-bottom:4px;font:400 19px/1.2 "Young Serif",Georgia,serif}
 .maker small{font-size:12px;opacity:.8}
-.maker .go{align-self:flex-end;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:22px}
-.maker.b .go{background:var(--bg);color:var(--ink)}
-.hlist{margin-top:14px;flex:1;min-height:0;overflow-y:auto}
+.maker .go{align-self:flex-end;display:grid;place-items:center;transition:transform .2s}.maker:active .go{transform:translateX(4px)}
+
+#s-home{overflow-y:auto;scrollbar-width:none}#s-home::-webkit-scrollbar{display:none}
+.pmini{display:grid;gap:6px;padding:10px 14px;border-radius:16px;background:var(--sheet);box-shadow:0 2px 0 var(--line);flex:none;margin-top:6px;font-size:12px}
+.pm-row{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:10px}
+.pm-l{font-weight:600;color:var(--ink2)}
+.pm-n{font-weight:600;color:var(--ink2);text-align:right}.pm-n b{color:var(--ink);font-size:14px}
+.pm-days{display:flex;gap:5px}.pm-days i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink3)}
+.pm-days i.m{background:var(--orange);box-shadow:none}.pm-days i.b{background:var(--deep);box-shadow:none}.pm-days i.mb{background:linear-gradient(90deg,var(--orange) 50%,var(--deep) 50%);box-shadow:none}
+.pm-days i.now{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
+.pm-bar{height:5px;border-radius:3px;background:var(--surf);overflow:hidden}.pm-bar u{display:block;height:100%;background:var(--ink);border-radius:3px}
+.quote{display:block;width:100%;text-align:left;margin:16px 0 0;padding:4px 2px 4px 16px;border-left:3px solid var(--clay);flex:none}
+.quote small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
+.quote span{display:block;font:400 19px/1.35 "Young Serif",Georgia,serif;transition:opacity .25s}
+.quote.fade span{opacity:0}
+#h-today{margin-top:14px;flex:none}
+#h-today .entry{margin:0}
 .hlist .none{font-size:13px;color:var(--ink2);text-align:center;margin:14px 0}
 .nav .plus.here{background:var(--ink);color:var(--bg)}
 /* You: a day opens out of the corner of its tab */
@@ -283,19 +297,19 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .pane .empty{font-size:13px;color:var(--ink2)}
 .pdots{display:flex;justify-content:center;gap:6px;margin-top:10px}.pdots i{width:6px;height:6px;border-radius:50%;background:var(--ink3)}.pdots i.on{background:var(--ink)}
 </style>
-<!-- Home: progress, then today and the two ways to post -->
+<!-- Home: a small progress line, a thought for today, then today and the two ways to post -->
 <section class="screen nav-pad" id="s-home">
-  <div class="prog">
-    <div class="prow"><span>This week</span><span><span class="pbig" id="h-week-n">0</span> / 7 days</span></div>
-    <div class="pweek" id="h-week"></div>
-    <div class="pnext"><span id="h-next-ani">Sloth</span><span class="pbar"><u id="h-next-bar"></u></span><span id="h-next-n"></span></div>
+  <div class="pmini">
+    <div class="pm-row"><span class="pm-l">This week</span><span class="pm-days" id="h-week"></span><span class="pm-n"><b id="h-week-n">0</b>/7</span></div>
+    <div class="pm-row"><span class="pm-l" id="h-next-ani">Sloth</span><span class="pm-bar"><u id="h-next-bar"></u></span><span class="pm-n" id="h-next-n"></span></div>
   </div>
+  <button class="quote" id="h-quote" aria-label="Another thought"><small>A thought for today</small><span id="h-quote-t"></span></button>
   <div class="hday"><span class="big display">Today</span><span class="small" id="h-date"></span></div>
   <div class="makers">
-    <button class="maker m" data-go="write"><span class="k"><i class="dot m"></i>Mellow</span><span><b>A good, slow moment</b><small>Write it, others can read it</small></span><span class="go">+</span></button>
-    <button class="maker b" data-go="record"><span class="k"><i class="dot b"></i>Bummer</span><span><b>Get it off your chest</b><small>Say it, only you see it</small></span><span class="go">+</span></button>
+    <button class="maker m" data-go="write"><span class="k"><i class="dot m"></i>Mellow</span><span><b>A good, slow moment</b><small>Write it, others can read it</small></span><span class="go" aria-hidden="true"><svg width="22" height="16" viewBox="0 0 22 16"><path d="M1 8h19M13 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+    <button class="maker b" data-go="record"><span class="k"><i class="dot b"></i>Bummer</span><span><b>Get it off your chest</b><small>Say it, only you see it</small></span><span class="go" aria-hidden="true"><svg width="22" height="16" viewBox="0 0 22 16"><path d="M1 8h19M13 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
   </div>
-  <div class="hlist" id="h-list"></div>
+  <div id="h-today"></div>
 </section>
 
 <style>
@@ -559,15 +573,15 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
 </div>
 <div class="rotate"><div><div class="weed-ic" style="width:80px;height:80px;margin:0 auto 12px;color:var(--ink)"></div><p style="margin:0;font-weight:600;font-size:18px">Turn your phone upright.</p><p class="small" style="margin:4px 0 0">Tumbleweed only rolls one way.</p></div></div>
 
-<script src="stories/friendship.js?v=43"></script>
-<script src="stories/family.js?v=43"></script>
-<script src="stories/arts-and-crafts.js?v=43"></script>
-<script src="stories/nature.js?v=43"></script>
-<script src="stories/love.js?v=43"></script>
-<script src="stories/sanctuary.js?v=43"></script>
-<script src="bummers.js?v=43"></script>
-<script src="data.js?v=43"></script>
-<script src="keyboard.js?v=43"></script>
-<script src="app.js?v=43"></script>
+<script src="stories/friendship.js?v=44"></script>
+<script src="stories/family.js?v=44"></script>
+<script src="stories/arts-and-crafts.js?v=44"></script>
+<script src="stories/nature.js?v=44"></script>
+<script src="stories/love.js?v=44"></script>
+<script src="stories/sanctuary.js?v=44"></script>
+<script src="bummers.js?v=44"></script>
+<script src="data.js?v=44"></script>
+<script src="keyboard.js?v=44"></script>
+<script src="app.js?v=44"></script>
 </body>
 </html>
