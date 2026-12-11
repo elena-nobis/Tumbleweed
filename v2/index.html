@@ -244,6 +244,10 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .hday{display:flex;align-items:baseline;justify-content:space-between;margin:6px 0 12px;flex:none}
 .hday .big{font-size:34px;line-height:1}
 .hd-r{display:flex;align-items:center;gap:10px}
+.htop{align-items:flex-start;margin:10px 0 16px}
+.htop .big{display:block;font-size:clamp(56px,17vw,68px);line-height:.95;letter-spacing:-.01em;animation:trise .5s cubic-bezier(.2,.8,.2,1) both}
+.htop .hdate{display:block;margin-top:6px;font-size:16px;font-weight:600;color:var(--ink2)}
+.htop .guide-btn{margin-top:8px}
 .guide-btn{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1.8px var(--ink);font-weight:700;font-size:16px}
 .guide{position:absolute;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(58,46,43,.3);opacity:0;pointer-events:none;transition:opacity .25s}
 .guide.on{opacity:1;pointer-events:auto}
@@ -348,7 +352,7 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 </style>
 <!-- Home: Today on top, how you're doing, then a slider to pick mellow or bummer -->
 <section class="screen nav-pad" id="s-home">
-  <div class="hday"><span class="big display">Today</span><span class="hd-r"><span class="small" id="h-date"></span><button class="guide-btn" id="guide-btn" aria-label="How Tumbleweed works">?</button></span></div>
+  <div class="hday htop"><span><span class="big display">Today</span><span class="hdate" id="h-date"></span></span><button class="guide-btn" id="guide-btn" aria-label="How Tumbleweed works">?</button></div>
   <div class="htiles">
     <div class="htile" style="--t:var(--surf);--i:0"><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="6" width="19" height="17" rx="3"/><path d="M4.5 11.5h19M10 3.5v5M18 3.5v5"/></svg></span><b><span id="h-week-n">0</span>/7</b><span class="small">days this week</span><span class="pm-days" id="h-week"></span></div>
     <div class="htile" style="--t:#F4CFB0;--i:1"><span class="ti ani" id="h-ani"></span><b id="h-next-ani">Sloth</b><span class="small" id="h-next-n"></span><span class="pm-bar"><u id="h-next-bar"></u></span></div>
@@ -653,15 +657,15 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
 </div>
 <div class="rotate"><div><div class="weed-ic" style="width:80px;height:80px;margin:0 auto 12px;color:var(--ink)"></div><p style="margin:0;font-weight:600;font-size:18px">Turn your phone upright.</p><p class="small" style="margin:4px 0 0">Tumbleweed only rolls one way.</p></div></div>
 
-<script src="stories/friendship.js?v=48"></script>
-<script src="stories/family.js?v=48"></script>
-<script src="stories/arts-and-crafts.js?v=48"></script>
-<script src="stories/nature.js?v=48"></script>
-<script src="stories/love.js?v=48"></script>
-<script src="stories/sanctuary.js?v=48"></script>
-<script src="bummers.js?v=48"></script>
-<script src="data.js?v=48"></script>
-<script src="keyboard.js?v=48"></script>
-<script src="app.js?v=48"></script>
+<script src="stories/friendship.js?v=49"></script>
+<script src="stories/family.js?v=49"></script>
+<script src="stories/arts-and-crafts.js?v=49"></script>
+<script src="stories/nature.js?v=49"></script>
+<script src="stories/love.js?v=49"></script>
+<script src="stories/sanctuary.js?v=49"></script>
+<script src="bummers.js?v=49"></script>
+<script src="data.js?v=49"></script>
+<script src="keyboard.js?v=49"></script>
+<script src="app.js?v=49"></script>
 </body>
 </html>
