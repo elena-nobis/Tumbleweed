@@ -527,12 +527,12 @@ const feedFor = cat => D.FEED.filter(p => p.cat === cat);
 // three random stories you haven't been shown yet; kept for the rest of the day
 function draw(cat, ref) {
   const all = feedFor(cat), coin = all.slice(3, 6), pool = all.filter(p => !coin.includes(p));
-  const key = cat + '|' + ref.used;
+  const n = ref.used[cat] || 0, key = cat + '|' + n;
   ref.sets = ref.sets || {};
   if (!ref.sets[key]) {
     S.shown = S.shown || {};
     let seen = S.shown[cat] || [], ids;
-    if (!seen.length && !ref.used) ids = pool.slice(0, 3).map(p => p.id); // very first visit
+    if (!seen.length && !n) ids = pool.slice(0, 3).map(p => p.id); // very first visit
     else {
       let left = pool.filter(p => !seen.includes(p.id) && !S.hidden[p.id]);
       if (left.length < 3) { const today3 = Object.entries(ref.sets).filter(([k]) => k.startsWith(cat + '|')).flatMap(([, v]) => v); seen = today3; left = pool.filter(p => !seen.includes(p.id) && !S.hidden[p.id]); } // all read: start the pile again
@@ -542,21 +542,18 @@ function draw(cat, ref) {
   }
   return ref.sets[key].map(id => all.find(p => p.id === id)).filter(Boolean);
 }
-// two refreshes a day, then that's it until tomorrow
+// two refreshes a day for each category; after that the stories simply stay
 const MAX_REFRESH = 2;
-function refreshes() { if (!S.ref || S.ref.day !== today()) S.ref = { day: today(), used: 0, done: false }; return S.ref; }
+function refreshes() { if (!S.ref || S.ref.day !== today() || typeof S.ref.used !== 'object') S.ref = { day: today(), used: {} }; return S.ref; }
 if (location.search.includes('reset')) { delete S.ref; save(); } // for testing: .../v2/?reset
 const REFRESH_IC = '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.7-4M12.2 1v3.4H8.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 R.list = () => {
   $('#list-h').textContent = listCat;
   const ref = refreshes(), base = feedFor(listCat);
-  if (ref.done) {
-    $('#list').innerHTML = `<div class="empty"><div style="width:84px;height:84px;margin:0 auto 14px">${animal('Snail')}</div><h3 style="margin:0 0 6px;font-size:22px">That’s all for today.</h3><p class="small" style="margin:0 auto 18px;max-width:280px">New mellows tomorrow. Take it easy.</p><button class="btn small-btn" data-back>Back</button></div>`;
-    return;
-  }
   const fresh = draw(listCat, ref);
   const vis = [...fresh, ...(isOpen() ? base.slice(3, 6) : [])].filter(p => !S.hidden[p.id]), locked = isOpen() ? [] : base.slice(3, 6);
-  const again = `<button class="btn small-btn" id="refresh">${REFRESH_IC}Refresh · ${MAX_REFRESH - ref.used} left</button>`;
+  const left = MAX_REFRESH - (ref.used[listCat] || 0);
+  const again = left > 0 ? `<button class="btn small-btn" id="refresh">${REFRESH_IC}Refresh · ${left} left</button>` : '<p class="small" style="text-align:center;margin:18px 0">No more refreshes here today. New ones tomorrow.</p>';
   if (!vis.length && !locked.length) {
     $('#list').innerHTML = `<div class="empty"><div style="width:84px;height:84px;margin:0 auto 14px">${animal('Snail')}</div><h3 style="margin:0 0 6px;font-size:22px">Nothing here.</h3><p class="small" style="margin:0 auto;max-width:280px">Nothing to catch up on. Take it easy.</p></div>` + again;
     bindRefresh();
@@ -571,9 +568,9 @@ R.list = () => {
   };
 };
 function bindRefresh() {
-  $('#refresh').onclick = () => {
+  if ($('#refresh')) $('#refresh').onclick = () => {
     const ref = refreshes();
-    if (ref.used < MAX_REFRESH) ref.used++; else ref.done = true;
+    if ((ref.used[listCat] || 0) < MAX_REFRESH) ref.used[listCat] = (ref.used[listCat] || 0) + 1;
     save(); R.list(); $('#list').scrollTop = 0;
     $('#list').animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'ease-out' });
   };
