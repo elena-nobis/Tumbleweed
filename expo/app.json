@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "Tumbleweed",
+    "slug": "tumbleweed",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F4EBD3",
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Tumbleweed uses the microphone so you can say a bummer out loud. The audio is never saved."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#F4EBD3",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "permissions": ["android.permission.RECORD_AUDIO", "android.permission.MODIFY_AUDIO_SETTINGS"]
+    },
+    "plugins": [
+      ["expo-audio", { "microphonePermission": "Tumbleweed uses the microphone so you can say a bummer out loud. The audio is never saved." }]
+    ]
+  }
+}
