@@ -771,7 +771,7 @@ R.drift = () => {
     <h4 class="dpath-h">Your path</h4>`;
   $('#p-saved-n').textContent = `${Object.keys(S.kept || {}).length + Object.keys(byDate()).filter(d => d <= today()).flatMap(d => dayStats(d).saved).length} mellows you kept`;
   // how the app works lives here too: the two kinds, then the same notes as the guide
-  $('#p-info').innerHTML = `<div class="gi"><i><span class="twodots"><i class="dot m on"></i><i class="dot b on"></i></span></i><p style="margin:0"><b>Mellow and Bummer</b><span>A mellow is a good, slow moment: you write it and others can read it. A bummer is something to get off your chest: you say it and only you see it. The audio is never saved, only a short summary.</span></p></div>` + [...document.querySelectorAll('#guide .gi')].map(g => g.outerHTML).join('');
+  $('#p-info').innerHTML = `<div class="gi"><i></i><p style="margin:0"><b>Mellow and Bummer</b><span>A mellow is a good, slow moment: you write it and others can read it. A bummer is something to get off your chest: you say it and only you see it. The audio is never saved, only a short summary.</span></p></div>` + [...document.querySelectorAll('#guide .gi')].map(g => g.outerHTML).join('');
   // the whole path: done ones are grey and quiet, yours is lit, the next ones wait
   $('#drift').innerHTML = D.DRIFT.map(([a, at, txt], k) => {
     const st = k < i ? 'done' : k === i ? 'now' : k === i + 1 ? 'next' : 'later';
