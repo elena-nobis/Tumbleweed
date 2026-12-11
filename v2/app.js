@@ -523,11 +523,10 @@ function progressLines() {
 }
 let quoteN = null;
 function showQuote(next) {
-  const L = progressLines(); quoteN = next ? (quoteN + 1) % L.length : 0;
+  const L = progressLines(), dn = Math.floor(parse(today()).getTime() / 864e5); quoteN = dn % L.length; // one line a day: it changes the next time you open the app on a new day
   const q = $('#h-quote'); q.classList.add('fade');
   setTimeout(() => { $('#h-quote-t').textContent = L[quoteN]; q.classList.remove('fade'); }, next ? 220 : 0);
 }
-$('#h-quote').onclick = () => showQuote(true);
 R.home = () => {
   const t = today(), m = byDate(), dt = parse(t), mon = addDays(t, -((dt.getDay() + 6) % 7));
   const days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i));
