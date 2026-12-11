@@ -452,7 +452,7 @@ let bursting = false;
 function burst() {
   const sh = $('#dsheet-in'), p = (byDate()[openDay] || [])[openIdx]; if (!p || p.kind !== 'b' || bursting) return;
   bursting = true; sh.classList.add('lift');
-  // the card crumbles into dust from right to left and the wind takes it
+  // the card crumbles into dust from top to bottom and the wind takes it
   const done = () => {
     bursting = false; sh.classList.remove('lift'); sh.style.maskImage = sh.style.webkitMaskImage = ''; sh.style.opacity = '';
     const at = S.posts.indexOf(p); if (at < 0) return;
@@ -477,15 +477,17 @@ function dust(sh, done) {
   const px = g.getImageData(0, 0, W, H).data, SWEEP = 900, LIFE = 900, step = 4, bits = [];
   for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) {
     const i = (y * W + x) * 4; if (px[i + 3] < 40) continue;
-    bits.push({ x, y, c: `rgb(${px[i]},${px[i + 1]},${px[i + 2]})`, t: (1 - x / W) * SWEEP + Math.random() * 220, vx: 30 + Math.random() * 130, vy: -20 - Math.random() * 110, w: Math.random() * 6.28, s: 2 + Math.random() * 2.5 });
+    bits.push({ x, y, c: `rgb(${px[i]},${px[i + 1]},${px[i + 2]})`, t: (y / H) * SWEEP + Math.random() * 220, vx: 30 + Math.random() * 130, vy: -20 - Math.random() * 110, w: Math.random() * 6.28, s: 2 + Math.random() * 2.5 });
   }
   const cv = document.createElement('canvas'), dpr = Math.min(2, devicePixelRatio || 1); cv.width = app.width * dpr; cv.height = app.height * dpr;
   cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:39;pointer-events:none'; $('#app').appendChild(cv);
   const c = cv.getContext('2d'); c.scale(dpr, dpr);
   const ox = box.left - app.left, oy = box.top - app.top, t0 = performance.now();
   const frame = now => {
-    const t = now - t0, edge = 100 - t / SWEEP * 100; // the part of the card that is still whole
-    const m = edge > -12 ? `linear-gradient(90deg,#000 ${edge - 8}%,transparent ${edge + 6}%)` : 'linear-gradient(transparent,transparent)';
+    const t = now - t0, edge = t / SWEEP * 100; // the part of the card that is still whole
+    // mask positions are in pixels of the visible card (it may reach below the screen)
+    const at = edge / 100 * H;
+    const m = edge < 112 ? `linear-gradient(180deg,transparent ${at - 30}px,#000 ${at + 40}px)` : 'linear-gradient(transparent,transparent)';
     sh.style.maskImage = sh.style.webkitMaskImage = m;
     c.clearRect(0, 0, app.width, app.height);
     for (const b of bits) {
