@@ -499,28 +499,32 @@ function openPart(d, sec, from) {
 function closePart() { $('#dsec')?.classList.remove('on'); }
 function closeWin() { closePart(); $('#dwin')?.classList.remove('on'); $('#dwin-catch')?.classList.remove('on'); $$('.entry').forEach(e => e.classList.remove('sel')); }
 $('#dwin-catch').onclick = closeWin;
-// short thoughts about slowing down, one a day; tap for another
-const QUOTES = [
-  'Nothing is late. Some things just arrive slowly.',
-  'You don’t have to fill every quiet moment.',
-  'Walk a little slower today. The view is part of the trip.',
-  'Rest is not a reward. It’s part of the work.',
-  'The kettle boils at its own pace. Let it.',
-  'A slow morning is still a morning well spent.',
-  'You are allowed to do one thing at a time.',
-  'Notice one small thing today. That’s enough.',
-  'Busy is a season, not a personality.',
-  'Breathe out longer than you breathe in.',
-  'Some days the win is simply not rushing.',
-  'Look up. The sky has been there all day.',
-  'Let the message wait. The moment won’t.',
-  'Tumbleweeds go far without ever hurrying.',
-];
+// how you're doing so far: a few lines worked out from your own posts; one shows, tap for the next
+function progressLines() {
+  const t = today(), mon = t.slice(0, 7), dt = parse(t), prev = new Date(dt.getFullYear(), dt.getMonth() - 1, 1);
+  const pmon = prev.getFullYear() + '-' + String(prev.getMonth() + 1).padStart(2, '0'), monthName = MONTHS[dt.getMonth()];
+  const inMon = S.posts.filter(p => p.date.startsWith(mon)), inPrev = S.posts.filter(p => p.date.startsWith(pmon));
+  const m = inMon.filter(p => p.kind === 'm').length, b = inMon.filter(p => p.kind === 'b').length, days = new Set(inMon.map(p => p.date)).size;
+  const cats = {}; inMon.filter(p => p.kind === 'm').forEach(p => cats[p.cat] = (cats[p.cat] || 0) + 1);
+  const fav = Object.entries(cats).sort((x, y) => y[1] - x[1])[0];
+  const allM = S.posts.filter(p => p.kind === 'm').length, n = rolling(), praise = S.praiseTotal || 0;
+  const L = [];
+  if (inMon.length) L.push(`So far in ${monthName} you’ve posted ${inMon.length} time${inMon.length > 1 ? 's' : ''}: ${m} mellow${m === 1 ? '' : 's'} and ${b} bummer${b === 1 ? '' : 's'}. Nice going.`);
+  else L.push(`${monthName} is still a blank page. One small moment is enough to start.`);
+  if (days) L.push(`You showed up on ${days} day${days > 1 ? 's' : ''} this month. That’s ${days} moment${days > 1 ? 's' : ''} you stopped to notice.`);
+  if (inPrev.length && inMon.length) L.push(inMon.length >= inPrev.length ? `You’ve already matched last month’s ${inPrev.length} posts. Congrats.` : `Last month you posted ${inPrev.length} times. You’re at ${inMon.length}, no rush.`);
+  if (fav) L.push(`${fav[0]} is your favourite this month, with ${fav[1]} mellow${fav[1] > 1 ? 's' : ''}.`);
+  if (b) L.push(`You let out ${b} bummer${b > 1 ? 's' : ''} this month instead of carrying ${b > 1 ? 'them' : 'it'} around. Good for you.`);
+  L.push(n ? `You’ve been rolling for ${n} day${n > 1 ? 's' : ''} in a row. Keep it easy.` : 'Not rolling right now. Today is a fine day to start again.');
+  L.push(`${allM} mellows written since you started. That’s a lot of slow moments.`);
+  if (praise < 160) L.push(`${praise} Right on so far. ${160 - praise} more and the Sloth is yours.`);
+  return L;
+}
 let quoteN = null;
 function showQuote(next) {
-  const k = Math.floor(Date.now() / 864e5); quoteN = next ? (quoteN + 1) % QUOTES.length : k % QUOTES.length;
+  const L = progressLines(); quoteN = next ? (quoteN + 1) % L.length : 0;
   const q = $('#h-quote'); q.classList.add('fade');
-  setTimeout(() => { $('#h-quote-t').textContent = QUOTES[quoteN]; q.classList.remove('fade'); }, next ? 220 : 0);
+  setTimeout(() => { $('#h-quote-t').textContent = L[quoteN]; q.classList.remove('fade'); }, next ? 220 : 0);
 }
 $('#h-quote').onclick = () => showQuote(true);
 R.home = () => {
@@ -530,7 +534,7 @@ R.home = () => {
   $('#h-week-n').textContent = days.filter(d => m[d]).length;
   const goal = 160, n = S.praiseTotal || 0; $('#h-next-bar').style.width = Math.min(100, n / goal * 100) + '%'; $('#h-next-n').textContent = `${n}/${goal}`;
   $('#h-date').textContent = `${WEEK[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]}`;
-  if (quoteN === null) showQuote();
+  showQuote(); // fresh numbers every time you come back
   // today's notes sit in one tab, like a day in the calendar; it opens into the same window
   const mine = m[t] || [], p = mine[mine.length - 1], a = mine.some(x => x.kind === 'm'), b = mine.some(x => x.kind === 'b');
   $('#h-today').innerHTML = `<button class="entry" data-d="${t}" aria-label="Today’s notes"><small>Today</small><span class="dots"><i class="dot m${a ? ' on' : ''}"></i><i class="dot b${b ? ' on' : ''}"></i></span><strong>${p ? catChip(p) + esc(p.title) : 'Nothing yet. No rush.'}</strong>${mine.length > 1 ? `<em>${mine.length}</em>` : '<span></span>'}</button>`;
