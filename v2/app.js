@@ -339,7 +339,15 @@ function startSpeech() {
     sr.start();
   } catch (e) { sr = null; }
 }
-function stopSpeech() { const s = sr; sr = null; try { s?.stop(); } catch (e) {} }
+// prototype: the recording doesn't really listen for words. It plays one of the made-up bummers in bummers.js:
+// its keywords pop up one by one while you talk, and its summary is what gets saved.
+let demo = null, demoT = [];
+function startDemo() {
+  const all = window.TW_BUMMERS.DEMOS; demo = all[Math.floor(Math.random() * all.length)];
+  demo.keywords.forEach((w, i) => demoT.push(setTimeout(() => { if (recTimer) popWord(w, i < 2); }, 900 + i * (1000 + Math.random() * 600))));
+}
+function stopDemo() { demoT.forEach(clearTimeout); demoT = []; }
+function stopSpeech() { stopDemo(); const s = sr; sr = null; try { s?.stop(); } catch (e) {} }
 const topWords = n => Object.entries(kwCount).sort((a, b) => b[1] - a[1] || b[0].length - a[0].length).slice(0, n).map(x => x[0]);
 // a short summary made from what you said: the sentences that carry the most of your keywords, in the order you said them
 function summarize() {
@@ -363,12 +371,10 @@ function recUI(on) {
 }
 const bLabel = () => { $('#b-go').textContent = $('#b-title').value.trim() ? 'Post' : 'Post without a title'; };
 $('#b-title').addEventListener('input', bLabel);
-R.record = isBack => { stopRec(true); clearWords(); recorded = false; untint(); $('#b-title').value = ''; bLabel(); recUI(false); };
+R.record = isBack => { stopRec(true); clearWords(); demo = null; recorded = false; untint(); $('#b-title').value = ''; bLabel(); recUI(false); };
 async function startRec() {
   rec = null; clearWords();
-  // phones give the microphone to one listener at a time: when the browser can turn speech into words, it gets the microphone
-  if (window.SpeechRecognition || window.webkitSpeechRecognition) amp(.65);
-  else try {
+  try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     rec = new MediaRecorder(stream);
     rec.onstop = () => stream.getTracks().forEach(t => t.stop()); // the audio rolls away: never stored
@@ -387,7 +393,7 @@ async function startRec() {
   over($('#rec-btn'), mix('backgroundColor'));
   over($('#waves'), mix('color'));
   over($('#rec'), mix('color'));
-  recTimer = setTimeout(() => stopRec(), MAX_MS); recUI(true); startSpeech();
+  recTimer = setTimeout(() => stopRec(), MAX_MS); recUI(true); startDemo();
 }
 function stopRec(silent) {
   const was = !!recTimer; clearTimeout(recTimer); recTimer = null;
@@ -399,7 +405,7 @@ function stopRec(silent) {
 $('#rec-btn').onclick = () => { if (recTimer) stopRec(); else startRec(); };
 $('#b-go').onclick = () => {
   // the browser may hand over the last words a moment after you stop
-  setTimeout(() => { const sum = summarize(); post({ kind: 'b', title: $('#b-title').value.trim() || 'Untitled bummer', ...(sum ? { summary: sum.text, keywords: sum.keywords } : {}) }); clearWords(); }, 300);
+  setTimeout(() => { const sum = demo ? { text: demo.summary, keywords: demo.keywords.slice(0, 6) } : summarize(); demo = null; post({ kind: 'b', title: $('#b-title').value.trim() || 'Untitled bummer', ...(sum ? { summary: sum.text, keywords: sum.keywords } : {}) }); clearWords(); }, 300);
 };
 
 // save, then the tumbleweed the first time each day
@@ -491,7 +497,9 @@ function another() {
 // a bummer shows only its title; slid open, it asks what to do with it
 function decide(d, p) {
   const ago = diffDays(today(), d);
-  const sum = p && p.summary ? `<div class="bsum"><h5>What you said</h5><p>${esc(p.summary)}</p>${p.keywords?.length ? `<div class="tags">${p.keywords.map(k => `<span>${esc(k)}</span>`).join('')}</div>` : ''}</div>` : '';
+  const old = p && !p.summary && window.TW_BUMMERS?.SUMS[p.title]; // the bummers already in your history have a made-up summary too
+  const text = p?.summary || old?.[0], keys = p?.summary ? p.keywords : old?.[1];
+  const sum = text ? `<div class="bsum"><h5>What you said</h5><p>${esc(text)}</p>${keys?.length ? `<div class="tags">${keys.map(k => `<span>${esc(k)}</span>`).join('')}</div>` : ''}</div>` : '';
   return sum + `<div class="memory"><div class="face">${animal(S.animal)}</div><h4>Still carrying this one?</h4>
     <p class="facts">${ago === 0 ? 'Posted today' : ago === 1 ? 'Yesterday' : ago + ' days ago'} · only you can see it</p>
     <div class="pick"><button data-let="go">Let it go</button><button data-let="keep">Keep it</button></div></div>`;
