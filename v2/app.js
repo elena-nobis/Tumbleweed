@@ -187,7 +187,7 @@ const GOLD = '<svg class="gold" viewBox="0 0 32 32" aria-hidden="true"><circle c
 
 /* ---------- router ---------- */
 let stack = [], cur = null;
-const NAV = { home: 'home', checkin: 'you', category: 'you', record: 'you', you: 'you', drift: 'you', mine: 'you', mellows: 'mellows', list: 'mellows', post: 'mellows', sent: 'mellows' };
+const NAV = { day: 'you', home: 'home', checkin: 'you', category: 'you', record: 'you', you: 'you', drift: 'you', mine: 'you', mellows: 'mellows', list: 'mellows', post: 'mellows', sent: 'mellows' };
 function go(name, o = {}) {
   if (o.reset) stack = []; else if (cur && cur !== name && !o.replace) stack.push(cur);
   show(name, false, o);
@@ -200,7 +200,7 @@ function show(name, isBack, o = {}) {
   cur = name;
   const tab = NAV[name];
   $('#nav').classList.toggle('on', !!tab);
-  $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab && (name === 'home' || name === 'you' || name === 'mellows' || name === 'list' || name === 'post' || name === 'mine' || name === 'drift' || name === 'sent')));
+  $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab && (name === 'day' || name === 'home' || name === 'you' || name === 'mellows' || name === 'list' || name === 'post' || name === 'mine' || name === 'drift' || name === 'sent')));
   $('#plus').classList.toggle('here', tab === 'home'); closeWin();
   if (R[name]) R[name](isBack, o);
 }
@@ -455,9 +455,9 @@ function dayStats(d) {
 }
 function openWin(btn) {
   const d = btn.dataset.d, ps = byDate()[d] || [], st = dayStats(d), w = $('#dwin');
-  const pane = (t, body) => `<div class="pane"><h5>${t}</h5>${body}</div>`;
+  let k = 0; const pane = (t, body) => `<div class="pane" role="button" tabindex="0" data-sec="${k++}"><h5>${t} <span class="more">Open ›</span></h5>${body}</div>`;
   w.innerHTML = `<button class="x" aria-label="Close">×</button><h3>${esc(longDay(d))}</h3><p class="sub">Swipe for more</p><div class="panes">` +
-    pane('Your day', ps.map((p, i) => `<button class="li" data-open="${i}"><i class="dot ${p.kind}"></i><span>${esc(p.title)}</span><small>${p.kind === 'm' ? esc(p.cat) : 'Only you'}</small></button>`).join('')) +
+    pane('Your day', ps.map((p, i) => `<div class="li"><i class="dot ${p.kind}"></i><span>${esc(p.title)}</span><small>${p.kind === 'm' ? esc(p.cat) : 'Only you'}</small></div>`).join('')) +
     pane('You read', st.read.map(p => `<div class="li"><i class="dot${st.liked.includes(p) ? ' full' : ''}"></i><span>${esc(p.title)}</span><small>${esc(p.cat)}</small></div>`).join('') + '<p class="small" style="margin:8px 0 0">Full dot: you said Right on</p>') +
     pane('Saved', st.saved.length ? st.saved.map(p => `<div class="li">${MARK}<span>${esc(p.title)}</span></div>`).join('') : '<p class="empty">Nothing saved this day.</p>') +
     pane('In numbers', `<div class="nums"><div><b>${st.read.length}</b><span>mellows read</span></div><div><b>${st.liked.length}</b><span>Right on given</span></div><div><b>${st.got}</b><span>Right on on yours</span></div><div><b>${st.minutes}′</b><span>slow reading</span></div></div>`) +
@@ -470,8 +470,28 @@ function openWin(btn) {
   const panes = w.querySelector('.panes');
   panes.onscroll = () => { const i = Math.round(panes.scrollLeft / (panes.firstElementChild.offsetWidth + 10)); w.querySelectorAll('.pdots i').forEach((x, k) => x.classList.toggle('on', k === i)); };
   w.querySelector('.x').onclick = closeWin;
-  w.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { closeWin(); showDay(d, +b.dataset.open); });
+  // each panel opens the whole day on its own page, at that panel's part
+  w.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => go('day', { d, sec: +b.dataset.sec }));
 }
+// the whole day: everything you posted, read and saved, in full
+let dayOpen = null;
+R.day = (isBack, o) => {
+  if (o && o.d) dayOpen = o; const d = dayOpen?.d; if (!d) return;
+  const ps = byDate()[d] || [], st = dayStats(d);
+  const sum = p => p.summary ? [p.summary, p.keywords] : window.TW_BUMMERS?.SUMS[p.title] || null;
+  const mine = p => p.kind === 'm'
+    ? `<article class="dcard m"><div class="dk"><i class="dot m"></i>Mellow · ${catChip(p)}${esc(p.cat)}${p.time ? ' · ' + esc(p.time) : ''}</div><h3>${esc(p.title)}</h3><p>${esc(p.body || '')}</p></article>`
+    : (() => { const s2 = sum(p); return `<article class="dcard b"><div class="dk"><i class="dot b"></i>Bummer · only you${p.time ? ' · ' + esc(p.time) : ''}</div><h3>${esc(p.title)}</h3>${s2 ? `<p>${esc(s2[0])}</p>${s2[1]?.length ? `<div class="tags">${s2[1].map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}` : '<p>No summary for this one.</p>'}</article>`; })();
+  const theirs = (p, extra) => `<article class="dcard r"><div class="dk"><span class="av">${animal(p.animal, st.liked.includes(p))}</span>${esc(p.cat)}${st.liked.includes(p) ? ' · <b>Right on</b>' : ''}${extra || ''}</div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></article>`;
+  $('#day-h').textContent = longDay(d);
+  $('#day-body').innerHTML =
+    `<section data-part="0"><h4>Your day</h4>${ps.length ? ps.map(mine).join('') : '<p class="small">Nothing posted this day.</p>'}</section>` +
+    `<section data-part="1"><h4>You read · ${st.read.length}</h4>${st.read.map(p => theirs(p)).join('')}</section>` +
+    `<section data-part="2"><h4>Saved · ${st.saved.length}</h4>${st.saved.length ? st.saved.map(p => theirs(p, ' · ' + MARK)).join('') : '<p class="small">Nothing saved this day.</p>'}</section>` +
+    `<section data-part="3"><h4>In numbers</h4><div class="dnums"><div><b>${st.read.length}</b><span>mellows read</span></div><div><b>${st.liked.length}</b><span>Right on given</span></div><div><b>${st.got}</b><span>Right on on yours</span></div><div><b>${st.minutes}′</b><span>slow reading</span></div></div></section>`;
+  const sc = $('#day-body'); sc.scrollTop = 0;
+  if (!isBack && dayOpen.sec) requestAnimationFrame(() => { const el = sc.querySelector(`[data-part="${dayOpen.sec}"]`); if (el) sc.scrollTop = el.offsetTop - sc.offsetTop - 4; });
+};
 function closeWin() { $('#dwin')?.classList.remove('on'); $('#dwin-catch')?.classList.remove('on'); $$('.entry').forEach(e => e.classList.remove('sel')); }
 $('#dwin-catch').onclick = closeWin;
 R.home = () => {
