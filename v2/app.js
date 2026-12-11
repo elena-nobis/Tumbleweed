@@ -211,7 +211,8 @@ document.addEventListener('click', e => {
 
 // the keyboard shows up only while a field is being typed in
 const typing = on => { $('#kbdock').classList.toggle('on', on); $('#app').classList.toggle('typing', on); if (on) $('#app').style.setProperty('--kbh', $('#kbdock').offsetHeight + 'px'); };
-document.addEventListener('focusin', e => { if (e.target.matches('[data-kb]')) { typing(true); setTimeout(() => TWKeyboard.refresh(), 0); } });
+const settle = f => { window.scrollTo(0, 0); $('#app').scrollTop = 0; const s = f.closest('.screen'); if (s && s.id === 's-drift') s.scrollTop = 0; };
+document.addEventListener('focusin', e => { if (e.target.matches('[data-kb]')) { typing(true); setTimeout(() => { TWKeyboard.refresh(); settle(e.target); }, 0); } });
 document.addEventListener('focusout', e => { if (e.target.matches('[data-kb]')) setTimeout(() => { if (!document.activeElement?.matches('[data-kb]')) typing(false); }, 0); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input[data-kb]')) e.target.blur(); });
 

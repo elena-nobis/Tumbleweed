@@ -71,8 +71,14 @@ window.TWKeyboard = (() => {
     return layout === 'abc' && shift && k.length === 1 ? k.toUpperCase() : k;
   }
   const ARIA = { '⇧': 'Shift', '⌫': 'Delete', space: 'Space', return: 'Return', '123': 'Numbers', '#+=': 'Symbols', ABC: 'Letters' };
+  let drawn = null;
   function render() {
     if (!el) return;
+    if (drawn === layout) { // same keys: only update what they show
+      el.querySelectorAll('.kb-key').forEach(b => { const k = b.dataset.k, h = label(k); if (b._h !== h) { b.innerHTML = h; b._h = h; } if (k === '⇧') b.classList.toggle('kb-on', !!(shift || caps)); });
+      return;
+    }
+    drawn = layout;
     el.innerHTML = LAYOUTS[layout].map((row, r) => `<div class="kb-row kb-r${r}${layout !== 'abc' && r === 2 ? ' kb-wide' : ''}">${row.map(k => {
       const fn = ['⇧', '⌫', '123', '#+=', 'ABC', 'return'].includes(k);
       const cls = 'kb-key' + (fn ? ' kb-fn' : '') + (k === 'space' ? ' kb-space' : '') + (k === 'return' ? ' kb-ret' : '') + (k === '⇧' && (shift || caps) ? ' kb-on' : '');
@@ -82,9 +88,17 @@ window.TWKeyboard = (() => {
   function mount(container) {
     el = document.createElement('div'); el.className = 'kb'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'Keyboard');
     container.appendChild(el); render();
+    // iPhone drops the field's focus unless the touch itself is cancelled
+    ['touchstart', 'touchend', 'mousedown'].forEach(t => el.addEventListener(t, e => e.preventDefault(), { passive: false }));
+    const nearest = e => { // a tap in the gap between keys goes to the closest one
+      let best = null, min = 14;
+      el.querySelectorAll('.kb-key').forEach(b => { const r = b.getBoundingClientRect(), d = Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom)); if (d < min) { min = d; best = b; } });
+      return best;
+    };
     el.addEventListener('pointerdown', e => {
-      const b = e.target.closest('.kb-key'); if (!b) return;
       e.preventDefault(); // keep the caret in the field
+      const b = e.target.closest('.kb-key') || nearest(e); if (!b) return;
+      up();
       const k = b.dataset.k;
       b.classList.add('kb-down');
       if (k.length === 1 && k !== '⌫' && k !== '⇧') { b.dataset.pop = label(k); }
