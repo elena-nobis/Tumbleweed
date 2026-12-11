@@ -452,18 +452,50 @@ let bursting = false;
 function burst() {
   const sh = $('#dsheet-in'), p = (byDate()[openDay] || [])[openIdx]; if (!p || p.kind !== 'b' || bursting) return;
   bursting = true; sh.classList.add('lift');
-  // the card keeps going up from where the finger left it and melts into the feed
-  const from = sh.style.transform || 'translateY(0px)', dim = sh.style.opacity || 1, T = 750;
-  const gone = matchMedia('(prefers-reduced-motion: reduce)').matches ? from : `translateY(${-Math.max(260, sh.offsetHeight * 1.4)}px) scale(1.08)`;
-  const a = sh.animate([{ transform: from, opacity: dim, filter: 'blur(0px)' }, { transform: gone, opacity: 0, filter: 'blur(12px)' }], { duration: T, easing: 'cubic-bezier(.25,.6,.35,1)', fill: 'forwards' });
-  setTimeout(() => {
-    bursting = false; a.cancel(); sh.style.opacity = ''; sh.style.transform = ''; sh.classList.remove('lift'); sh.getAnimations({ subtree: true }).forEach(x => x.cancel());
+  // the card crumbles into dust from right to left and the wind takes it
+  const done = () => {
+    bursting = false; sh.classList.remove('lift'); sh.style.maskImage = sh.style.webkitMaskImage = ''; sh.style.opacity = '';
     const at = S.posts.indexOf(p); if (at < 0) return;
     S.posts.splice(at, 1); save(); closeDay(); renderCal(true);
     toast('Gone.'); const u = document.createElement('button'); u.textContent = 'Undo';
     u.onclick = () => { S.posts.splice(at, 0, p); save(); renderCal(true); $('#toast').classList.remove('on'); };
     $('#toast').appendChild(u);
-  }, T + 40);
+  };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) sh.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }).onfinish = done;
+  else dust(sh, done);
+}
+function dust(sh, done) {
+  const app = $('#app').getBoundingClientRect(), box = sh.getBoundingClientRect(), W = Math.round(box.width), H = Math.round(Math.min(box.height, app.bottom - box.top));
+  // a rough picture of the card, only to give every grain the colour of the spot it comes from
+  const pic = document.createElement('canvas'); pic.width = W; pic.height = H; const g = pic.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = getComputedStyle(sh).backgroundColor; g.fillRect(0, 0, W, H);
+  sh.querySelectorAll('.memory, .memory button, .chip, .face svg').forEach(el => { const r = el.getBoundingClientRect(), c = getComputedStyle(el).backgroundColor;
+    g.fillStyle = el.matches('svg') || el.matches('button') ? '#3A2E2B' : c; if (el.matches('button')) { g.strokeStyle = g.fillStyle; g.lineWidth = 2; g.strokeRect(r.left - box.left, r.top - box.top, r.width, r.height); } else if (el.matches('svg')) { g.beginPath(); g.arc(r.left - box.left + r.width / 2, r.top - box.top + r.height / 2, r.width * .4, 0, 7); g.fill(); } else g.fillRect(r.left - box.left, r.top - box.top, r.width, r.height); });
+  sh.querySelectorAll('h3, h4, .facts, .memory button, .drow span').forEach(el => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    g.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; g.fillStyle = cs.color; g.textBaseline = 'middle'; const mid = el.matches('h4, .facts, button'); g.textAlign = mid ? 'center' : 'left';
+    g.fillText(el.textContent.trim(), r.left - box.left + (mid ? r.width / 2 : 0), r.top - box.top + r.height / 2); });
+  const px = g.getImageData(0, 0, W, H).data, SWEEP = 900, LIFE = 900, step = 4, bits = [];
+  for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) {
+    const i = (y * W + x) * 4; if (px[i + 3] < 40) continue;
+    bits.push({ x, y, c: `rgb(${px[i]},${px[i + 1]},${px[i + 2]})`, t: (1 - x / W) * SWEEP + Math.random() * 220, vx: 30 + Math.random() * 130, vy: -20 - Math.random() * 110, w: Math.random() * 6.28, s: 2 + Math.random() * 2.5 });
+  }
+  const cv = document.createElement('canvas'), dpr = Math.min(2, devicePixelRatio || 1); cv.width = app.width * dpr; cv.height = app.height * dpr;
+  cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:39;pointer-events:none'; $('#app').appendChild(cv);
+  const c = cv.getContext('2d'); c.scale(dpr, dpr);
+  const ox = box.left - app.left, oy = box.top - app.top, t0 = performance.now();
+  const frame = now => {
+    const t = now - t0, edge = 100 - t / SWEEP * 100; // the part of the card that is still whole
+    const m = edge > -12 ? `linear-gradient(90deg,#000 ${edge - 8}%,transparent ${edge + 6}%)` : 'linear-gradient(transparent,transparent)';
+    sh.style.maskImage = sh.style.webkitMaskImage = m;
+    c.clearRect(0, 0, app.width, app.height);
+    for (const b of bits) {
+      const k = (t - b.t) / LIFE; if (k < 0 || k >= 1) continue;
+      c.globalAlpha = 1 - k * k; c.fillStyle = b.c; const z = b.s * (1 - k * .6);
+      c.fillRect(ox + b.x + b.vx * k * k + Math.sin(b.w + k * 6) * 5 * k, oy + b.y + b.vy * k * k, z, z);
+    }
+    if (t < SWEEP + 220 + LIFE) requestAnimationFrame(frame); else { cv.remove(); sh.style.opacity = '0'; done(); }
+  };
+  requestAnimationFrame(frame);
 }
 // drag the sheet. It stays attached to the bottom bar: sliding up grows it, mellow or bummer
 {
