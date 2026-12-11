@@ -535,11 +535,40 @@ R.home = () => {
   const goal = 160, n = S.praiseTotal || 0; $('#h-next-bar').style.width = Math.min(100, n / goal * 100) + '%'; $('#h-next-n').textContent = `${n}/${goal}`;
   $('#h-date').textContent = `${WEEK[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]}`;
   showQuote(); // fresh numbers every time you come back
+  requestAnimationFrame(() => R.homeSlider && R.homeSlider());
   // today's notes sit in one tab, like a day in the calendar; it opens into the same window
   const mine = m[t] || [], p = mine[mine.length - 1], a = mine.some(x => x.kind === 'm'), b = mine.some(x => x.kind === 'b');
   $('#h-today').innerHTML = `<button class="entry" data-d="${t}" aria-label="Today’s notes"><small>Today</small><span class="dots"><i class="dot m${a ? ' on' : ''}"></i><i class="dot b${b ? ' on' : ''}"></i></span><strong>${p ? catChip(p) + esc(p.title) : 'Nothing yet. No rush.'}</strong>${mine.length > 1 ? `<em>${mine.length}</em>` : '<span></span>'}</button>`;
 };
-$('#h-today').addEventListener('click', e => { const b = e.target.closest('.entry'); if (b) openWin(b); });
+// today's tab opens straight onto everything you posted today, in full
+$('#h-today').addEventListener('click', e => { const b = e.target.closest('.entry'); if (b) openPart(today(), 0, b); });
+// the slider: the dark thumb follows the cards as you swipe them, and dragging or tapping the slider moves the cards
+(() => {
+  const sw = $('#kswitch'), mk = $('#makers'), max = () => mk.scrollWidth - mk.clientWidth || 1;
+  const paint = () => {
+    const f = Math.min(1, Math.max(0, mk.scrollLeft / max())), k = Math.round(f);
+    sw.style.setProperty('--k', f.toFixed(3));
+    sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', +b.dataset.k === k));
+    mk.querySelectorAll('.maker').forEach((c, i) => c.classList.toggle('dim', i !== k));
+  };
+  const to = k => mk.scrollTo({ left: k * max(), behavior: 'smooth' });
+  mk.addEventListener('scroll', paint, { passive: true });
+  let x0 = null, f0 = 0, moved = false;
+  sw.addEventListener('pointerdown', e => { x0 = e.clientX; f0 = mk.scrollLeft / max(); moved = false; sw.setPointerCapture(e.pointerId); });
+  sw.addEventListener('pointermove', e => {
+    if (x0 === null) return; const dx = e.clientX - x0; if (Math.abs(dx) > 4) moved = true; if (!moved) return;
+    sw.classList.add('drag'); mk.style.scrollSnapType = 'none';
+    mk.scrollLeft = Math.min(1, Math.max(0, f0 + dx / (sw.clientWidth / 2))) * max();
+  });
+  sw.addEventListener('pointerup', e => {
+    if (x0 === null) return; sw.classList.remove('drag'); mk.style.scrollSnapType = '';
+    if (moved) to(Math.round(mk.scrollLeft / max()));
+    else { const b = e.target.closest('[data-k]') || document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-k]'); to(b ? +b.dataset.k : (e.clientX - sw.getBoundingClientRect().left > sw.clientWidth / 2 ? 1 : 0)); }
+    x0 = null;
+  });
+  sw.addEventListener('pointercancel', () => { x0 = null; sw.classList.remove('drag'); mk.style.scrollSnapType = ''; });
+  R.homeSlider = paint;
+})();
 function renderCal(keep) { // keep: leave the list where the person had scrolled it
   const list = $('#months'), was = list.scrollTop, atNow = list.scrollHeight - list.clientHeight - was < 5;
   const m = byDate(), t = today(), mine = m[t] || [], dt = parse(t);
