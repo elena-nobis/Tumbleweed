@@ -417,6 +417,13 @@ function another() {
   const x = mine[Math.floor(Math.random() * mine.length)];
   showDay(x.date, byDate()[x.date].indexOf(x)); $('#dsheet-in').classList.add('exp');
 }
+// a bummer shows only its title; slid open, it asks what to do with it
+function decide(d) {
+  const ago = diffDays(today(), d);
+  return `<div class="memory"><div class="face">${animal(S.animal)}</div><h4>Still carrying this one?</h4>
+    <p class="facts">${ago === 0 ? 'Posted today' : ago === 1 ? 'Yesterday' : ago + ' days ago'} · only you can see it</p>
+    <div class="pick"><button data-let="go">Let it go</button><button data-let="keep">Keep it</button></div></div>`;
+}
 function showDay(d, i) {
   const ps = byDate()[d] || []; if (!ps.length) return closeDay();
   openDay = d; openIdx = i ?? ps.length - 1; // opens on the latest thing posted
@@ -424,11 +431,11 @@ function showDay(d, i) {
   let h = `<div class="grab" aria-hidden="true"></div><button class="close" data-close aria-label="Close">×</button>`;
   if (ps.length > 1) h += `<div class="bubbles">${ps.map((x, k) => `<button class="${x.kind}${k === openIdx ? ' on' : ''}" data-i="${k}" aria-label="${x.kind === 'm' ? 'Mellow' : 'Bummer'} ${k + 1}">${k + 1}</button>`).join('')}</div>`;
   h += `<div class="drow"><span>${esc(d === today() ? 'Today' : shortDay(d))}${p.time ? ' · ' + esc(p.time) : ''}</span><span class="chip">${isM ? catChip(p) + 'Shared in ' + esc(p.cat) : 'Only you'}</span></div><h3>${esc(p.title)}</h3>`;
-  h += isM ? `<div class="body"><p class="ex">${esc(p.body)}</p>${memory(p, d)}</div>` : `<p class="hint">Slide up to let it fade away</p>`;
+  h += isM ? `<div class="body"><p class="ex">${esc(p.body)}</p>${memory(p, d)}</div>` : `<div class="body">${decide(d)}</div><p class="hint">Slide up to keep it or let it go</p>`;
   const sh = $('#dsheet-in'); sh.innerHTML = h; sh.classList.remove('exp', 'm', 'b'); sh.classList.add(p.kind);
   sh.style.height = ''; sh.style.transform = ''; sh.style.opacity = '';
   $('#dsheet').classList.add('on'); $('#toast').classList.remove('on');
-  sh.dataset.more = isM ? '1' : ''; // every mellow opens up: full text plus its little memory
+  sh.dataset.more = '1'; // a mellow opens onto its memory, a bummer onto the choice: keep it or let it go
   if (isM) sh.insertAdjacentHTML('beforeend', '<p class="hint">Slide up for more</p>');
   $$('.entry').forEach(e => e.classList.toggle('sel', e.dataset.d === d));
 }
@@ -438,12 +445,13 @@ $('#dsheet-in').addEventListener('click', e => {
   if (e.target.closest('[data-close]')) return closeDay();
   const f = e.target.closest('[data-feel]'); if (f) return feel(f.dataset.feel);
   if (e.target.closest('.another')) return another();
+  const l = e.target.closest('[data-let]'); if (l) return l.dataset.let === 'go' ? burst() : closeDay();
   const b = e.target.closest('[data-i]'); if (b) showDay(openDay, +b.dataset.i);
 });
 let bursting = false;
 function burst() {
   const sh = $('#dsheet-in'), p = (byDate()[openDay] || [])[openIdx]; if (!p || p.kind !== 'b' || bursting) return;
-  bursting = true;
+  bursting = true; sh.classList.add('lift');
   // the card keeps going up from where the finger left it and melts into the feed
   const from = sh.style.transform || 'translateY(0px)', dim = sh.style.opacity || 1, T = 750;
   const gone = matchMedia('(prefers-reduced-motion: reduce)').matches ? from : `translateY(${-Math.max(260, sh.offsetHeight * 1.4)}px) scale(1.08)`;
@@ -457,7 +465,7 @@ function burst() {
     $('#toast').appendChild(u);
   }, T + 40);
 }
-// drag the sheet. It stays attached to the bottom bar: a mellow grows upwards, a bummer lifts off and bursts
+// drag the sheet. It stays attached to the bottom bar: sliding up grows it, mellow or bummer
 {
   const sh = $('#dsheet-in'), ease = { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' };
   let y0 = null, dy = 0, h0 = 0;
@@ -469,16 +477,12 @@ function burst() {
   });
   sh.addEventListener('pointermove', e => {
     if (y0 === null) return; dy = e.clientY - y0;
-    const exp = sh.classList.contains('exp'), up = dy < 0 && !exp, bum = sh.classList.contains('b');
-    sh.classList.toggle('lift', up && bum);
-    sh.style.transform = dy > 0 && !exp ? `translateY(${dy}px)` : up && bum ? `translateY(${dy}px)` : '';
-    sh.style.opacity = up && bum ? Math.max(.4, 1 + dy / 320) : '';
-    sh.style.height = up && !bum ? `${h0 - dy * (sh.dataset.more ? 1 : .12)}px` : dy > 0 && exp ? `${h0 - dy}px` : '';
+    const exp = sh.classList.contains('exp'), up = dy < 0 && !exp;
+    sh.style.transform = dy > 0 && !exp ? `translateY(${dy}px)` : '';
+    sh.style.height = up ? `${h0 - dy * (sh.dataset.more ? 1 : .12)}px` : dy > 0 && exp ? `${h0 - dy}px` : '';
   });
   const end = e => {
     if (y0 === null) return; if (e.type === 'pointerup') dy = e.clientY - y0; y0 = null; sh.classList.remove('drag');
-    const bum = sh.classList.contains('b');
-    if (dy < -24 && bum) return burst(); // starts from where it is, so there is no jump
     const from = { height: sh.offsetHeight + 'px', transform: sh.style.transform || 'translateY(0px)' };
     sh.style.height = ''; sh.style.transform = ''; sh.style.opacity = ''; sh.classList.remove('lift');
     if (dy < -40 && sh.dataset.more) sh.classList.add('exp');
