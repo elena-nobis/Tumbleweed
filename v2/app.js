@@ -517,7 +517,7 @@ function openPart(d, sec, from, only) {
       (S.burned = S.burned || {})[id] = today(); save();
       const p = S.posts.find(x => x.id === id);
       c.outerHTML = `<article class="dcard ash"><div class="dk">Let go · only ashes left</div><h3>${esc(p ? p.title : '')}</h3>${ASHPIC}</article>`;
-      renderCal(); toast('Let go. Only ashes left.');
+      renderCal(true); toast('Let go. Only ashes left.');
     };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }).onfinish = after; else dust(c, after, true);
   };
@@ -525,17 +525,20 @@ function openPart(d, sec, from, only) {
 }
 function closePart() { $('#dsec')?.classList.remove('on'); }
 // everything you saved, all days together, in the same kind of window
-function openSaved(from) {
-  const mine = Object.entries(S.kept || {}).map(([id, d]) => [d, D.FEED.find(p => p.id === id)]).filter(x => x[1]).sort((x, y) => x[0] < y[0] ? 1 : -1);
-  const all = [...mine, ...Object.keys(byDate()).filter(d => d <= today()).sort().reverse().flatMap(d => dayStats(d).saved.map(p => [d, p]))];
+// everything saved: the ones you bookmarked and the ones of past days, oldest first
+function savedAll() {
+  const mine = Object.entries(S.kept || {}).map(([id, d]) => [d, D.FEED.find(p => p.id === id)]).filter(x => x[1]);
+  return [...Object.keys(byDate()).filter(d => d <= today()).flatMap(d => dayStats(d).saved.map(p => [d, p])), ...mine].sort((x, y) => x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0);
+}
+function openSaved(from, only) {
+  const every = savedAll(), all = only == null ? every.slice().reverse() : [every[only]];
   const w = $('#dsec');
-  w.innerHTML = `<div class="dsec-h"><button class="back" aria-label="Back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span><b>Saved · ${all.length}</b><small>Mellows you kept</small></span></div><div class="dsec-b">` +
+  w.innerHTML = `<div class="dsec-h"><button class="back" aria-label="Back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span><b>${only == null ? 'Saved · ' + all.length : 'Saved'}</b><small>${only == null ? 'Mellows you kept' : esc(longDay(all[0][0]))}</small></span></div><div class="dsec-b">` +
     (all.length ? all.map(([d, p]) => `<article class="dcard r"><div class="dk"><span class="av">${animal(p.animal)}</span>${esc(p.cat)} · ${esc(longDay(d))} · ${MARK}</div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></article>`).join('') : '<p class="small">Nothing saved yet.</p>') + '</div>';
   const a = w.getBoundingClientRect(), r = from.getBoundingClientRect();
   w.style.transformOrigin = `${r.left + r.width / 2 - a.left}px ${r.top + r.height / 2 - a.top}px`;
   w.classList.add('on'); w.querySelector('.back').onclick = closePart;
 }
-$('#p-saved').onclick = e => openSaved(e.currentTarget);
 function closeWin() { closePart(); $('#dwin')?.classList.remove('on'); $('#dwin-catch')?.classList.remove('on'); $$('.entry').forEach(e => e.classList.remove('sel')); }
 $('#dwin-catch').onclick = closeWin;
 // how you're doing so far: a few lines worked out from your own posts; one shows, tap for the next
@@ -622,14 +625,16 @@ function renderCal(keep) { // keep: leave the list where the person had scrolled
     mine.map((p, i) => i < mine.length - 2 ? '' : `<button class="tline${p.feel === 'cute' ? ' loved' : ''}" data-i="${i}"><i class="dot ${p.kind}"></i><span>${catChip(p)}${esc(p.title)}</span><small>${esc(p.time || '')}</small></button>`).join('') +
     (mine.length > 2 ? `<button class="tmore">+${mine.length - 2} more</button>` : '');
   let month = '', html = '';
-  Object.keys(m).filter(d => d <= t).sort().reverse().forEach(d => { // newest on top; the filter keeps only mellows or only bummers
+  const head = d => { const x = parse(d), name = MONTHS[x.getMonth()] + ' ' + x.getFullYear(); if (name !== month) { month = name; html += `<div class="mh">${name}</div>`; } };
+  if (calFilter === 's') savedAll().forEach(([d, p], k) => { const dt = parse(d); head(d);
+    html += `<button class="entry sv" data-sv="${k}" aria-label="${esc(longDay(d))}"><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><span class="dots"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1.5 1h9v12L6 9.8 1.5 13Z" fill="currentColor"/></svg></span><strong>${esc(p.title)}</strong><span class="av">${animal(p.animal)}</span></button>`; });
+  else Object.keys(m).filter(d => d <= t).sort().forEach(d => { // oldest on top, today at the bottom; the filter keeps only mellows or only bummers
     const ps = calFilter === 'all' ? m[d] : m[d].filter(x => x.kind === calFilter); if (!ps.length) return;
-    const x = parse(d), name = MONTHS[x.getMonth()] + ' ' + x.getFullYear();
-    if (name !== month) { month = name; html += `<div class="mh">${name}</div>`; }
-    html += row(d, ps);
+    head(d); html += row(d, ps);
   });
-  if (!html) html = `<p class="small" style="text-align:center;margin:24px 0">${calFilter === 'b' ? 'No bummers yet.' : 'No mellows yet.'}</p>`;
+  if (!html) html = `<p class="small" style="text-align:center;margin:24px 0">${{ b: 'No bummers yet.', m: 'No mellows yet.', s: 'Nothing saved yet. Tap the bookmark on a mellow to keep it.' }[calFilter] || ''}</p>`;
   $('#past').innerHTML = html;
+  if (keep && !atNow) list.scrollTop = was; else requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
 }
 
 function closeDay() { $('#dsheet').classList.remove('on'); $('#dsheet-in').classList.remove('exp'); $$('.entry').forEach(e => e.classList.remove('sel')); }
@@ -689,7 +694,7 @@ function showDay(d, i) {
   if (isM) sh.insertAdjacentHTML('beforeend', '<p class="hint">Slide up for more</p>');
   $$('.entry').forEach(e => e.classList.toggle('sel', e.dataset.d === d));
 }
-$('#months').addEventListener('click', e => { const b = e.target.closest('.entry'); if (b) openWin(b); });
+$('#months').addEventListener('click', e => { const b = e.target.closest('.entry'); if (!b) return; if (b.dataset.sv) openSaved(b, +b.dataset.sv); else openWin(b); });
 $('#todaycard').addEventListener('click', e => { const b = e.target.closest('.tline'); if (b) showDay(today(), +b.dataset.i); else if (e.target.closest('.tmore')) showDay(today(), 0); });
 $('#dsheet-in').addEventListener('click', e => {
   if (e.target.closest('[data-close]')) return closeDay();
@@ -801,9 +806,6 @@ R.drift = () => {
     <div class="dwhy"><b>Why a ${esc(S.animal)}?</b><p>${esc(cur[2])} Your animal changes with the Right on people give to your mellows: the more slow moments you share, the slower it gets.</p></div>`;
   $('#drift-sub').innerHTML = `    <div class="dprog"><div class="dp-row"><span>${nxt ? `Next: <b>${esc(nxt[0])}</b>` : 'You found every animal'}</span><span><b>${n}</b>${nxt ? ' / ' + to : ''} Right on</span></div><div class="dp-bar"><u style="width:${pct}%"></u></div>${nxt ? `<p>${to - n} more Right on to become a ${esc(nxt[0])}. No rush.</p>` : ''}</div>
     <h4 class="dpath-h">Your path</h4>`;
-  $('#p-saved-n').textContent = `${Object.keys(S.kept || {}).length + Object.keys(byDate()).filter(d => d <= today()).flatMap(d => dayStats(d).saved).length} mellows you kept`;
-  // how the app works lives here too: the two kinds, then the same notes as the guide
-  $('#p-info').innerHTML = `<div class="gi"><i></i><p style="margin:0"><b>Mellow and Bummer<span class="gi-dots"><u class="m"></u><u class="b"></u></span></b><span>A mellow is a good, slow moment: you write it and others can read it. A bummer is something to get off your chest: you say it and only you see it. The audio is never saved, only a short summary.</span></p></div>` + [...document.querySelectorAll('#guide .gi')].map(g => g.outerHTML).join('');
   // the whole path: done ones are grey and quiet, yours is lit, the next ones wait
   $('#drift').innerHTML = D.DRIFT.map(([a, at, txt], k) => {
     const st = k < i ? 'done' : k === i ? 'now' : k === i + 1 ? 'next' : 'later';
@@ -967,9 +969,13 @@ function drawNav() {
 }
 new ResizeObserver(drawNav).observe($('#nav'));
 // a short tour of the app: shown once, then from the ? on Home
-function guide(on) { $('#guide').classList.toggle('on', on); if (!on && !S.guided) { S.guided = true; save(); } }
+function guide(on) { if (on) $('#guide .gpage').scrollTop = 0; $('#guide').classList.toggle('on', on); if (!on && !S.guided) { S.guided = true; save(); } }
 $('#guide-btn').onclick = () => guide(true);
 $('#guide-x').onclick = () => guide(false);
-$('#guide').addEventListener('click', e => { if (e.target.id === 'guide') guide(false); });
+$('#guide-back').onclick = () => guide(false);
+$('#g-ani').innerHTML = animal('Panda');
+$('#g-path').innerHTML = D.DRIFT.map(([a]) => `<span>${animal(a)}</span>`).join('');
+$('#g-ash').innerHTML = ASHPIC;
+$('#p-howto').onclick = () => guide(true);
 $('#start').addEventListener('click', () => { if (!S.guided) setTimeout(() => guide(true), 900); });
 }
