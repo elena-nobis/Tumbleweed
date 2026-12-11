@@ -201,7 +201,7 @@ function show(name, isBack, o = {}) {
   const tab = NAV[name];
   $('#nav').classList.toggle('on', !!tab);
   $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab && (name === 'home' || name === 'you' || name === 'mellows' || name === 'list' || name === 'post' || name === 'mine' || name === 'drift' || name === 'sent')));
-  $('#plus').classList.toggle('here', tab === 'home'); closeWin();
+  $('#plus').classList.toggle('here', tab === 'home'); closeWin(); if (tab !== 'you') closeCal();
   if (R[name]) R[name](isBack, o);
 }
 document.addEventListener('click', e => {
@@ -432,13 +432,18 @@ let hintOn = false;
 R.you = () => {
   stopAnims();
   $('#me-ani').innerHTML = animal(S.animal);
-  $('#me-nick').textContent = S.nick; $('#me-sub').innerHTML = `<span style="display:block;white-space:nowrap">Your animal: ${esc(S.animal)}</span>Edit profile ›`;
-  const n = rolling();
-  $('#me-roll').textContent = rollText(n);
-  $('#me-meter').style.width = Math.max(4, Math.min(100, n / 7 * 100)) + '%';
+  $('#me-nick').textContent = S.nick; $('#me-sub').textContent = `Your animal: ${S.animal}`;
+  $('#me-roll').textContent = rollText(rolling());
   $('#coin-n').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins');
   $('#hint').hidden = !hintOn;
-  $('#s-you').classList.remove('small');
+  // so far: this week and your animal (moved here from Home)
+  const t = today(), m = byDate(), dt = parse(t), mon = addDays(t, -((dt.getDay() + 6) % 7)), week = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i));
+  $('#y-week').innerHTML = week.map(d => { const ps = m[d] || [], a = ps.some(p => p.kind === 'm'), b = ps.some(p => p.kind === 'b'); return `<i class="${a && b ? 'mb' : a ? 'm' : b ? 'b' : ''}${d === t ? ' now' : ''}"></i>`; }).join('');
+  $('#y-week-n').textContent = week.filter(d => m[d]).length;
+  const ai = D.DRIFT.findIndex(x => x[0] === S.animal), nx = D.DRIFT[ai + 1], n = S.praiseTotal || 0;
+  $('#y-ani').innerHTML = animal(S.animal); $('#y-next').textContent = nx ? `Next: ${nx[0]}` : S.animal;
+  $('#y-bar').style.width = (nx ? Math.min(100, n / nx[1] * 100) : 100) + '%';
+  $('#y-cal-n').textContent = `${Object.keys(m).filter(d => d <= t).length} days · see every day`;
   renderCal();
 };
 const catChip = p => p.cat ? `<span class="cat-ic" style="width:18px;height:18px;display:inline-grid;vertical-align:-4px;margin-right:4px">${catIcon(p.cat)}</span>` : '';
@@ -510,6 +515,16 @@ function openSaved(from) {
   w.classList.add('on'); w.querySelector('.back').onclick = closePart;
 }
 $('#p-saved').onclick = e => openSaved(e.currentTarget);
+// the calendar opens in its own window, growing out of the card you tapped
+function openCal(from) {
+  const w = $('#calwin'); renderCal();
+  const a = w.getBoundingClientRect(), r = from.getBoundingClientRect();
+  w.style.transformOrigin = `${r.left + r.width / 2 - a.left}px ${r.top + r.height / 2 - a.top}px`;
+  w.classList.add('on'); requestAnimationFrame(() => { const l = $('#months'); l.scrollTop = l.scrollHeight; });
+}
+function closeCal() { $('#calwin')?.classList.remove('on'); }
+$('#y-cal').onclick = e => openCal(e.currentTarget);
+$('#cal-x').onclick = closeCal;
 function closeWin() { closePart(); $('#dwin')?.classList.remove('on'); $('#dwin-catch')?.classList.remove('on'); $$('.entry').forEach(e => e.classList.remove('sel')); }
 $('#dwin-catch').onclick = closeWin;
 // how you're doing so far: a few lines worked out from your own posts; one shows, tap for the next
@@ -539,14 +554,16 @@ function showQuote(next) {
   const q = $('#h-quote'); q.classList.add('fade');
   setTimeout(() => { $('#h-quote-t').textContent = L[quoteN]; q.classList.remove('fade'); }, next ? 220 : 0);
 }
+function dayLog() { if (!S.log || S.log.d !== today()) S.log = { d: today(), read: [], right: [] }; return S.log; }
 R.home = () => {
   const t = today(), m = byDate(), dt = parse(t), mon = addDays(t, -((dt.getDay() + 6) % 7));
   const days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i));
-  $('#h-week').innerHTML = days.map(d => { const ps = m[d] || [], a = ps.some(p => p.kind === 'm'), b = ps.some(p => p.kind === 'b'); return `<i class="${a && b ? 'mb' : a ? 'm' : b ? 'b' : ''}${d === t ? ' now' : ''}"></i>`; }).join('');
-  $('#h-week-n').textContent = days.filter(d => m[d]).length;
-  const ai = D.DRIFT.findIndex(x => x[0] === S.animal), nx = D.DRIFT[ai + 1], n = S.praiseTotal || 0, goal = nx ? nx[1] : n || 1;
-  $('#h-ani').innerHTML = animal(S.animal); $('#h-next-ani').textContent = nx ? `Next: ${nx[0]}` : S.animal;
-  $('#h-next-bar').style.width = Math.min(100, n / goal * 100) + '%'; $('#h-next-n').textContent = nx ? 'Growing slowly' : 'You made it. No rush now.'; // no counts here: just the bar
+  // today's progress: four small slow steps, nothing else
+  const tmine = m[t] || [], lg = dayLog(), steps = [
+    ['Write a mellow', tmine.some(p => p.kind === 'm')], ['Let out a bummer', tmine.some(p => p.kind === 'b')],
+    ['Read a mellow', lg.read.length > 0], ['Give a Right on', lg.right.length > 0]];
+  const done = steps.filter(x => x[1]).length;
+  $('#h-prog').innerHTML = `<div class="tp-h"><b>Today so far</b><span>${done} of 4</span></div><div class="tp-bar">${steps.map((x, k) => `<i class="${k < done ? 'on' : ''}"></i>`).join('')}</div><div class="tp-steps">${steps.map(([l, on]) => `<span class="${on ? 'on' : ''}"><i>${on ? '✓' : ''}</i>${l}</span>`).join('')}</div>`;
   $('#h-date').textContent = `${WEEK[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]}`;
   showQuote(); // fresh numbers every time you come back
   requestAnimationFrame(() => R.homeSlider && R.homeSlider());
@@ -766,12 +783,13 @@ R.drift = () => {
   const i = D.DRIFT.findIndex(a => a[0] === S.animal), nxt = D.DRIFT[i + 1];
   const n = S.praiseTotal || 0, cur = D.DRIFT[i], from = cur[1], to = nxt ? nxt[1] : n || 1, pct = nxt ? Math.min(100, n / to * 100) : 100;
   // where you are now, and how far to the next animal
-  $('#drift-sub').innerHTML = `<div class="dnow"><span class="dn-ani">${animal(S.animal)}</span><div><small>Stage ${i + 1} of ${D.DRIFT.length}</small><b>You’re a ${esc(S.animal)}</b><p>${esc(cur[2])}</p></div></div>
-    <div class="dprog"><div class="dp-row"><span>${nxt ? `Next: <b>${esc(nxt[0])}</b>` : 'You found every animal'}</span><span><b>${n}</b>${nxt ? ' / ' + to : ''} Right on</span></div><div class="dp-bar"><u style="width:${pct}%"></u></div>${nxt ? `<p>${to - n} more Right on to become a ${esc(nxt[0])}. No rush.</p>` : ''}</div>
+  $('#drift-hero').innerHTML = `<div class="dhero"><span class="big-ani">${animal(S.animal)}</span><small>Stage ${i + 1} of ${D.DRIFT.length}</small><h2>You’re a ${esc(S.animal)}</h2></div>
+    <div class="dwhy"><b>Why a ${esc(S.animal)}?</b><p>${esc(cur[2])} Your animal changes with the Right on people give to your mellows: the more slow moments you share, the slower it gets.</p></div>`;
+  $('#drift-sub').innerHTML = `    <div class="dprog"><div class="dp-row"><span>${nxt ? `Next: <b>${esc(nxt[0])}</b>` : 'You found every animal'}</span><span><b>${n}</b>${nxt ? ' / ' + to : ''} Right on</span></div><div class="dp-bar"><u style="width:${pct}%"></u></div>${nxt ? `<p>${to - n} more Right on to become a ${esc(nxt[0])}. No rush.</p>` : ''}</div>
     <h4 class="dpath-h">Your path</h4>`;
   $('#p-saved-n').textContent = `${Object.keys(S.kept || {}).length + Object.keys(byDate()).filter(d => d <= today()).flatMap(d => dayStats(d).saved).length} mellows you kept`;
   // how the app works lives here too: the two kinds, then the same notes as the guide
-  $('#p-info').innerHTML = `<div class="gi"><i></i><p style="margin:0"><b>Mellow and Bummer</b><span>A mellow is a good, slow moment: you write it and others can read it. A bummer is something to get off your chest: you say it and only you see it. The audio is never saved, only a short summary.</span></p></div>` + [...document.querySelectorAll('#guide .gi')].map(g => g.outerHTML).join('');
+  $('#p-info').innerHTML = `<div class="gi"><i></i><p style="margin:0"><b>Mellow and Bummer<span class="gi-dots"><u class="m"></u><u class="b"></u></span></b><span>A mellow is a good, slow moment: you write it and others can read it. A bummer is something to get off your chest: you say it and only you see it. The audio is never saved, only a short summary.</span></p></div>` + [...document.querySelectorAll('#guide .gi')].map(g => g.outerHTML).join('');
   // the whole path: done ones are grey and quiet, yours is lit, the next ones wait
   $('#drift').innerHTML = D.DRIFT.map(([a, at, txt], k) => {
     const st = k < i ? 'done' : k === i ? 'now' : k === i + 1 ? 'next' : 'later';
@@ -846,7 +864,7 @@ $('#list').addEventListener('click', e => { const b = e.target.closest('[data-po
 /* ---------- 20.x Post ---------- */
 R.post = () => {
   const p = openPost; if (!p) return;
-  S.seen[p.id] = true; save();
+  S.seen[p.id] = true; { const lg = dayLog(); if (!lg.read.includes(p.id)) lg.read.push(p.id); } save();
   const on = !!S.praised[p.id];
   S.kept = S.kept || {}; const kept = !!S.kept[p.id];
   $('#post').innerHTML = `<article class="post"><div class="post-h"><h2>${esc(p.title)}</h2><button class="keep${kept ? ' on' : ''}" id="keep" aria-pressed="${kept}" aria-label="Save this mellow">${kept ? MARK : MARK0}</button></div><p>${esc(p.body)}</p></article><button class="btn${on ? ' pressed' : ''}" id="praise" aria-pressed="${on}" style="width:100%;margin:22px 0 8px">Right on</button>`;
@@ -864,7 +882,7 @@ R.post = () => {
       delete S.praised[p.id]; delete S.seen[p.id]; save(); b.classList.remove('pressed'); b.setAttribute('aria-pressed', false);
       b.blur(); setTimeout(() => { if (cur === 'post') back(); }, 350); return;
     }
-    S.praised[p.id] = true; save(); b.classList.add('pressed'); b.setAttribute('aria-pressed', true);
+    S.praised[p.id] = true; { const lg = dayLog(); if (!lg.right.includes(p.id)) lg.right.push(p.id); } save(); b.classList.add('pressed'); b.setAttribute('aria-pressed', true);
     // the Right on! moment: the animal cheers up, then everything dissolves back to the list
     const y = $('#yay'); $('#yay-ani').innerHTML = animal(p.animal, true) + RAYS;
     y.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => y.classList.add('show')));
