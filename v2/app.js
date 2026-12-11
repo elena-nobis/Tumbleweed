@@ -779,10 +779,17 @@ $('#p-name').addEventListener('input', e => { S.nick = e.target.value.trim() || 
 R.drift = () => {
   $('#p-name').value = S.nick === 'You' ? '' : S.nick; $('#p-name').placeholder = 'Type your name';
   const i = D.DRIFT.findIndex(a => a[0] === S.animal), nxt = D.DRIFT[i + 1];
-  $('#drift-sub').textContent = `${S.praiseTotal} praise so far.${nxt ? ` ${nxt[0]} at ${nxt[1]}.` : ''} No rush.`;
-  $('#drift').innerHTML = D.DRIFT.map(([a, at, txt], k) => `<article class="stagecard${k === i ? ' now' : ''}"><small>STAGE ${k + 1} OF ${D.DRIFT.length}</small><div class="ani">${animal(a)}</div><h3>${a}</h3>
-    <span class="chip"${k > i ? ' style="background:var(--surf);box-shadow:inset 0 0 0 1.5px var(--clay)"' : ''}>${k < i ? 'Done' : k === i ? 'You’re here' : 'Shows up at ' + at + ' praise'}</span><p>${esc(txt)}</p></article>`).join('');
-  requestAnimationFrame(() => { const c = $('#drift'), card = c.children[i]; c.scrollLeft = card.offsetLeft - (c.clientWidth - card.offsetWidth) / 2; });
+  const n = S.praiseTotal || 0, cur = D.DRIFT[i], from = cur[1], to = nxt ? nxt[1] : n || 1, pct = nxt ? Math.min(100, n / to * 100) : 100;
+  // where you are now, and how far to the next animal
+  $('#drift-sub').innerHTML = `<div class="dnow"><span class="dn-ani">${animal(S.animal)}</span><div><small>Stage ${i + 1} of ${D.DRIFT.length}</small><b>You’re a ${esc(S.animal)}</b><p>${esc(cur[2])}</p></div></div>
+    <div class="dprog"><div class="dp-row"><span>${nxt ? `Next: <b>${esc(nxt[0])}</b>` : 'You found every animal'}</span><span><b>${n}</b>${nxt ? ' / ' + to : ''} Right on</span></div><div class="dp-bar"><u style="width:${pct}%"></u></div>${nxt ? `<p>${to - n} more Right on to become a ${esc(nxt[0])}. No rush.</p>` : ''}</div>
+    <h4 class="dpath-h">Your path</h4>`;
+  // the whole path: done ones are grey and quiet, yours is lit, the next ones wait
+  $('#drift').innerHTML = D.DRIFT.map(([a, at, txt], k) => {
+    const st = k < i ? 'done' : k === i ? 'now' : k === i + 1 ? 'next' : 'later';
+    const tag = st === 'done' ? '<span class="dtag">✓ Done</span>' : st === 'now' ? '<span class="dtag on">You’re here</span>' : `<span class="dtag">at ${at}</span>`;
+    return `<div class="dstep ${st}"><span class="ds-ani">${animal(a)}</span><span class="ds-t"><b>${k + 1}. ${a}</b><small>${st === 'done' ? 'Completed' : st === 'now' ? 'Your animal now' : st === 'next' ? `${at - n} Right on to go` : 'Later on'}</small></span>${tag}</div>`;
+  }).join('');
 };
 
 /* ---------- 10 Mellows ---------- */

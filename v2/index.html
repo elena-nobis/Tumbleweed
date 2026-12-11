@@ -427,14 +427,27 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 </section>
 
 <style>
-.drift{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--m));padding:8px var(--m) 16px;scrollbar-width:none;flex:1}
-.drift::-webkit-scrollbar{display:none}
-.stagecard{flex:0 0 84%;scroll-snap-align:center;border:2px solid var(--clay);border-radius:var(--R);padding:20px 20px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;max-height:460px}
-.stagecard.now{background:var(--surf)}
-.stagecard small{letter-spacing:.06em;font-size:11px;font-weight:600;color:var(--ink2)}
-.stagecard .ani{width:clamp(96px,30vw,130px);aspect-ratio:1}
-.stagecard h3{margin:0;font-size:24px}
-.stagecard p{margin:0;line-height:1.5}
+.drift{display:flex;flex-direction:column;gap:8px;padding:0 0 24px;flex:none}
+#drift-sub{text-align:left!important;margin:16px 0 0!important}
+.dnow{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;padding:16px;border-radius:20px;background:var(--surf)}
+.dn-ani{width:64px;height:64px;padding:6px;border-radius:18px;background:rgba(255,250,240,.65)}
+.dnow small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.dnow b{display:block;font:400 22px/1.2 "Young Serif",Georgia,serif;margin:2px 0 4px;color:var(--ink)}
+.dnow p{margin:0;font-size:13.5px;line-height:1.45;color:var(--ink2)}
+.dprog{margin-top:12px;padding:14px 16px;border-radius:18px;background:var(--sheet);box-shadow:0 3px 0 var(--line)}
+.dp-row{display:flex;justify-content:space-between;font-size:14px;color:var(--ink2)}.dp-row b{color:var(--ink)}
+.dp-bar{height:8px;margin:10px 0 6px;border-radius:4px;background:var(--surf);overflow:hidden}.dp-bar u{display:block;height:100%;border-radius:4px;background:var(--ink)}
+.dprog p{margin:0;font-size:13px;color:var(--ink2)}
+.dpath-h{margin:20px 0 8px;font:400 20px/1.2 "Young Serif",Georgia,serif;color:var(--ink)}
+.dstep{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:10px 14px 10px 10px;border-radius:16px;background:var(--sheet);box-shadow:0 2px 0 var(--line)}
+.ds-ani{width:40px;height:40px}
+.ds-t b{display:block;font-size:15px;font-weight:700}.ds-t small{font-size:12.5px;color:var(--ink2)}
+.dtag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(58,46,43,.07);color:var(--ink2);white-space:nowrap}
+.dtag.on{background:var(--ink);color:var(--sheet)}
+.dstep.done{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.dstep.done .ds-ani{filter:grayscale(1);opacity:.35}.dstep.done .ds-t{opacity:.5}
+.dstep.now{background:var(--surf);box-shadow:inset 0 0 0 2px var(--ink)}
+.dstep.later .ds-ani{opacity:.45}.dstep.later .ds-t{opacity:.7}
 </style>
 <!-- 11.1 You – your progress -->
 <section class="screen nav-pad" id="s-drift" style="overflow-y:auto">
@@ -442,7 +455,7 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
   <div class="rule"></div>
   <label class="small" for="p-name" style="margin:12px 0 4px;font-weight:600">Your name</label>
   <input id="p-name" class="field" data-kb inputmode="none" autocomplete="off" spellcheck="false" maxlength="20" enterkeyhint="done">
-  <p class="small" id="drift-sub" style="text-align:center;margin:12px 0 4px">132 praise so far. Sloth at 160. No rush.</p>
+  <div id="drift-sub"></div>
   <div class="drift" id="drift"></div>
 </section>
 
@@ -686,15 +699,15 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
 </div>
 <div class="rotate"><div><div class="weed-ic" style="width:80px;height:80px;margin:0 auto 12px;color:var(--ink)"></div><p style="margin:0;font-weight:600;font-size:18px">Turn your phone upright.</p><p class="small" style="margin:4px 0 0">Tumbleweed only rolls one way.</p></div></div>
 
-<script src="stories/friendship.js?v=55"></script>
-<script src="stories/family.js?v=55"></script>
-<script src="stories/arts-and-crafts.js?v=55"></script>
-<script src="stories/nature.js?v=55"></script>
-<script src="stories/love.js?v=55"></script>
-<script src="stories/sanctuary.js?v=55"></script>
-<script src="bummers.js?v=55"></script>
-<script src="data.js?v=55"></script>
-<script src="keyboard.js?v=55"></script>
-<script src="app.js?v=55"></script>
+<script src="stories/friendship.js?v=56"></script>
+<script src="stories/family.js?v=56"></script>
+<script src="stories/arts-and-crafts.js?v=56"></script>
+<script src="stories/nature.js?v=56"></script>
+<script src="stories/love.js?v=56"></script>
+<script src="stories/sanctuary.js?v=56"></script>
+<script src="bummers.js?v=56"></script>
+<script src="data.js?v=56"></script>
+<script src="keyboard.js?v=56"></script>
+<script src="app.js?v=56"></script>
 </body>
 </html>
