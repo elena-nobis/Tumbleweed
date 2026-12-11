@@ -295,7 +295,7 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .htile .pm-days{margin-top:10px;gap:4px}.htile .pm-days i{width:11px;height:11px}
 .htile .pm-bar{align-self:stretch;margin-top:auto;height:6px;background:rgba(255,250,240,.7)}
 .ti{width:42px;height:42px;border-radius:14px;background:rgba(255,250,240,.65);display:grid;place-items:center;flex:none}
-.ti svg{width:24px;height:24px;animation:tbob 3.6s ease-in-out infinite;animation-delay:calc(var(--i,0) * -.6s)}
+.ti svg{width:24px;height:24px}
 .ti.ani{padding:4px}.ti.ani svg{width:100%;height:100%}
 .quote{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start;width:100%;text-align:left;margin:12px 0 0;padding:14px;border-radius:20px;background:#E3C6B2;box-shadow:0 2px 0 rgba(58,46,43,.10);flex:none}
 .quote small{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
@@ -361,8 +361,8 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
   <div class="hbox">
   <div class="kswitch" id="kswitch" role="tablist" aria-label="Mellow or bummer"><i class="thumb" id="kthumb"></i><button role="tab" data-k="0" aria-selected="true">Mellow</button><button role="tab" data-k="1" aria-selected="false">Bummer</button></div>
   <div class="makers" id="makers">
-    <button class="maker m" data-go="write"><span class="k"><i class="dot m"></i>Mellow<span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5l5 5L11 22H6v-5z"/><path d="M15 8l5 5"/></svg></span></span><span><b>A good, slow moment</b><small>Write it, others can read it</small></span><span class="go">Write a mellow <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></span></button>
-    <button class="maker b" data-go="record"><span class="k"><i class="dot b"></i>Bummer<span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="10" y="3.5" width="8" height="13" rx="4"/><path d="M6 13.5a8 8 0 0 0 16 0M14 21.5v3.5"/></svg></span></span><span><b>Get it off your chest</b><small>Say it, only you see it</small></span><span class="go">Record a bummer <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"/><path d="M3 8a5 5 0 0 0 10 0M8 13v2"/></svg></span></button>
+    <button class="maker m" data-go="write"><span class="k"><i class="dot m"></i>Mellow</span><span><b>A good, slow moment</b><small>Write it, others can read it</small></span><span class="go">Write a mellow <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></span></button>
+    <button class="maker b" data-go="record"><span class="k"><i class="dot b"></i>Bummer</span><span><b>Get it off your chest</b><small>Say it, only you see it</small></span><span class="go">Record a bummer <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"/><path d="M3 8a5 5 0 0 0 10 0M8 13v2"/></svg></span></button>
   </div>
   </div>
   <div id="h-today"></div>
@@ -441,7 +441,7 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .tile:active{transform:scale(.97)}
 @keyframes trise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .tile .ti{width:46px;height:46px;border-radius:14px;background:rgba(255,250,240,.65);display:grid;place-items:center;margin-bottom:6px}
-.tile .ti .cat-ic{width:28px;height:28px;animation:tbob 3.6s ease-in-out infinite;animation-delay:calc(var(--i) * -.6s)}
+.tile .ti .cat-ic{width:28px;height:28px}
 @keyframes tbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-4deg)}}
 .tile b{font-size:17px;font-weight:700;line-height:1.15}
 .tile .small{font-size:12.5px;line-height:1.3;color:var(--ink2)}
@@ -657,15 +657,15 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
 </div>
 <div class="rotate"><div><div class="weed-ic" style="width:80px;height:80px;margin:0 auto 12px;color:var(--ink)"></div><p style="margin:0;font-weight:600;font-size:18px">Turn your phone upright.</p><p class="small" style="margin:4px 0 0">Tumbleweed only rolls one way.</p></div></div>
 
-<script src="stories/friendship.js?v=49"></script>
-<script src="stories/family.js?v=49"></script>
-<script src="stories/arts-and-crafts.js?v=49"></script>
-<script src="stories/nature.js?v=49"></script>
-<script src="stories/love.js?v=49"></script>
-<script src="stories/sanctuary.js?v=49"></script>
-<script src="bummers.js?v=49"></script>
-<script src="data.js?v=49"></script>
-<script src="keyboard.js?v=49"></script>
-<script src="app.js?v=49"></script>
+<script src="stories/friendship.js?v=50"></script>
+<script src="stories/family.js?v=50"></script>
+<script src="stories/arts-and-crafts.js?v=50"></script>
+<script src="stories/nature.js?v=50"></script>
+<script src="stories/love.js?v=50"></script>
+<script src="stories/sanctuary.js?v=50"></script>
+<script src="bummers.js?v=50"></script>
+<script src="data.js?v=50"></script>
+<script src="keyboard.js?v=50"></script>
+<script src="app.js?v=50"></script>
 </body>
 </html>
