@@ -229,8 +229,7 @@ $('#prompts').innerHTML = [0, 1].map(copy => D.PROMPTS.map((p, i) => `<button cl
 // glides at a steady pace; waits while you touch it, then carries on
 let glideF = 0, holdUntil = 0, holding = false;
 function autoPrompts() {
-  cancelAnimationFrame(glideF);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  cancelAnimationFrame(glideF); holding = false; // slow and stops when touched, so it runs even with reduced motion (some phones and in-app views turn that on)
   const c = $('#prompts'); let pos = c.scrollLeft, last = 0;
   const step = now => {
     if (cur !== 'write') return;
@@ -244,7 +243,7 @@ function autoPrompts() {
 }
 $('#prompts').addEventListener('pointerdown', () => { holding = true; });
 ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => { if (holding) { holding = false; holdUntil = performance.now() + 1500; } }));
-$('#prompts').addEventListener('touchend', () => { holding = false; holdUntil = performance.now() + 1500; });
+['touchend', 'touchcancel'].forEach(t => $('#prompts').addEventListener(t, () => { holding = false; holdUntil = performance.now() + 1500; }));
 $('#prompts').addEventListener('click', e => {
   const b = e.target.closest('.prompt'); if (!b) return;
   $$('.prompt').forEach(x => x.classList.toggle('on', x.dataset.p === b.dataset.p));
