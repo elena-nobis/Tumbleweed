@@ -25,7 +25,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--deep);outline-offset:2px}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @font-face{font-family:"Young Serif";font-weight:400;font-display:swap;src:url(young-serif-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(figtree-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:500;font-display:swap;src:url(figtree-latin-500-normal.woff2) format("woff2")}
@@ -273,10 +272,6 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .guide.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
 .gpage{height:100%;overflow-y:auto;scrollbar-width:none;padding:calc(var(--top) + 6px) var(--m) calc(var(--bot) + 24px)}
 .g-h{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:700;margin-left:-10px}
-.g-hero{text-align:center;padding:14px 8px 18px}
-.g-ani{display:block;width:96px;height:96px;margin:0 auto 8px;padding:12px;border-radius:30px;background:var(--surf)}
-.g-hero h3{margin:0;font:400 34px/1.1 "Young Serif",Georgia,serif}
-.g-hero p{margin:8px auto 0;max-width:280px;color:var(--ink2);font-size:15px;line-height:1.45}
 .g-sec{position:relative;margin:0 0 12px;padding:16px 16px 16px 58px;border-radius:20px;background:var(--sheet);box-shadow:0 2px 0 var(--line)}
 .g-n{position:absolute;left:16px;top:15px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--sheet);display:grid;place-items:center;font-size:14px;font-weight:700}
 .g-sec h4{margin:3px 0 6px;font:400 19px/1.25 "Young Serif",Georgia,serif}
@@ -757,7 +752,7 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
 </style>
 <div class="guide" id="guide" role="dialog" aria-label="How Tumbleweed works"><div class="gpage">
   <div class="g-h"><button class="back" id="guide-back" aria-label="Back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>How it works</span></div>
-  <div class="g-hero"><span class="g-ani" id="g-ani"></span><h3>Tumbleweed</h3><p>A slow app for slow moments. A few minutes a day, nothing to keep up with.</p></div>
+  <div style="height:14px"></div>
   <div class="g-sec"><span class="g-n">1</span><h4>Two kinds of moments</h4>
     <div class="g-two"><div class="g-k m"><i class="dot m on"></i><b>Mellow</b><span>A good, slow moment. You write it, others can read it.</span></div><div class="g-k b"><i class="dot b on"></i><b>Bummer</b><span>Something to get off your chest. You say it, only you see it.</span></div></div>
     <p class="g-note">The audio of a bummer is never saved, only a short summary.</p></div>
@@ -790,15 +785,15 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
 </div>
 <div class="rotate"><div><div class="weed-ic" style="width:80px;height:80px;margin:0 auto 12px;color:var(--ink)"></div><p style="margin:0;font-weight:600;font-size:18px">Turn your phone upright.</p><p class="small" style="margin:4px 0 0">Tumbleweed only rolls one way.</p></div></div>
 
-<script src="stories/friendship.js?v=66"></script>
-<script src="stories/family.js?v=66"></script>
-<script src="stories/arts-and-crafts.js?v=66"></script>
-<script src="stories/nature.js?v=66"></script>
-<script src="stories/love.js?v=66"></script>
-<script src="stories/sanctuary.js?v=66"></script>
-<script src="bummers.js?v=66"></script>
-<script src="data.js?v=66"></script>
-<script src="keyboard.js?v=66"></script>
-<script src="app.js?v=66"></script>
+<script src="stories/friendship.js?v=67"></script>
+<script src="stories/family.js?v=67"></script>
+<script src="stories/arts-and-crafts.js?v=67"></script>
+<script src="stories/nature.js?v=67"></script>
+<script src="stories/love.js?v=67"></script>
+<script src="stories/sanctuary.js?v=67"></script>
+<script src="bummers.js?v=67"></script>
+<script src="data.js?v=67"></script>
+<script src="keyboard.js?v=67"></script>
+<script src="app.js?v=67"></script>
 </body>
 </html>

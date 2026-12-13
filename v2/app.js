@@ -520,7 +520,7 @@ function openPart(d, sec, from, only) {
       c.outerHTML = `<article class="dcard ash"><div class="dk">Let go · only ashes left</div><h3>${esc(p ? p.title : '')}</h3>${ASHPIC}</article>`;
       renderCal(true); toast('Let go. Only ashes left.');
     };
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }).onfinish = after; else dust(c, after, true);
+    dust(c, after, true);
   };
   $('#dsec').addEventListener('pointerup', end); $('#dsec').addEventListener('pointercancel', end);
 }
@@ -717,8 +717,7 @@ function burst() {
     u.onclick = () => { S.posts.splice(at, 0, p); save(); renderCal(true); $('#toast').classList.remove('on'); };
     $('#toast').appendChild(u);
   };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) sh.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }).onfinish = done;
-  else dust(sh, done);
+  dust(sh, done);
 }
 function dust(sh, done, across) { // across: crumbles from left to right, like the slide
   const app = $('#app').getBoundingClientRect(), box = sh.getBoundingClientRect(), W = Math.round(box.width), H = Math.round(Math.min(box.height, app.bottom - box.top));
@@ -821,7 +820,7 @@ R.mellows = () => {
   const TINT = ['var(--surf)', '#F4CFB0', '#E3C6B2', 'var(--surf)', '#F4CFB0', '#E3C6B2']; // only the app's palette: sand, light peach, light clay
   const ref = refreshes(); let fresh = 0, total = 0;
   $('#cat-rows').innerHTML = D.CATS.map((c, i) => {
-    const open = [...DEMO.filter(p => p.cat === c.id), ...draw(c.id, ref)].filter(p => !S.hidden[p.id]).slice(0, 3), n = open.filter(p => !S.seen[p.id]).length; fresh += n; total += open.length;
+    const open = openSet(c.id, ref), n = open.filter(p => !S.seen[p.id]).length; fresh += n; total += open.length;
     return `<button class="tile" data-cat="${esc(c.id)}" style="--t:${TINT[i % TINT.length]};--i:${i}"><span class="new${n ? '' : ' done'}">${n ? n + ' new' : 'All read'}</span><span class="ti"><span class="cat-ic">${catIcon(c.id)}</span></span><b>${esc(c.id)}</b><span class="small">${esc(c.desc)}</span><span class="who">${open.map(p => `<span>${animal(p.animal)}</span>`).join('')}</span></button>`;
   }).join('');
   const read = total - fresh; // the count of new ones is the same every day, so say what changes: how much you've read
@@ -857,12 +856,17 @@ function draw(cat, ref) {
   return ref.sets[key].map(id => all.find(p => p.id === id)).filter(Boolean);
 }
 // each category shows the same three all day, new ones the next day
+function openSet(cat, ref) {
+  ref.open = ref.open || {}; const key = cat + '|' + (ref.used[cat] || 0);
+  if (!ref.open[key]) { ref.open[key] = [...DEMO.filter(p => p.cat === cat), ...draw(cat, ref)].filter(p => !S.hidden[p.id]).slice(0, 3).map(p => p.id); save(); }
+  return ref.open[key].map(id => D.FEED.find(p => p.id === id)).filter(p => p && !S.hidden[p.id]);
+}
 function refreshes() { if (!S.ref || S.ref.day !== today() || typeof S.ref.used !== 'object') S.ref = { day: today(), used: {} }; return S.ref; }
 if (location.search.includes('reset')) { delete S.ref; ['demo-ad', 'demo-mean'].forEach(id => delete S.hidden[id]); save(); } // for testing: .../v2/?reset
 R.list = () => {
   $('#list-h').textContent = listCat;
   const ref = refreshes(), base = feedFor(listCat);
-  const fresh = [...DEMO.filter(p => p.cat === listCat), ...draw(listCat, ref)].filter(p => !S.hidden[p.id]).slice(0, 3); // always 3 open
+  const fresh = openSet(listCat, ref); // the same 3 all day; a reported one just goes away
   const vis = [...fresh, ...(isOpen() ? base.slice(3, 6) : [])].filter(p => !S.hidden[p.id]), locked = isOpen() ? [] : base.slice(3, 6);
   if (!vis.length && !locked.length) {
     $('#list').innerHTML = `<div class="empty"><div style="width:84px;height:84px;margin:0 auto 14px">${animal('Snail')}</div><h3 style="margin:0 0 6px;font-size:22px">Nothing here.</h3><p class="small" style="margin:0 auto;max-width:280px">Nothing to catch up on. Take it easy.</p></div>`;
@@ -974,7 +978,6 @@ function guide(on) { if (on) $('#guide .gpage').scrollTop = 0; $('#guide').class
 $('#guide-btn').onclick = () => guide(true);
 $('#guide-x').onclick = () => guide(false);
 $('#guide-back').onclick = () => guide(false);
-$('#g-ani').innerHTML = animal('Panda');
 $('#g-path').innerHTML = D.DRIFT.map(([a]) => `<span>${animal(a)}</span>`).join('');
 $('#g-ash').innerHTML = ASHPIC;
 $('#p-howto').onclick = () => guide(true);
