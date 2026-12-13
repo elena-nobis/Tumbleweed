@@ -197,7 +197,7 @@ function go(name, o = {}) {
 function back() { const p = stack.pop(); show(p || 'home', true); }
 function show(name, isBack, o = {}) {
   if (cur === 'you' && name !== 'you') hintOn = false;
-  closeDay(); closeCompose(); closeMenu(); if (document.activeElement?.matches('[data-kb]')) document.activeElement.blur(); if (name !== 'record') stopRec(true); $('#popw').classList.remove('on'); clearTimeout(sentT);
+  closeDay(); closeCompose(); closeMenu(); if (document.activeElement?.matches('[data-kb]')) document.activeElement.blur(); if (name !== 'record') stopRec(true); $('#popw').classList.remove('on'); $('#ssheet').classList.remove('on'); $('#ssheet-catch').classList.remove('on'); clearTimeout(sentT);
   $$('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
   cur = name;
   const tab = NAV[name];
@@ -529,16 +529,70 @@ function closePart() { $('#dsec')?.classList.remove('on'); }
 // everything saved: the ones you bookmarked and the ones of past days, oldest first
 function savedAll() {
   const mine = Object.entries(S.kept || {}).map(([id, d]) => [d, D.FEED.find(p => p.id === id)]).filter(x => x[1]);
-  return [...Object.keys(byDate()).filter(d => d <= today()).flatMap(d => dayStats(d).saved.map(p => [d, p])), ...mine].sort((x, y) => x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0);
+  return [...Object.keys(byDate()).filter(d => d <= today()).flatMap(d => dayStats(d).saved.filter(p => !(S.kept || {})[p.id]).map(p => [d, p])), ...mine].sort((x, y) => x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0);
 }
-function openSaved(from, only) {
-  const every = savedAll(), all = only == null ? every.slice().reverse() : [every[only]];
+// your saved mellows live in folders: General, plus the ones you make
+const FTINT = ['#F4CFB0', '#E3C6B2', 'var(--surf)'];
+const BMK = '<svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.5h12v15l-6-4.5-6 4.5Z" fill="currentColor"/></svg>';
+const folders = () => [{ id: 'general', name: 'General' }, ...(S.folders || [])];
+const folderOf = p => (S.inFolder || {})[p.id] || 'general';
+const inFolder = f => savedAll().filter(([, p]) => (S.kept || {})[p.id] ? folderOf(p) === f : f === 'general').reverse();
+function makeFolder(name) {
+  name = name.trim().slice(0, 28); if (!name) return null;
+  const f = { id: 'f' + Date.now().toString(36), name };
+  (S.folders = S.folders || []).push(f); save(); return f;
+}
+const BACK = '<svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function savedHead(t, sub) { return `<div class="dsec-h"><button class="back" aria-label="Back">${BACK}</button><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></div>`; }
+// the folders, as square tiles like the Mellows categories
+function openSaved(from, typing) {
   const w = $('#dsec');
-  w.innerHTML = `<div class="dsec-h"><button class="back" aria-label="Back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span><b>${only == null ? 'Saved · ' + all.length : 'Saved'}</b><small>${only == null ? 'Mellows you kept' : esc(longDay(all[0][0]))}</small></span></div><div class="dsec-b">` +
-    (all.length ? all.map(([d, p]) => `<article class="dcard r"><div class="dk"><span class="av">${animal(p.animal)}</span>${esc(p.cat)} · ${esc(longDay(d))} · ${MARK}</div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></article>`).join('') : '<p class="small">Nothing saved yet.</p>') + '</div>';
-  const a = w.getBoundingClientRect(), r = from.getBoundingClientRect();
-  w.style.transformOrigin = `${r.left + r.width / 2 - a.left}px ${r.top + r.height / 2 - a.top}px`;
+  const tiles = folders().map((f, i) => {
+    const items = inFolder(f.id);
+    return `<button class="tile ftile" data-f="${esc(f.id)}" style="--t:${FTINT[i % FTINT.length]};--i:${i}"><span class="ti">${BMK}</span><b>${esc(f.name)}</b><span class="small">${items.length} saved</span><span class="who">${items.slice(0, 3).map(([, p]) => `<span>${animal(p.animal)}</span>`).join('')}</span></button>`;
+  }).join('') + `<button class="tile ftile new" data-new style="--i:${folders().length}"><span class="ti"><b>+</b></span><b>New folder</b><span class="small">Make your own archive</span></button>`;
+  w.innerHTML = savedHead('Saved', 'Your folders') + `<div class="dsec-b">${typing ? newForm() : ''}<div class="tiles ftiles">${tiles}</div></div>`;
+  if (from) { const a = w.getBoundingClientRect(), r = from.getBoundingClientRect(); w.style.transformOrigin = `${r.left + r.width / 2 - a.left}px ${r.top + r.height / 2 - a.top}px`; }
   w.classList.add('on'); w.querySelector('.back').onclick = closePart;
+  w.querySelectorAll('[data-f]').forEach(b => b.onclick = () => openFolder(b.dataset.f));
+  w.querySelector('[data-new]').onclick = () => openSaved(null, true);
+  if (typing) wireNew(w, f => { toast(`Folder “${f.name}” made.`); openSaved(); }, () => openSaved());
+}
+const newForm = () => `<div class="fnew"><label for="fname">Name your folder</label><input id="fname" type="text" data-kb inputmode="none" autocomplete="off" maxlength="28" placeholder="e.g. Rainy days"><div class="frow"><button class="no">Cancel</button><button class="go">Create</button></div></div>`;
+function wireNew(box, done, cancel) {
+  const inp = box.querySelector('#fname');
+  const ok = () => { const f = makeFolder(inp.value); if (!f) { inp.focus(); return; } inp.blur(); done(f); };
+  box.querySelector('.fnew .go').onclick = ok;
+  box.querySelector('.fnew .no').onclick = () => { inp.blur(); cancel(); };
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } });
+  setTimeout(() => TWKeyboard.focus(inp), 60);
+}
+// one folder: its mellows in full, newest first
+function openFolder(id) {
+  const w = $('#dsec'), f = folders().find(x => x.id === id), items = inFolder(id);
+  w.innerHTML = savedHead(f.name, `${items.length} saved`) + '<div class="dsec-b">' +
+    (items.length ? items.map(([d, p]) => `<article class="dcard r"><div class="dk"><span class="av">${animal(p.animal)}</span>${esc(p.cat)} · ${esc(longDay(d))}${S.kept[p.id] ? `<button class="fmove" data-mv="${esc(p.id)}">Move</button>` : ''}</div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></article>`).join('')
+      : '<p class="small">Nothing here yet. When you save a mellow, pick this folder.</p>') + '</div>';
+  w.querySelector('.back').onclick = () => openSaved();
+  w.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => saveSheet(D.FEED.find(p => p.id === b.dataset.mv), () => openFolder(id), 'Move to'));
+}
+// pick where to keep a mellow: General, one of your folders, or a new one
+function saveSheet(p, done, title) {
+  const sh = $('#ssheet'), c = $('#ssheet-catch');
+  const close = () => { sh.classList.remove('on'); c.classList.remove('on'); if (document.activeElement?.matches('[data-kb]')) document.activeElement.blur(); };
+  const pick = f => {
+    S.kept = S.kept || {}; if (!S.kept[p.id]) S.kept[p.id] = today();
+    (S.inFolder = S.inFolder || {})[p.id] = f.id; save(); close();
+    toast(`Saved in ${f.name}. Find it on You → Saved.`); done && done();
+  };
+  const list = () => {
+    sh.innerHTML = `<div class="grab"></div><h3>${title || 'Save to'}</h3><p class="sub">Pick a folder for “${esc(p.title)}”.</p>` +
+      folders().map((f, i) => `<button class="sopt" data-f="${esc(f.id)}" style="--t:${FTINT[i % FTINT.length]}"><span class="ti">${BMK}</span><span><b>${esc(f.name)}</b><small>${inFolder(f.id).length} saved${S.kept?.[p.id] && folderOf(p) === f.id ? ' · it’s here now' : ''}</small></span></button>`).join('') +
+      `<button class="sopt dash" data-new><span class="ti">+</span><span><b>New folder</b><small>Make it and save there</small></span></button>`;
+    sh.querySelectorAll('[data-f]').forEach(b => b.onclick = () => pick(folders().find(f => f.id === b.dataset.f)));
+    sh.querySelector('[data-new]').onclick = () => { sh.innerHTML = `<div class="grab"></div><h3>New folder</h3><p class="sub">“${esc(p.title)}” goes straight in.</p>` + newForm(); wireNew(sh, pick, list); };
+  };
+  list(); sh.classList.add('on'); c.classList.add('on'); c.onclick = close;
 }
 function closeWin() { closePart(); $('#dwin')?.classList.remove('on'); $('#dwin-catch')?.classList.remove('on'); $$('.entry').forEach(e => e.classList.remove('sel')); }
 $('#dwin-catch').onclick = closeWin;
@@ -784,6 +838,7 @@ $('#legend').onclick = () => {
   $('#pop').style.top = ($('#legend').getBoundingClientRect().bottom - $('#app').getBoundingClientRect().top + 6) + 'px';
 };
 $('#coin-btn').onclick = () => popover(`<b>Coins</b>${COIN_TEXT}`, $('#coin-btn'));
+$('#saved-btn').onclick = e => openSaved(e.currentTarget);
 $('#hint-x').onclick = () => { hintOn = false; $('#hint').hidden = true; };
 $('#me').onclick = () => go('drift');
 $('#p-name').addEventListener('input', e => { S.nick = e.target.value.trim() || 'You'; save(); });
@@ -815,11 +870,8 @@ R.mellows = () => {
     const open = openSet(c.id, ref), n = open.filter(p => !S.seen[p.id]).length; fresh += n; total += open.length;
     return `<button class="tile" data-cat="${esc(c.id)}" style="--t:${TINT[i % TINT.length]};--i:${i}"><span class="ti"><span class="cat-ic">${catIcon(c.id)}</span></span><b>${esc(c.id)}</b><span class="small">${esc(c.desc)}</span><span class="who">${open.map(p => `<span>${animal(p.animal)}</span>`).join('')}</span></button>`;
   }).join('');
-  const sv = savedAll(); $('#m-saved-n').textContent = sv.length ? `${sv.length} stories you kept` : 'Tap the bookmark on a mellow to keep it';
-  $('#m-saved-av').innerHTML = sv.slice(-3).reverse().map(([, p]) => `<span>${animal(p.animal)}</span>`).join('');
   const read = total - fresh; // the count of new ones is the same every day, so say what changes: how much you've read
 };
-$('#m-saved').onclick = e => openSaved(e.currentTarget);
 $('#banner-x').onclick = e => { e.stopPropagation(); S.banner = false; save(); $('#banner').hidden = true; };
 $('#cat-rows').addEventListener('click', e => { const r = e.target.closest('[data-cat]'); if (r) { listCat = r.dataset.cat; go('list'); } });
 
@@ -886,10 +938,9 @@ R.post = () => {
   $('#post').scrollTop = 0;
   // the bookmark in the corner keeps the mellow in your Saved
   $('#keep').onclick = () => {
-    const k = $('#keep'), on = !S.kept[p.id];
-    if (on) S.kept[p.id] = today(); else delete S.kept[p.id];
-    save(); k.classList.toggle('on', on); k.setAttribute('aria-pressed', on); k.innerHTML = on ? MARK : MARK0;
-    toast(on ? 'Saved. Find it in Mellows → Saved mellows.' : 'Removed from Saved.');
+    const k = $('#keep'), mark = on => { k.classList.toggle('on', on); k.setAttribute('aria-pressed', on); k.innerHTML = on ? MARK : MARK0; };
+    if (S.kept[p.id]) { delete S.kept[p.id]; if (S.inFolder) delete S.inFolder[p.id]; save(); mark(false); toast('Removed from Saved.'); return; }
+    saveSheet(p, () => mark(true));
   };
   $('#praise').onclick = () => {
     const b = $('#praise');
