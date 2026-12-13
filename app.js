@@ -1026,5 +1026,4 @@ $('#guide-back').onclick = () => guide(false);
 $('#g-path').innerHTML = D.DRIFT.map(([a]) => `<span>${animal(a)}</span>`).join('');
 $('#g-ash').innerHTML = ASHPIC;
 $('#p-howto').onclick = () => guide(true);
-$('#start').addEventListener('click', () => { if (!S.guided) setTimeout(() => guide(true), 900); });
 }
