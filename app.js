@@ -573,12 +573,6 @@ function dayLog() { if (!S.log || S.log.d !== today()) S.log = { d: today(), rea
 R.home = () => {
   const t = today(), m = byDate(), dt = parse(t), mon = addDays(t, -((dt.getDay() + 6) % 7));
   const days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i));
-  // today's progress: four small slow steps, nothing else
-  const tmine = m[t] || [], lg = dayLog(), steps = [
-    ['Write a mellow', tmine.some(p => p.kind === 'm')], ['Let out a bummer', tmine.some(p => p.kind === 'b')],
-    ['Read a mellow', lg.read.length > 0], ['Give a Right on', lg.right.length > 0]];
-  const done = steps.filter(x => x[1]).length;
-  $('#h-prog').innerHTML = `<div class="tp-h"><b>Today so far</b><span>${done} of 4</span></div><div class="tp-bar">${steps.map((x, k) => `<i class="${k < done ? 'on' : ''}"></i>`).join('')}</div><div class="tp-steps">${steps.map(([l, on]) => `<span class="${on ? 'on' : ''}"><i>${on ? '✓' : ''}</i>${l}</span>`).join('')}</div>`;
   $('#h-date').textContent = `${WEEK[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]}`;
   showQuote(); // fresh numbers every time you come back
   requestAnimationFrame(() => R.homeSlider && R.homeSlider());
