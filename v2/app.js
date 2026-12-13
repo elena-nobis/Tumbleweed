@@ -451,8 +451,8 @@ const MARK = '<svg class="mark" viewBox="0 0 16 18" aria-hidden="true"><path d="
 // each tab: the day, a dot for mellow and one for bummer (full when you posted one), the latest title and a bookmark if you saved something
 const ASHPIC = '<svg class="ashpic" viewBox="0 0 104 88" aria-hidden="true" fill="none" stroke-linecap="round"><path d="M46 44c-5-5 3-9-1-15s3-10 0-16" stroke="#8d847d" stroke-width="1.8" opacity=".45"/><path d="M60 46c4-6-3-8 1-14" stroke="#8d847d" stroke-width="1.8" opacity=".3"/><path d="M10 80c3-4 7-5 10-8 3-2 4-6 8-7s6 1 9-2 6-6 10-5 5 4 9 3 6-3 9-1 3 5 7 6 6 2 8 5 6 5 9 9z" fill="#a39992"/><path d="M24 80c3-3 6-6 10-7s5-3 9-4 6 1 9 0 5-2 8 0 4 4 7 5 5 3 7 6z" fill="#857b74"/><path d="M38 74l4-3 3 2M58 72l3-2 4 3M48 77l3-2" stroke="#3A2E2B" stroke-width="1.6" opacity=".45"/><circle cx="52" cy="75" r="2.4" fill="#D9793F" opacity=".85"/><circle cx="63" cy="77" r="1.5" fill="#E9A060" opacity=".75"/><g fill="#a39992"><circle cx="16" cy="70" r="1.4"/><circle cx="88" cy="66" r="1.2"/><circle cx="80" cy="56" r="1"/><circle cx="26" cy="60" r=".9"/><circle cx="94" cy="76" r="1.5"/><circle cx="6" cy="78" r="1.2"/></g></svg>';
 const burned = p => !!(S.burned && S.burned[p.id]);
-const row = (d, ps) => { const p = ps[ps.length - 1], dt = parse(d), m = ps.some(x => x.kind === 'm'), bs = ps.filter(x => x.kind === 'b'), b = bs.length, ash = b && bs.every(burned), sv = dayStats(d).saved.length;
-  return `<button class="entry${p.feel === 'cute' ? ' loved' : ''}${burned(p) ? ' ash' : ''}" data-d="${d}" aria-label="${esc(longDay(d))}"><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><span class="dots">${m ? '<i class="dot m on"></i>' : ''}${b ? `<i class="dot b on${ash ? ' ash' : ''}"></i>` : ''}</span><strong>${esc(p.title)}</strong>${sv ? MARK.replace('class="mark"', 'class="mark on"') : MARK0}</button>`; };
+const row = (d, ps) => { const p = ps[ps.length - 1], dt = parse(d), m = ps.some(x => x.kind === 'm'), bs = ps.filter(x => x.kind === 'b'), b = bs.length, ash = b && bs.every(burned);
+  return `<button class="entry${p.feel === 'cute' ? ' loved' : ''}${burned(p) ? ' ash' : ''}" data-d="${d}" aria-label="${esc(longDay(d))}"><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><span class="dots">${m ? '<i class="dot m on"></i>' : ''}${b ? `<i class="dot b on${ash ? ' ash' : ''}"></i>` : ''}</span><strong>${esc(p.title)}</strong></button>`; };
 // prototype: what you read, liked and saved each day is made up, the same for a given day every time
 function dayStats(d) {
   let h = 0; for (const c of d) h = (h * 31 + c.charCodeAt(0)) | 0;
@@ -627,13 +627,11 @@ function renderCal(keep) { // keep: leave the list where the person had scrolled
     (mine.length > 2 ? `<button class="tmore">+${mine.length - 2} more</button>` : '');
   let month = '', html = '';
   const head = d => { const x = parse(d), name = MONTHS[x.getMonth()] + ' ' + x.getFullYear(); if (name !== month) { month = name; html += `<div class="mh">${name}</div>`; } };
-  if (calFilter === 's') savedAll().forEach(([d, p], k) => { const dt = parse(d); head(d);
-    html += `<button class="entry sv" data-sv="${k}" aria-label="${esc(longDay(d))}"><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><span class="dots"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1.5 1h9v12L6 9.8 1.5 13Z" fill="currentColor"/></svg></span><strong>${esc(p.title)}</strong><span class="av">${animal(p.animal)}</span></button>`; });
-  else Object.keys(m).filter(d => d <= t).sort().forEach(d => { // oldest on top, today at the bottom; the filter keeps only mellows or only bummers
+  Object.keys(m).filter(d => d <= t).sort().forEach(d => { // oldest on top, today at the bottom; the filter keeps only mellows or only bummers
     const ps = calFilter === 'all' ? m[d] : m[d].filter(x => x.kind === calFilter); if (!ps.length) return;
     head(d); html += row(d, ps);
   });
-  if (!html) html = `<p class="small" style="text-align:center;margin:24px 0">${{ b: 'No bummers yet.', m: 'No mellows yet.', s: 'Nothing saved yet. Tap the bookmark on a mellow to keep it.' }[calFilter] || ''}</p>`;
+  if (!html) html = `<p class="small" style="text-align:center;margin:24px 0">${{ b: 'No bummers yet.', m: 'No mellows yet.' }[calFilter] || ''}</p>`;
   $('#past').innerHTML = html;
   if (keep && !atNow) list.scrollTop = was; else requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
 }
@@ -695,7 +693,7 @@ function showDay(d, i) {
   if (isM) sh.insertAdjacentHTML('beforeend', '<p class="hint">Slide up for more</p>');
   $$('.entry').forEach(e => e.classList.toggle('sel', e.dataset.d === d));
 }
-$('#months').addEventListener('click', e => { const b = e.target.closest('.entry'); if (!b) return; if (b.dataset.sv) openSaved(b, +b.dataset.sv); else openWin(b); });
+$('#months').addEventListener('click', e => { const b = e.target.closest('.entry'); if (!b) return; openPart(b.dataset.d, 0, b); }); // straight to your day: saved mellows live in Mellows now
 $('#todaycard').addEventListener('click', e => { const b = e.target.closest('.tline'); if (b) showDay(today(), +b.dataset.i); else if (e.target.closest('.tmore')) showDay(today(), 0); });
 $('#dsheet-in').addEventListener('click', e => {
   if (e.target.closest('[data-close]')) return closeDay();
@@ -823,8 +821,11 @@ R.mellows = () => {
     const open = openSet(c.id, ref), n = open.filter(p => !S.seen[p.id]).length; fresh += n; total += open.length;
     return `<button class="tile" data-cat="${esc(c.id)}" style="--t:${TINT[i % TINT.length]};--i:${i}"><span class="ti"><span class="cat-ic">${catIcon(c.id)}</span></span><b>${esc(c.id)}</b><span class="small">${esc(c.desc)}</span><span class="who">${open.map(p => `<span>${animal(p.animal)}</span>`).join('')}</span></button>`;
   }).join('');
+  const sv = savedAll(); $('#m-saved-n').textContent = sv.length ? `${sv.length} stories you kept` : 'Tap the bookmark on a mellow to keep it';
+  $('#m-saved-av').innerHTML = sv.slice(-3).reverse().map(([, p]) => `<span>${animal(p.animal)}</span>`).join('');
   const read = total - fresh; // the count of new ones is the same every day, so say what changes: how much you've read
 };
+$('#m-saved').onclick = e => openSaved(e.currentTarget);
 $('#banner-x').onclick = e => { e.stopPropagation(); S.banner = false; save(); $('#banner').hidden = true; };
 $('#cat-rows').addEventListener('click', e => { const r = e.target.closest('[data-cat]'); if (r) { listCat = r.dataset.cat; go('list'); } });
 
@@ -894,7 +895,7 @@ R.post = () => {
     const k = $('#keep'), on = !S.kept[p.id];
     if (on) S.kept[p.id] = today(); else delete S.kept[p.id];
     save(); k.classList.toggle('on', on); k.setAttribute('aria-pressed', on); k.innerHTML = on ? MARK : MARK0;
-    toast(on ? 'Saved. You’ll find it in your profile.' : 'Removed from Saved.');
+    toast(on ? 'Saved. Find it in Mellows → Saved mellows.' : 'Removed from Saved.');
   };
   $('#praise').onclick = () => {
     const b = $('#praise');
