@@ -1,11 +1,12 @@
 // Tumbleweed service worker: keeps the app working offline once it has been opened.
-const CACHE = 'tumbleweed-new-v68';
-const SHELL = ['./', 'index.html', 'app.js?v=68', 'stories/friendship.js?v=68', 'stories/family.js?v=68', 'stories/arts-and-crafts.js?v=68', 'stories/nature.js?v=68', 'stories/love.js?v=68', 'stories/sanctuary.js?v=68', 'bummers.js?v=68', 'data.js?v=68', 'keyboard.js?v=68', 'manifest.webmanifest', 'icon-192.png?v=22', 'icon-512.png?v=22', 'icon-180.png?v=22', 'young-serif-latin-400-normal.woff2', 'figtree-latin-400-normal.woff2', 'figtree-latin-500-normal.woff2', 'figtree-latin-600-normal.woff2', 'figtree-latin-700-normal.woff2'];
+const CACHE = 'tumbleweed-new-v69';
+const SHELL = ['./', 'index.html', 'app.js?v=69', 'stories/friendship.js?v=69', 'stories/family.js?v=69', 'stories/arts-and-crafts.js?v=69', 'stories/nature.js?v=69', 'stories/love.js?v=69', 'stories/sanctuary.js?v=69', 'bummers.js?v=69', 'data.js?v=69', 'keyboard.js?v=69', 'manifest.webmanifest', 'icon-192.png?v=22', 'icon-512.png?v=22', 'icon-180.png?v=22', 'young-serif-latin-400-normal.woff2', 'figtree-latin-400-normal.woff2', 'figtree-latin-500-normal.woff2', 'figtree-latin-600-normal.woff2', 'figtree-latin-700-normal.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('tumbleweed-new-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(fetch(e.request).then(res => {
+  // always ask the site for the latest copy (GitHub Pages lets phones keep an old page for 10 minutes otherwise)
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
     return res;
   }).catch(() => caches.match(e.request).then(hit => hit || caches.match('index.html'))));
