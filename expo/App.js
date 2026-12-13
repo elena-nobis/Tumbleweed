@@ -7,7 +7,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { WebView } from 'react-native-webview';
 import { requestRecordingPermissionsAsync } from 'expo-audio';
 
-const URL = 'https://elena-nobis.github.io/Tumbleweed/v2/';
+const URL = 'https://elena-nobis.github.io/Tumbleweed/';
 const BG = '#F4EBD3';
 const INK = '#3A2E2B';
 

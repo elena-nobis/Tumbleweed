@@ -1,6 +1,6 @@
 # Tumbleweed in Expo Go
 
-A small Expo app that opens the Tumbleweed web app (https://elena-nobis.github.io/Tumbleweed/v2/) full screen.
+A small Expo app that opens the Tumbleweed web app (https://elena-nobis.github.io/Tumbleweed/) full screen.
 Every change pushed to the site shows up in the app too: there is no need to touch this folder.
 
 ## Open it on your phone
