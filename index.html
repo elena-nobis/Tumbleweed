@@ -547,6 +547,7 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 </section>
 
 <style>
+.msaved.bottom{margin:8px 0 24px}
 .msaved{display:flex;align-items:center;gap:12px;width:100%;margin:4px 0 12px;padding:12px 14px;border-radius:18px;background:var(--sheet);box-shadow:0 2px 0 var(--line);text-align:left;flex:none;transition:transform .15s}.msaved:active{transform:scale(.98)}
 .ms-ic{width:40px;height:40px;border-radius:12px;background:var(--ink);color:var(--sheet);display:grid;place-items:center;flex:none}.ms-ic svg{width:15px;height:17px}
 .ms-t{flex:1;min-width:0}.ms-t b{display:block;font-size:16px}.ms-t small{font-size:12.5px;color:var(--ink2)}
@@ -581,8 +582,8 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
   <div class="scroll">
     <div class="hday"><span class="big display">Mellows</span></div>
     <div class="banner" id="banner"><button class="x" id="banner-x" aria-label="Hide">×</button><h3>Got a story?</h3><p>Share a good, slow moment.</p><button class="btn" data-go="write">Write</button></div>
-    <button class="msaved" id="m-saved"><span class="ms-ic"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.5h12v15l-6-4.5-6 4.5Z" fill="currentColor"/></svg></span><span class="ms-t"><b>Saved mellows</b><small id="m-saved-n">Stories you kept</small></span><span class="ms-avs" id="m-saved-av"></span><span class="chev">›</span></button>
     <div id="cat-rows" class="tiles"></div>
+    <button class="msaved bottom" id="m-saved"><span class="ms-ic"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.5h12v15l-6-4.5-6 4.5Z" fill="currentColor"/></svg></span><span class="ms-t"><b>Saved mellows</b><small id="m-saved-n">Stories you kept</small></span><span class="ms-avs" id="m-saved-av"></span><span class="chev">›</span></button>
   </div>
 </section>
 
@@ -761,7 +762,7 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
     <p class="g-note">The audio of a bummer is never saved, only a short summary.</p></div>
   <div class="g-sec"><span class="g-n">2</span><h4>Home is today</h4><p>Pick Mellow or Bummer with the slider and start. “Today so far” fills up with four small steps: write, let out, read, give a Right on.</p>
     <div class="g-steps"><u class="on"></u><u class="on"></u><u></u><u></u></div></div>
-  <div class="g-sec"><span class="g-n">3</span><h4>Read the Mellows</h4><p>Other people’s slow moments, by category. Say <b>Right on</b> to the ones you like. Tap the bookmark to keep one: you’ll find it in <b>Saved mellows</b>, at the top of Mellows.</p></div>
+  <div class="g-sec"><span class="g-n">3</span><h4>Read the Mellows</h4><p>Other people’s slow moments, by category. Say <b>Right on</b> to the ones you like. Tap the bookmark to keep one: you’ll find it in <b>Saved mellows</b>, at the bottom of Mellows.</p></div>
   <div class="g-sec"><span class="g-n">4</span><h4>Your animal grows slower</h4><p>Every Right on your mellows get helps your animal change. It starts fast and gets slower and slower.</p><div class="g-path" id="g-path"></div></div>
   <div class="g-sec"><span class="g-n">5</span><h4>Your days</h4><p>On You, the calendar keeps every day: the newest is at the bottom, drag down to go back in time. Filter it to see only your mellows or only your bummers.</p></div>
   <div class="g-sec"><span class="g-n">6</span><h4>Let a bummer go</h4><div class="g-row"><p>From the day after, open a bummer and slide it to the right. It crumbles away and only ashes stay.</p><span id="g-ash"></span></div></div>
