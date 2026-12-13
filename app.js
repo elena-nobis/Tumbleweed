@@ -70,7 +70,7 @@ function stopAnims() { anims.forEach(a => a.cancel()); anims = []; }
 const play = (el, kf, dur, extra = {}) => { const a = el.animate(kf, { duration: dur * 1000, iterations: Infinity, ...extra }); anims.push(a); return a; };
 
 // Rolls in from the left, three hops (slow rise, quick drop, a squash and a puff of dust on every landing), rolls out right.
-function playRoll(stage, whole) { // whole: never leaves the screen, so it is never cut
+function playRoll(stage, whole, slow = 1) { // whole: never leaves the screen, so it is never cut
   stopAnims();
   const W = stage.clientWidth, H = stage.clientHeight, S = 84, ground = H - 26, R = S / 2;
   stage.innerHTML = `<div class="ground"></div><div class="shadow"></div>${[0, 1, 2].map(i => `<div class="dust d${i}"><i></i><i></i><i></i></div>`).join('')}<div class="mover"><div class="squash"><svg viewBox="-50 -50 100 100" style="overflow:visible">${BUSH}</svg></div></div>`;
@@ -93,14 +93,14 @@ function playRoll(stage, whole) { // whole: never leaves the screen, so it is ne
     let s = 1; for (const L of landings) { const d = t - L; if (d >= 0 && d < .22) s = 1 - .14 * Math.sin(d / .22 * Math.PI); }
     kq.push({ offset: i / n, transform: `scale(${(2 - s).toFixed(3)},${s.toFixed(3)})` });
   }
-  play(m, kf, T); play(sh, ks, T); play(sq, kq, T);
-  if (whole) play(m, [{ offset: 0, opacity: 0 }, { offset: .07, opacity: 1 }, { offset: .9, opacity: 1 }, { offset: 1, opacity: 0 }], T);
+  play(m, kf, T * slow); play(sh, ks, T * slow); play(sq, kq, T * slow);
+  if (whole) play(m, [{ offset: 0, opacity: 0 }, { offset: .07, opacity: 1 }, { offset: .9, opacity: 1 }, { offset: 1, opacity: 0 }], T * slow);
   stage.querySelectorAll('.dust').forEach((d, k) => {
     const L = landings[k], x = xAt(L) + S / 2;
     d.style.left = x + 'px'; d.style.top = ground + 'px';
     d.querySelectorAll('i').forEach((p, j) => {
       const dx = (j - 1) * 22, o = L / T;
-      play(p, [{ offset: 0, opacity: 0, transform: 'translate(0,0) scale(.3)' }, { offset: o, opacity: 0, transform: 'translate(0,0) scale(.3)' }, { offset: o + .015, opacity: .5, transform: `translate(${dx * .4}px,-4px) scale(.7)` }, { offset: Math.min(.99, o + .12), opacity: 0, transform: `translate(${dx}px,-14px) scale(1.5)` }, { offset: 1, opacity: 0, transform: `translate(${dx}px,-14px) scale(1.5)` }], T);
+      play(p, [{ offset: 0, opacity: 0, transform: 'translate(0,0) scale(.3)' }, { offset: o, opacity: 0, transform: 'translate(0,0) scale(.3)' }, { offset: o + .015, opacity: .5, transform: `translate(${dx * .4}px,-4px) scale(.7)` }, { offset: Math.min(.99, o + .12), opacity: 0, transform: `translate(${dx}px,-14px) scale(1.5)` }, { offset: 1, opacity: 0, transform: `translate(${dx}px,-14px) scale(1.5)` }], T * slow);
     });
   });
 }
@@ -983,12 +983,14 @@ $$('.weed-logo').forEach(i => i.innerHTML = WEED(2));
 S.opens = (S.opens || 0) + 1; save();
 show('home');
 hintOn = true;
-$('#splash').classList.add('on'); requestAnimationFrame(() => playRoll($('#splash-stage')));
-setTimeout(() => $('#splash').classList.add('ready'), 2000); // the button turns up after the first roll
-$('#start').onclick = () => {
-  $('#splash').classList.add('leaving'); // fades away onto the home screen
+// the weed rolls by a little slower, the line turns up, then it all fades onto Home by itself
+const SLOW = 1.25;
+$('#splash').classList.add('on'); requestAnimationFrame(() => playRoll($('#splash-stage'), false, SLOW));
+setTimeout(() => $('#splash').classList.add('ready'), 1700);
+setTimeout(() => {
+  $('#splash').classList.add('leaving');
   setTimeout(() => { stopAnims(); $('#splash').classList.remove('on', 'ready', 'leaving'); }, 820);
-};
+}, 4.3 * SLOW * 1000);
 // Phone back button / gesture stays inside the app, like a native one (matters most when launched from the home screen).
 const anyOverlay = () => {
   if ($('#dsheet').classList.contains('on')) { closeDay(); return true; }
