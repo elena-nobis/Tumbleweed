@@ -416,7 +416,7 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 <!-- You: today and past days -->
 <section class="screen nav-pad" id="s-you">
   <div class="ytop">
-    <div class="yhero"><span class="ani" id="me-ani"></span><div><b id="me-nick">You</b><span id="me-sub">Your animal: Panda</span></div><div class="yacts"><button class="ysave" id="saved-btn" aria-label="Your saved mellows"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.5h12v15l-6-4.5-6 4.5Z" fill="currentColor"/></svg></button><button class="coin ycoin" id="coin-btn" aria-label="Your coins, how they work"><span class="goldslot"></span><span id="coin-n">1 coin</span></button></div></div>
+    <div class="yhero"><span class="ani" id="me-ani"></span><div><b id="me-nick">You</b><span id="me-sub">Your animal: Panda</span></div><div class="yacts"><button class="ysave" id="saved-btn" aria-label="Your saved mellows"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.5h12v15l-6-4.5-6 4.5Z" fill="currentColor"/></svg><em>Saved</em></button><button class="coin ycoin" id="coin-btn" aria-label="Your coins, how they work"><span class="goldslot"></span><span id="coin-n">1 coin</span></button></div></div>
     <button class="yedit" id="me" aria-label="Edit your profile"><span class="ye-ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5l5 5L11 22H6v-5z"/><path d="M15 8l5 5"/></svg></span><b>Edit profile</b><small>Name, your animal, help</small><span class="ye-go">›</span></button>
   </div>
   <div class="hintcard" id="hint" hidden><span>Tap Edit profile to change your name. Post 7 days in a row to earn a coin.</span><button id="hint-x" aria-label="Close hint">×</button></div>
@@ -425,7 +425,7 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
     <div class="htile" style="--t:var(--surf);--i:0"><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="6" width="19" height="17" rx="3"/><path d="M4.5 11.5h19M10 3.5v5M18 3.5v5"/></svg></span><b><span id="y-week-n">0</span>/7</b><span class="small">days this week</span><span class="pm-days" id="y-week"></span><span class="small yroll" id="me-roll"></span></div>
     <div class="htile" style="--t:#F4CFB0;--i:1"><span class="ti ani" id="y-ani"></span><b id="y-next">Next</b><span class="small">Growing slowly</span><span class="pm-bar"><u id="y-bar"></u></span></div>
   </div>
-  <div class="ycal-h"><h4 class="ysec">Calendar</h4><button class="legend" id="legend" aria-label="What are Mellow and Bummer?"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 8v5M9 5v.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+  <div class="ycal-h"><h4 class="ysec">Calendar</h4></div>
   <div class="cfilter" id="cfilter" role="tablist" aria-label="Show"><button data-f="all" class="on">All</button><button data-f="m"><i class="dot m on"></i>Mellows</button><button data-f="b"><i class="dot b on"></i>Bummers</button></div>
   <div class="months" id="months"><div id="past"></div><div class="todaycard" id="todaycard" hidden></div></div>
 </section>
@@ -449,9 +449,9 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .ycoin{flex:none;align-self:flex-start;margin-top:4px;min-height:0;padding:4px 12px 4px 4px;gap:7px;font-size:14px;box-shadow:inset 0 0 0 2px #C8901F}
 .ycoin .goldslot,.ycoin .goldslot svg{display:flex;width:26px;height:26px}
 .yhero .ycoin span{margin:0;font-size:14px;color:var(--ink)}
-.yhero .yacts{display:flex;align-items:center;gap:8px;flex:none;align-self:flex-start;margin-top:4px}
+.yhero .yacts{display:flex;flex-direction:column;align-items:stretch;gap:8px;flex:none;align-self:flex-start;margin-top:4px}
 .yacts .ycoin{margin-top:0}
-.yhero .ysave{display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:99px;background:var(--sheet);box-shadow:inset 0 0 0 2px var(--line);color:var(--ink);transition:transform .15s}.ysave:active{transform:scale(.94)}
+.yhero .ysave{display:flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px 0 11px;border-radius:99px;background:var(--sheet);box-shadow:inset 0 0 0 2px var(--line);color:var(--ink);transition:transform .15s}.ysave:active{transform:scale(.94)}
 .yhero .ysave svg{flex:none;display:block;width:14px;height:16px;color:var(--ink)}
 .yhero .ysave em{font-style:normal;font-size:14px;font-weight:700;margin:0}
 .ftiles{margin:2px 0 8px}
@@ -806,15 +806,15 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
 </div>
 <div class="rotate"><div><div class="weed-ic" style="width:80px;height:80px;margin:0 auto 12px;color:var(--ink)"></div><p style="margin:0;font-weight:600;font-size:18px">Turn your phone upright.</p><p class="small" style="margin:4px 0 0">Tumbleweed only rolls one way.</p></div></div>
 
-<script src="stories/friendship.js?v=79"></script>
-<script src="stories/family.js?v=79"></script>
-<script src="stories/arts-and-crafts.js?v=79"></script>
-<script src="stories/nature.js?v=79"></script>
-<script src="stories/love.js?v=79"></script>
-<script src="stories/sanctuary.js?v=79"></script>
-<script src="bummers.js?v=79"></script>
-<script src="data.js?v=79"></script>
-<script src="keyboard.js?v=79"></script>
-<script src="app.js?v=79"></script>
+<script src="stories/friendship.js?v=80"></script>
+<script src="stories/family.js?v=80"></script>
+<script src="stories/arts-and-crafts.js?v=80"></script>
+<script src="stories/nature.js?v=80"></script>
+<script src="stories/love.js?v=80"></script>
+<script src="stories/sanctuary.js?v=80"></script>
+<script src="bummers.js?v=80"></script>
+<script src="data.js?v=80"></script>
+<script src="keyboard.js?v=80"></script>
+<script src="app.js?v=80"></script>
 </body>
 </html>

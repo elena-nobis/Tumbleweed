@@ -547,11 +547,11 @@ function savedHead(t, sub) { return `<div class="dsec-h"><button class="back" ar
 // the folders, as square tiles like the Mellows categories
 function openSaved(from, typing) {
   const w = $('#dsec');
-  const tiles = folders().map((f, i) => {
+  const tiles = `<button class="tile ftile new" data-new style="--i:0"><span class="ti"><b>+</b></span><b>New folder</b><span class="small">Make your own archive</span></button>` + folders().map((f, i) => {
     const items = inFolder(f.id);
-    return `<button class="tile ftile" data-f="${esc(f.id)}" style="--t:${FTINT[i % FTINT.length]};--i:${i}"><span class="ti">${BMK}</span><b>${esc(f.name)}</b><span class="small">${items.length} saved</span><span class="who">${items.slice(0, 3).map(([, p]) => `<span>${animal(p.animal)}</span>`).join('')}</span></button>`;
-  }).join('') + `<button class="tile ftile new" data-new style="--i:${folders().length}"><span class="ti"><b>+</b></span><b>New folder</b><span class="small">Make your own archive</span></button>`;
-  w.innerHTML = savedHead('Saved', 'Your folders') + `<div class="dsec-b">${typing ? newForm() : ''}<div class="tiles ftiles">${tiles}</div></div>`;
+    return `<button class="tile ftile" data-f="${esc(f.id)}" style="--t:${FTINT[i % FTINT.length]};--i:${i + 1}"><span class="ti">${BMK}</span><b>${esc(f.name)}</b><span class="small">${items.length} saved</span><span class="who">${items.slice(0, 3).map(([, p]) => `<span>${animal(p.animal)}</span>`).join('')}</span></button>`;
+  }).join('');
+  w.innerHTML = savedHead('Saved mellows', 'Your folders') + `<div class="dsec-b">${typing ? newForm() : ''}<div class="tiles ftiles">${tiles}</div></div>`;
   if (from) { const a = w.getBoundingClientRect(), r = from.getBoundingClientRect(); w.style.transformOrigin = `${r.left + r.width / 2 - a.left}px ${r.top + r.height / 2 - a.top}px`; }
   w.classList.add('on'); w.querySelector('.back').onclick = closePart;
   w.querySelectorAll('[data-f]').forEach(b => b.onclick = () => openFolder(b.dataset.f));
@@ -833,7 +833,7 @@ $('#drawer').addEventListener('click', e => { if (e.target.id === 'drawer') clos
 let dy0 = null;
 $('#drawer').addEventListener('touchstart', e => dy0 = e.touches[0].clientY, { passive: true });
 $('#drawer').addEventListener('touchend', e => { if (dy0 !== null && e.changedTouches[0].clientY - dy0 > 50) closeCompose(); dy0 = null; });
-$('#legend').onclick = () => {
+($('#legend') || {}).onclick = () => {
   popover(`<div class="kinds"><b>Two kinds of moments</b><p><i class="dot m"></i><span><b>Mellow</b>: a good, slow moment. You write it, others can read it.</span></p><p><i class="dot b"></i><span><b>Bummer</b>: something to get off your chest. You say it, only you see it. The audio is never saved, only a short summary of what you said.</span></p></div>`);
   $('#pop').style.top = ($('#legend').getBoundingClientRect().bottom - $('#app').getBoundingClientRect().top + 6) + 'px';
 };
