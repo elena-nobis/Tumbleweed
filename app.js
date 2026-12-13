@@ -968,9 +968,8 @@ function drawNav() {
   $('#nav-shape .bar').setAttribute('d', `M${l} ${y + c} A${c} ${c} 0 0 1 ${l + c} ${y} H${cx - d} A${f} ${f} 0 0 0 ${cx - tx} ${ty} A${R} ${R} 0 0 1 ${cx + tx} ${ty} A${f} ${f} 0 0 0 ${cx + d} ${y} H${r - c} A${c} ${c} 0 0 1 ${r} ${y + c} V${b - c} A${c} ${c} 0 0 1 ${r - c} ${b} H${l + c} A${c} ${c} 0 0 1 ${l} ${b - c} Z`);
 }
 new ResizeObserver(drawNav).observe($('#nav'));
-// a short tour of the app: shown once, then from the ? on Home
+// a short tour of the app: shown once, then from Edit profile → Help
 function guide(on) { if (on) $('#guide .gpage').scrollTop = 0; $('#guide').classList.toggle('on', on); if (!on && !S.guided) { S.guided = true; save(); } }
-$('#guide-btn').onclick = () => guide(true);
 $('#guide-x').onclick = () => guide(false);
 $('#guide-back').onclick = () => guide(false);
 $('#g-path').innerHTML = D.DRIFT.map(([a]) => `<span>${animal(a)}</span>`).join('');

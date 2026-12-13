@@ -266,8 +266,6 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .htop{align-items:flex-start;margin:10px 0 16px}
 .htop .big{display:block;font-size:clamp(56px,17vw,68px);line-height:.95;letter-spacing:-.01em;animation:trise .5s cubic-bezier(.2,.8,.2,1) both}
 .htop .hdate{display:block;margin-top:6px;font-size:16px;font-weight:600;color:var(--ink2)}
-.htop .guide-btn{margin-top:8px}
-.guide-btn{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1.8px var(--ink);font-weight:700;font-size:16px}
 .guide{position:absolute;inset:0;z-index:45;background:var(--bg);opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
 .guide.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
 .gpage{height:100%;overflow-y:auto;scrollbar-width:none;padding:calc(var(--top) + 6px) var(--m) calc(var(--bot) + 24px)}
@@ -383,7 +381,7 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 </style>
 <!-- Home: Today on top, how you're doing, then a slider to pick mellow or bummer -->
 <section class="screen nav-pad" id="s-home">
-  <div class="hday htop"><span><span class="big display">Today</span><span class="hdate" id="h-date"></span></span><button class="guide-btn" id="guide-btn" aria-label="How Tumbleweed works">?</button></div>
+  <div class="hday htop"><span><span class="big display">Today</span><span class="hdate" id="h-date"></span></span></div>
   <div class="quote" id="h-quote" style="--i:0"><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5c.8 4.9 2.6 6.7 7.5 7.5-4.9.8-6.7 2.6-7.5 7.5-.8-4.9-2.6-6.7-7.5-7.5 4.9-.8 6.7-2.6 7.5-7.5ZM21.5 18.5c.4 2 1 2.6 3 3-2 .4-2.6 1-3 3-.4-2-1-2.6-3-3 2-.4 2.6-1 3-3Z"/></svg></span><div><small>How you’re doing</small><span id="h-quote-t"></span></div></div>
   <div class="hbox">
   <div class="kswitch" id="kswitch" role="tablist" aria-label="Mellow or bummer"><i class="thumb" id="kthumb"></i><button role="tab" data-k="0" aria-selected="true">Mellow</button><button role="tab" data-k="1" aria-selected="false">Bummer</button></div>
