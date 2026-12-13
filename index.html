@@ -636,7 +636,12 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 <style>
 .post{padding:6px 0 0}
 .post h2{font-size:clamp(22px,6.6vw,26px);line-height:1.2;margin:0 0 12px}
-.post-h{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.post-h{display:block}
+.pacts{display:flex;align-items:center;gap:10px;margin:22px 0 8px}
+.ron{flex:1;min-height:50px;border-radius:14px;background:transparent;box-shadow:inset 0 0 0 2px var(--clay);color:var(--ink);font-weight:600;font-size:17px;transition:background .2s,box-shadow .2s}
+.ron.on{background:var(--clay);box-shadow:inset 0 0 0 2px var(--clay);animation:ronpop .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes ronpop{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
+.pacts .keep{width:50px;height:50px;margin:0;flex:none;border-radius:14px;box-shadow:inset 0 0 0 2px var(--line)}
 .keep{width:40px;height:40px;margin-top:-4px;display:grid;place-items:center;border-radius:12px;color:var(--ink)}
 .keep .mark{width:20px;height:22px}.keep:active{transform:scale(.9)}
 .keep.on .mark{animation:keepin .3s cubic-bezier(.3,1.5,.5,1)}
@@ -808,15 +813,15 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
 </div>
 <div class="rotate"><div><div class="weed-ic" style="width:80px;height:80px;margin:0 auto 12px;color:var(--ink)"></div><p style="margin:0;font-weight:600;font-size:18px">Turn your phone upright.</p><p class="small" style="margin:4px 0 0">Tumbleweed only rolls one way.</p></div></div>
 
-<script src="stories/friendship.js?v=82"></script>
-<script src="stories/family.js?v=82"></script>
-<script src="stories/arts-and-crafts.js?v=82"></script>
-<script src="stories/nature.js?v=82"></script>
-<script src="stories/love.js?v=82"></script>
-<script src="stories/sanctuary.js?v=82"></script>
-<script src="bummers.js?v=82"></script>
-<script src="data.js?v=82"></script>
-<script src="keyboard.js?v=82"></script>
-<script src="app.js?v=82"></script>
+<script src="stories/friendship.js?v=83"></script>
+<script src="stories/family.js?v=83"></script>
+<script src="stories/arts-and-crafts.js?v=83"></script>
+<script src="stories/nature.js?v=83"></script>
+<script src="stories/love.js?v=83"></script>
+<script src="stories/sanctuary.js?v=83"></script>
+<script src="bummers.js?v=83"></script>
+<script src="data.js?v=83"></script>
+<script src="keyboard.js?v=83"></script>
+<script src="app.js?v=83"></script>
 </body>
 </html>

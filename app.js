@@ -934,7 +934,7 @@ R.post = () => {
   S.seen[p.id] = true; { const lg = dayLog(); if (!lg.read.includes(p.id)) lg.read.push(p.id); } save();
   const on = !!S.praised[p.id];
   S.kept = S.kept || {}; const kept = !!S.kept[p.id];
-  $('#post').innerHTML = `<article class="post"><div class="post-h"><h2>${esc(p.title)}</h2><button class="keep${kept ? ' on' : ''}" id="keep" aria-pressed="${kept}" aria-label="Save this mellow">${kept ? MARK : MARK0}</button></div><p>${esc(p.body)}</p></article><button class="btn${on ? ' pressed' : ''}" id="praise" aria-pressed="${on}" style="width:100%;margin:22px 0 8px">Right on</button>`;
+  $('#post').innerHTML = `<article class="post"><div class="post-h"><h2>${esc(p.title)}</h2></div><p>${esc(p.body)}</p></article><div class="pacts"><button class="ron${on ? ' on' : ''}" id="praise" aria-pressed="${on}">Right on</button><button class="keep${kept ? ' on' : ''}" id="keep" aria-pressed="${kept}" aria-label="Save this mellow">${kept ? MARK : MARK0}</button></div>`;
   $('#post').scrollTop = 0;
   // the bookmark in the corner keeps the mellow in your Saved
   $('#keep').onclick = () => {
@@ -944,15 +944,15 @@ R.post = () => {
   };
   $('#praise').onclick = () => {
     const b = $('#praise');
+    // like a like: tap to colour it in, tap again to take it back; you stay on the mellow
     if (S.praised[p.id]) {
-      delete S.praised[p.id]; delete S.seen[p.id]; save(); b.classList.remove('pressed'); b.setAttribute('aria-pressed', false);
-      b.blur(); setTimeout(() => { if (cur === 'post') back(); }, 350); return;
+      delete S.praised[p.id]; { const lg = dayLog(); lg.right = lg.right.filter(x => x !== p.id); } save(); b.classList.remove('on'); b.setAttribute('aria-pressed', false); b.blur(); return;
     }
-    S.praised[p.id] = true; { const lg = dayLog(); if (!lg.right.includes(p.id)) lg.right.push(p.id); } save(); b.classList.add('pressed'); b.setAttribute('aria-pressed', true);
-    // the Right on! moment: the animal cheers up, then everything dissolves back to the list
+    S.praised[p.id] = true; { const lg = dayLog(); if (!lg.right.includes(p.id)) lg.right.push(p.id); } save(); b.classList.add('on'); b.setAttribute('aria-pressed', true);
+    // the Right on! moment: the animal cheers up for a second, then you're back on the same mellow
     const y = $('#yay'); $('#yay-ani').innerHTML = animal(p.animal, true) + RAYS;
     y.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => y.classList.add('show')));
-    setTimeout(() => { if (cur === 'post') back(); y.classList.remove('show'); setTimeout(() => y.classList.remove('on'), 380); }, 1300);
+    setTimeout(() => { y.classList.remove('show'); setTimeout(() => y.classList.remove('on'), 380); }, 1300);
   };
 };
 const WARN = '<svg width="20" height="18" viewBox="0 0 22 20" aria-hidden="true"><path d="M11 1.5 21 18.5H1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 7.5v5M11 15v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
