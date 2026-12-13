@@ -579,7 +579,7 @@ R.home = () => {
   // today's notes sit in one tab, like a day in the calendar; it opens into the same window
   const mine = m[t] || [], p = mine[mine.length - 1], a = mine.some(x => x.kind === 'm'), b = mine.some(x => x.kind === 'b');
   $('#h-today').innerHTML = `<div class="htoday"><span class="hh"><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="4.5"/><path d="M14 3.5v2.5M14 22v2.5M3.5 14H6M22 14h2.5M6.6 6.6l1.8 1.8M19.6 19.6l1.8 1.8M6.6 21.4l1.8-1.8M19.6 8.4l1.8-1.8"/></svg></span><b>Today’s notes</b><span class="new${mine.length ? '' : ' done'}">${mine.length ? mine.length + ' posted' : 'Nothing yet'}</span></span>` +
-    (mine.length ? mine.map((x, k) => [x, k]).reverse().map(([x, k]) => `<button class="tl" data-i="${k}"><i class="dot ${x.kind === 'b' ? 'b' : 'm'} on"></i><span>${esc(x.title)}</span><small>${x.time || ''}</small></button>`).join('') : '<span class="tl empty">No rush. Write or say something when it comes.</span>') + '</div>';
+    (mine.length ? mine.map((x, k) => [x, k]).reverse().map(([x, k]) => `<button class="tl" data-i="${k}"><i class="dot ${x.kind === 'b' ? 'b' : 'm'} on"></i><span>${esc(x.title)}</span><small>${x.time || ''}</small></button>`).join('') : '<span class="tl empty">No rush. When you create a mellow or a bummer, it’ll show up here!</span>') + '</div>';
 };
 // today's tab opens straight onto everything you posted today, in full
 // every note of today is listed; tapping one opens just that one
