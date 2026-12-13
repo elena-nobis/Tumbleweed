@@ -266,8 +266,6 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .htop{align-items:flex-start;margin:10px 0 16px}
 .htop .big{display:block;font-size:clamp(56px,17vw,68px);line-height:.95;letter-spacing:-.01em;animation:trise .5s cubic-bezier(.2,.8,.2,1) both}
 .htop .hdate{display:block;margin-top:6px;font-size:16px;font-weight:600;color:var(--ink2)}
-.htop .guide-btn{margin-top:8px}
-.guide-btn{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1.8px var(--ink);font-weight:700;font-size:16px}
 .guide{position:absolute;inset:0;z-index:45;background:var(--bg);opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
 .guide.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
 .gpage{height:100%;overflow-y:auto;scrollbar-width:none;padding:calc(var(--top) + 6px) var(--m) calc(var(--bot) + 24px)}
@@ -281,7 +279,6 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .g-k b{font-size:15px}.g-k .dot{width:12px;height:12px}
 .g-k.m{background:#F6D3BD}.g-k.b{background:var(--deep);color:var(--bg)}
 .g-note{margin-top:8px!important;font-size:12.5px!important}
-.g-steps{display:flex;gap:5px;margin-top:10px}.g-steps u{flex:1;height:7px;border-radius:9px;background:var(--line)}.g-steps u.on{background:var(--ink)}
 .g-path{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.g-path span{width:24px;height:24px;flex:none}.g-path i{font-style:normal;color:var(--ink3);font-size:11px}
 .g-row{display:flex;align-items:center;gap:10px}.g-row p{flex:1}
 #g-ash .ashpic{position:static;width:78px;height:66px}
@@ -351,7 +348,7 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .htoday .tl{width:100%;text-align:left;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,250,240,.65);margin-top:6px;font-weight:600;font-size:15px}
 .htoday .tl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .htoday .tl small{color:var(--ink2);font-weight:500}
-.htoday .tl.empty{font-weight:500;color:var(--ink2)}
+.htoday .tl.empty{font-weight:500;color:var(--ink2);background:none;padding:2px 0 0;margin-top:0}
 .hlist .none{font-size:13px;color:var(--ink2);text-align:center;margin:14px 0}
 .nav .plus.here{background:var(--ink);color:var(--bg)}
 /* You: a day opens out of the corner of its tab */
@@ -384,8 +381,8 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 </style>
 <!-- Home: Today on top, how you're doing, then a slider to pick mellow or bummer -->
 <section class="screen nav-pad" id="s-home">
-  <div class="hday htop"><span><span class="big display">Today</span><span class="hdate" id="h-date"></span></span><button class="guide-btn" id="guide-btn" aria-label="How Tumbleweed works">?</button></div>
-  <div class="quote" id="h-quote" style="--i:2"><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5c.8 4.9 2.6 6.7 7.5 7.5-4.9.8-6.7 2.6-7.5 7.5-.8-4.9-2.6-6.7-7.5-7.5 4.9-.8 6.7-2.6 7.5-7.5ZM21.5 18.5c.4 2 1 2.6 3 3-2 .4-2.6 1-3 3-.4-2-1-2.6-3-3 2-.4 2.6-1 3-3Z"/></svg></span><div><small>How you’re doing</small><span id="h-quote-t"></span></div></div>
+  <div class="hday htop"><span><span class="big display">Today</span><span class="hdate" id="h-date"></span></span></div>
+  <div class="quote" id="h-quote" style="--i:0"><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5c.8 4.9 2.6 6.7 7.5 7.5-4.9.8-6.7 2.6-7.5 7.5-.8-4.9-2.6-6.7-7.5-7.5 4.9-.8 6.7-2.6 7.5-7.5ZM21.5 18.5c.4 2 1 2.6 3 3-2 .4-2.6 1-3 3-.4-2-1-2.6-3-3 2-.4 2.6-1 3-3Z"/></svg></span><div><small>How you’re doing</small><span id="h-quote-t"></span></div></div>
   <div class="hbox">
   <div class="kswitch" id="kswitch" role="tablist" aria-label="Mellow or bummer"><i class="thumb" id="kthumb"></i><button role="tab" data-k="0" aria-selected="true">Mellow</button><button role="tab" data-k="1" aria-selected="false">Bummer</button></div>
   <div class="makers" id="makers">
@@ -428,7 +425,7 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
     <div class="htile" style="--t:#F4CFB0;--i:1"><span class="ti ani" id="y-ani"></span><b id="y-next">Next</b><span class="small">Growing slowly</span><span class="pm-bar"><u id="y-bar"></u></span></div>
   </div>
   <div class="ycal-h"><h4 class="ysec">Calendar</h4><button class="legend" id="legend" aria-label="What are Mellow and Bummer?"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 8v5M9 5v.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
-  <div class="cfilter" id="cfilter" role="tablist" aria-label="Show"><button data-f="all" class="on">All</button><button data-f="m"><i class="dot m on"></i>Mellows</button><button data-f="b"><i class="dot b on"></i>Bummers</button><button data-f="s"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1.5 1h9v12L6 9.8 1.5 13Z" fill="currentColor"/></svg>Saved</button></div>
+  <div class="cfilter" id="cfilter" role="tablist" aria-label="Show"><button data-f="all" class="on">All</button><button data-f="m"><i class="dot m on"></i>Mellows</button><button data-f="b"><i class="dot b on"></i>Bummers</button></div>
   <div class="months" id="months"><div id="past"></div><div class="todaycard" id="todaycard" hidden></div></div>
 </section>
 
@@ -537,6 +534,11 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 </section>
 
 <style>
+.msaved.bottom{margin:8px 0 24px}
+.msaved{display:flex;align-items:center;gap:12px;width:100%;margin:4px 0 12px;padding:12px 14px;border-radius:18px;background:var(--sheet);box-shadow:0 2px 0 var(--line);text-align:left;flex:none;transition:transform .15s}.msaved:active{transform:scale(.98)}
+.ms-ic{width:40px;height:40px;border-radius:12px;background:var(--ink);color:var(--sheet);display:grid;place-items:center;flex:none}.ms-ic svg{width:15px;height:17px}
+.ms-t{flex:1;min-width:0}.ms-t b{display:block;font-size:16px}.ms-t small{font-size:12.5px;color:var(--ink2)}
+.ms-avs{display:flex}.ms-avs span{width:28px;height:28px;margin-left:-8px;border-radius:50%;background:var(--surf);box-shadow:0 0 0 2px var(--sheet);padding:2px}.msaved .chev{font-size:22px;color:var(--ink2)}
 .banner{position:relative;border:2px solid var(--ink);border-radius:var(--R);padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:end;margin:14px 0 8px 4px}
 .banner h3{grid-column:1/3;margin:0;font-size:clamp(20px,6vw,24px);line-height:1.2}
 .banner p{margin:0;font-size:12px;color:var(--ink2)}
@@ -568,6 +570,7 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
     <div class="hday"><span class="big display">Mellows</span></div>
     <div class="banner" id="banner"><button class="x" id="banner-x" aria-label="Hide">×</button><h3>Got a story?</h3><p>Share a good, slow moment.</p><button class="btn" data-go="write">Write</button></div>
     <div id="cat-rows" class="tiles"></div>
+    <button class="msaved bottom" id="m-saved"><span class="ms-ic"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.5h12v15l-6-4.5-6 4.5Z" fill="currentColor"/></svg></span><span class="ms-t"><b>Saved mellows</b><small id="m-saved-n">Stories you kept</small></span><span class="ms-avs" id="m-saved-av"></span><span class="chev">›</span></button>
   </div>
 </section>
 
@@ -744,10 +747,10 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
   <div class="g-sec"><span class="g-n">1</span><h4>Two kinds of moments</h4>
     <div class="g-two"><div class="g-k m"><i class="dot m on"></i><b>Mellow</b><span>A good, slow moment. You write it, others can read it.</span></div><div class="g-k b"><i class="dot b on"></i><b>Bummer</b><span>Something to get off your chest. You say it, only you see it.</span></div></div>
     <p class="g-note">The audio of a bummer is never saved, only a short summary.</p></div>
-  <div class="g-sec"><span class="g-n">2</span><h4>Home is today</h4><p>Pick Mellow or Bummer with the slider and start.</p></div>
-  <div class="g-sec"><span class="g-n">3</span><h4>Read the Mellows</h4><p>Other people’s slow moments, by category. Say <b>Right on</b> to the ones you like, and tap the bookmark to save one.</p></div>
+  <div class="g-sec"><span class="g-n">2</span><h4>Home is today</h4><p>Today’s date, how you’re doing, then pick Mellow or Bummer with the slider and start. Your posts of the day collect in Today’s notes.</p></div>
+  <div class="g-sec"><span class="g-n">3</span><h4>Read the Mellows</h4><p>Other people’s slow moments, by category. Say <b>Right on</b> to the ones you like. Tap the bookmark to keep one: you’ll find it in <b>Saved mellows</b>, at the bottom of Mellows.</p></div>
   <div class="g-sec"><span class="g-n">4</span><h4>Your animal grows slower</h4><p>Every Right on your mellows get helps your animal change. It starts fast and gets slower and slower.</p><div class="g-path" id="g-path"></div></div>
-  <div class="g-sec"><span class="g-n">5</span><h4>Your days</h4><p>On You, the calendar keeps every day: the newest is at the bottom, drag down to go back in time. Filter it to see only mellows, only bummers or what you saved.</p></div>
+  <div class="g-sec"><span class="g-n">5</span><h4>Your days</h4><p>On You, the calendar keeps every day: the newest is at the bottom, drag down to go back in time. Filter it to see only your mellows or only your bummers.</p></div>
   <div class="g-sec"><span class="g-n">6</span><h4>Let a bummer go</h4><div class="g-row"><p>From the day after, open a bummer and slide it to the right. It crumbles away and only ashes stay.</p><span id="g-ash"></span></div></div>
   <div class="g-sec"><span class="g-n">7</span><h4>Coins</h4><div class="g-row"><p>Post 7 days in a row to earn one. Spend it to read more mellows in a category.</p><span class="g-gold goldslot"></span></div></div>
   <button class="btn" id="guide-x">Got it</button>
@@ -772,15 +775,15 @@ input[data-kb],textarea[data-kb]{font-size:max(16px,1em)}
 </div>
 <div class="rotate"><div><div class="weed-ic" style="width:80px;height:80px;margin:0 auto 12px;color:var(--ink)"></div><p style="margin:0;font-weight:600;font-size:18px">Turn your phone upright.</p><p class="small" style="margin:4px 0 0">Tumbleweed only rolls one way.</p></div></div>
 
-<script src="stories/friendship.js?v=73"></script>
-<script src="stories/family.js?v=73"></script>
-<script src="stories/arts-and-crafts.js?v=73"></script>
-<script src="stories/nature.js?v=73"></script>
-<script src="stories/love.js?v=73"></script>
-<script src="stories/sanctuary.js?v=73"></script>
-<script src="bummers.js?v=73"></script>
-<script src="data.js?v=73"></script>
-<script src="keyboard.js?v=73"></script>
-<script src="app.js?v=73"></script>
+<script src="stories/friendship.js?v=75"></script>
+<script src="stories/family.js?v=75"></script>
+<script src="stories/arts-and-crafts.js?v=75"></script>
+<script src="stories/nature.js?v=75"></script>
+<script src="stories/love.js?v=75"></script>
+<script src="stories/sanctuary.js?v=75"></script>
+<script src="bummers.js?v=75"></script>
+<script src="data.js?v=75"></script>
+<script src="keyboard.js?v=75"></script>
+<script src="app.js?v=75"></script>
 </body>
 </html>
