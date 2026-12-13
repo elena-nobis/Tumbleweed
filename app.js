@@ -196,16 +196,20 @@ function go(name, o = {}) {
 }
 function back() { const p = stack.pop(); show(p || 'home', true); }
 function show(name, isBack, o = {}) {
-  if (cur === 'you' && name !== 'you') hintOn = false;
   closeDay(); closeCompose(); closeMenu(); if (document.activeElement?.matches('[data-kb]')) document.activeElement.blur(); if (name !== 'record') stopRec(true); $('#popw').classList.remove('on'); $('#ssheet').classList.remove('on'); $('#ssheet-catch').classList.remove('on'); clearTimeout(sentT);
   $$('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
   cur = name;
   const tab = NAV[name];
   $('#nav').classList.toggle('on', !!tab);
-  $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab && (name === 'home' || name === 'you' || name === 'mellows' || name === 'list' || name === 'post' || name === 'mine' || name === 'drift' || name === 'sent')));
+  const lit = name === 'home' || name === 'you' || name === 'mellows' || name === 'list' || name === 'post' || name === 'mine' || name === 'drift' || name === 'sent';
+  $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab && lit));
   $('#plus').classList.toggle('here', tab === 'home'); closeWin();
   if (R[name]) R[name](isBack, o);
+  // inside the iOS app (expo/): tell it whether to show its tab bar and which tab to select (none: keep the selection)
+  window.ReactNativeWebView?.postMessage(JSON.stringify({ type: 'tab', tab: tab || null, select: lit ? tab : null }));
 }
+// the iOS app's tab bar opens a tab here
+window.TWTab = t => go(t, { reset: true });
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if (g) { const t = g.dataset.go; go(t, { reset: t === 'you' || t === 'checkin' }); return; }
   if (e.target.closest('[data-back]')) { back(); return; }
@@ -301,7 +305,7 @@ function popWord(w, big) {
   const box = $('#kw'); if (kwShown.length >= 12) { box.firstElementChild?.remove(); kwShown.shift(); }
   // somewhere in the open space: not over the text, the button or the other words
   const B = box.getBoundingClientRect(), pad = 8;
-  const avoid = ['.rechead', '#rec', '#rec-label', '#b-title', '#b-go', '.bar'].map(q => $('#s-record ' + q)?.getBoundingClientRect()).filter(r => r && r.width)
+  const avoid = ['.rechead', '#rec', '#rec-label', '#b-title', '#b-go', '.iosbar'].map(q => $('#s-record ' + q)?.getBoundingClientRect()).filter(r => r && r.width)
     .concat([...box.children].map(c => c.getBoundingClientRect()));
   const pw = Math.min(B.width - 16, 24 + w.length * (big ? 10 : 8.5)), ph = big ? 36 : 32;
   let x = 0, y = 0, best = null;
@@ -429,22 +433,18 @@ R.streak = (isBack, o) => {
 };
 
 /* ---------- You: today + earlier ---------- */
-let hintOn = false;
 R.you = () => {
   stopAnims();
   $('#me-ani').innerHTML = animal(S.animal);
   $('#me-nick').textContent = S.nick; $('#me-sub').textContent = `Your animal: ${S.animal}`;
-  $('#me-roll').textContent = rollText(rolling());
+  { const n = rolling(); $('#y-roll-n').textContent = `${n} day${n === 1 ? '' : 's'}`; }
   $('#coin-n').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins');
-  $('#hint').hidden = !hintOn;
-  // so far: this week and your animal (moved here from Home)
-  const t = today(), m = byDate(), dt = parse(t), mon = addDays(t, -((dt.getDay() + 6) % 7)), week = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i));
-  $('#y-week').innerHTML = week.map(d => { const ps = m[d] || [], a = ps.some(p => p.kind === 'm'), b = ps.some(p => p.kind === 'b'); return `<i class="${a && b ? 'mb' : a ? 'm' : b ? 'b' : ''}${d === t ? ' now' : ''}"></i>`; }).join('');
-  $('#y-week-n').textContent = week.filter(d => m[d]).length;
+  // so far: days rolling in a row (above) and your animal (moved here from Home)
   const ai = D.DRIFT.findIndex(x => x[0] === S.animal), nx = D.DRIFT[ai + 1], n = S.praiseTotal || 0;
   $('#y-ani').innerHTML = animal(S.animal); $('#y-next').textContent = nx ? `Next: ${nx[0]}` : S.animal;
   $('#y-bar').style.width = (nx ? Math.min(100, n / nx[1] * 100) : 100) + '%';
   renderCal();
+  requestAnimationFrame(youHead);
 };
 const catChip = p => p.cat ? `<span class="cat-ic" style="width:18px;height:18px;display:inline-grid;vertical-align:-4px;margin-right:4px">${catIcon(p.cat)}</span>` : '';
 const MARK = '<svg class="mark" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.5h12v15l-6-4.5-6 4.5Z" fill="currentColor"/></svg>', MARK0 = MARK.replace('fill="currentColor"', 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"');
@@ -627,7 +627,6 @@ function dayLog() { if (!S.log || S.log.d !== today()) S.log = { d: today(), rea
 R.home = () => {
   const t = today(), m = byDate(), dt = parse(t), mon = addDays(t, -((dt.getDay() + 6) % 7));
   const days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i));
-  $('#h-date').textContent = `${WEEK[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]}`;
   showQuote(); // fresh numbers every time you come back
   requestAnimationFrame(() => R.homeSlider && R.homeSlider());
   // today's notes sit in one tab, like a day in the calendar; it opens into the same window
@@ -666,22 +665,43 @@ $('#h-today').addEventListener('click', e => { const b = e.target.closest('.tl[d
   R.homeSlider = paint;
 })();
 let calFilter = 'all';
-$('#cfilter').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; calFilter = b.dataset.f; $$('#cfilter button').forEach(x => x.classList.toggle('on', x === b)); renderCal(); });
+$('#cfilter').addEventListener('click', e => {
+  const v = e.target.closest('[data-v]'); // list or grid
+  if (v) { S.calView = v.dataset.v; save(); $$('#cfilter [data-v]').forEach(x => { x.classList.toggle('on', x === v); x.setAttribute('aria-pressed', x === v); }); renderCal(); return; }
+  const b = e.target.closest('[data-f]'); if (!b) return; calFilter = b.dataset.f; $$('#cfilter [data-f]').forEach(x => x.classList.toggle('on', x === b)); renderCal();
+});
 function renderCal(keep) { // keep: leave the list where the person had scrolled it
-  const list = $('#months'), was = list.scrollTop, atNow = list.scrollHeight - list.clientHeight - was < 5;
+  const list = $('#months'), was = list.scrollTop, atNow = was < 5;
   const m = byDate(), t = today(), mine = m[t] || [], dt = parse(t);
   $('#todaycard').innerHTML = `<div class="thead"><span class="big display">Today</span><p>${WEEK[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]}</p></div>` +
     mine.map((p, i) => i < mine.length - 2 ? '' : `<button class="tline${p.feel === 'cute' ? ' loved' : ''}" data-i="${i}"><i class="dot ${p.kind}"></i><span>${catChip(p)}${esc(p.title)}</span><small>${esc(p.time || '')}</small></button>`).join('') +
     (mine.length > 2 ? `<button class="tmore">+${mine.length - 2} more</button>` : '');
   let month = '', html = '';
   const head = d => { const x = parse(d), name = MONTHS[x.getMonth()] + ' ' + x.getFullYear(); if (name !== month) { month = name; html += `<div class="mh">${name}</div>`; } };
-  Object.keys(m).filter(d => d <= t).sort().forEach(d => { // oldest on top, today at the bottom; the filter keeps only mellows or only bummers
-    const ps = calFilter === 'all' ? m[d] : m[d].filter(x => x.kind === calFilter); if (!ps.length) return;
-    head(d); html += row(d, ps);
-  });
+  const pick = d => !m[d] ? [] : calFilter === 'all' ? m[d] : m[d].filter(x => x.kind === calFilter); // the filter keeps only mellows or only bummers
+  const days = Object.keys(m).filter(d => d <= t && pick(d).length).sort().reverse(); // newest on top, older days below
+  const grid = S.calView === 'grid';
+  $$('#cfilter [data-v]').forEach(x => { const on = x.dataset.v === (grid ? 'grid' : 'list'); x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+  if (!grid) days.forEach(d => { head(d); html += row(d, pick(d)); });
+  else if (days.length) {
+    const months = [...new Set(days.map(d => d.slice(0, 7)))];
+    if (!months.includes(t.slice(0, 7))) months.unshift(t.slice(0, 7));
+    months.forEach(ym => {
+      const first = parse(ym + '-01'), n = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+      html += `<div class="mh">${MONTHS[first.getMonth()]} ${first.getFullYear()}</div><div class="gweek" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div class="gmonth">`;
+      html += '<span></span>'.repeat((first.getDay() + 6) % 7);
+      for (let i = 1; i <= n; i++) {
+        const d = `${ym}-${String(i).padStart(2, '0')}`, ps = pick(d), now = d === t ? ' now' : '';
+        if (!ps.length) { html += `<span class="gcell${now}">${i}</span>`; continue; }
+        const mm = ps.some(x => x.kind === 'm'), bs = ps.filter(x => x.kind === 'b'), ash = bs.length && bs.every(burned);
+        html += `<button class="gcell has${now}" data-d="${d}" aria-label="${esc(longDay(d))}">${i}<span class="dots">${mm ? '<i class="dot m on"></i>' : ''}${bs.length ? `<i class="dot b on${ash ? ' ash' : ''}"></i>` : ''}</span></button>`;
+      }
+      html += '</div>';
+    });
+  }
   if (!html) html = `<p class="small" style="text-align:center;margin:24px 0">${{ b: 'No bummers yet.', m: 'No mellows yet.' }[calFilter] || ''}</p>`;
   $('#past').innerHTML = html;
-  if (keep && !atNow) list.scrollTop = was; else requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
+  if (keep && !atNow) list.scrollTop = was; else requestAnimationFrame(() => { list.scrollTop = 0; });
 }
 
 function closeDay() { $('#dsheet').classList.remove('on'); $('#dsheet-in').classList.remove('exp'); $$('.entry').forEach(e => e.classList.remove('sel')); }
@@ -741,7 +761,27 @@ function showDay(d, i) {
   if (isM) sh.insertAdjacentHTML('beforeend', '<p class="hint">Slide up for more</p>');
   $$('.entry').forEach(e => e.classList.toggle('sel', e.dataset.d === d));
 }
-$('#months').addEventListener('click', e => { const b = e.target.closest('.entry'); if (!b) return; openPart(b.dataset.d, 0, b); }); // straight to your day: saved mellows live in Mellows now
+// the You page scrolls as one: the header stays on top and shrinks with the scroll into a small panda + You
+const youHead = (() => {
+  const you = $('#s-you'), head = $('#s-you .ytop'), spacer = $('#yspacer'); let big = 0, small = 0;
+  const paint = () => {
+    const p = big > small ? Math.min(1, Math.max(0, you.scrollTop / (big - small))) : 0;
+    you.style.setProperty('--p', p.toFixed(3)); you.classList.toggle('folded', p > .5);
+    const h = big - (big - small) * p; head.style.height = h + 'px'; head.style.marginBottom = -h + 'px';
+  };
+  const measure = () => { // the header's full height, and its height at the end: the small panda + You row
+    you.style.setProperty('--p', 0); head.style.height = ''; head.style.marginBottom = '';
+    big = head.offsetHeight; const top = parseFloat(getComputedStyle(head).paddingTop) - 26;
+    small = top + 10 + 36 + 10;
+    spacer.style.height = big + 'px'; head.style.marginBottom = -big + 'px';
+    paint();
+  };
+  you.addEventListener('scroll', paint, { passive: true });
+  head.addEventListener('click', e => { if (you.classList.contains('folded') && !e.target.closest('button')) you.scrollTo({ top: 0, behavior: 'smooth' }); });
+  addEventListener('resize', () => { if (cur === 'you') measure(); });
+  return measure;
+})();
+$('#months').addEventListener('click', e => { const b = e.target.closest('.entry, .gcell[data-d]'); if (!b) return; openPart(b.dataset.d, 0, b); }); // straight to your day: saved mellows live in Mellows now
 $('#todaycard').addEventListener('click', e => { const b = e.target.closest('.tline'); if (b) showDay(today(), +b.dataset.i); else if (e.target.closest('.tmore')) showDay(today(), 0); });
 $('#dsheet-in').addEventListener('click', e => {
   if (e.target.closest('[data-close]')) return closeDay();
@@ -839,7 +879,6 @@ $('#drawer').addEventListener('touchend', e => { if (dy0 !== null && e.changedTo
 };
 $('#coin-btn').onclick = () => popover(`<b>Coins</b>${COIN_TEXT}`, $('#coin-btn'));
 $('#saved-btn').onclick = e => openSaved(e.currentTarget);
-$('#hint-x').onclick = () => { hintOn = false; $('#hint').hidden = true; };
 $('#me').onclick = () => go('drift');
 $('#p-name').addEventListener('input', e => { S.nick = e.target.value.trim() || 'You'; save(); });
 
@@ -862,7 +901,7 @@ R.drift = () => {
 };
 
 /* ---------- 10 Mellows ---------- */
-const CTINT = ['var(--surf)', '#F4CFB0', '#E3C6B2', 'var(--surf)', '#F4CFB0', '#E3C6B2']; // only the app's palette: sand, light peach, light clay
+const CTINT = ['#F4CFB0']; // every category in the same mellow peach
 const catTint = c => CTINT[Math.max(0, D.CATS.findIndex(x => x.id === c)) % CTINT.length];
 R.mellows = () => {
   $('#banner').hidden = !S.banner;
@@ -937,7 +976,7 @@ R.post = () => {
   const on = !!S.praised[p.id];
   S.kept = S.kept || {}; const kept = !!S.kept[p.id];
   $('#s-post').style.setProperty('--pt', catTint(p.cat));
-  $('#post').innerHTML = `<article class="post"><div class="pk"><span class="av">${animal(p.animal)}</span><span class="cat-ic">${catIcon(p.cat)}</span>${esc(p.cat)}</div><div class="post-h"><h2>${esc(p.title)}</h2></div><p>${esc(p.body)}</p></article><div class="pacts"><button class="ron${on ? ' on' : ''}" id="praise" aria-pressed="${on}">Right on</button><button class="keep${kept ? ' on' : ''}" id="keep" aria-pressed="${kept}" aria-label="Save this mellow">${kept ? MARK : MARK0}</button></div>`;
+  $('#post').innerHTML = `<article class="post"><div class="pk"><span class="av">${animal(p.animal)}</span><span class="cat-ic">${catIcon(p.cat)}</span>${esc(p.cat)}</div><div class="post-h"><h2>${esc(p.title)}</h2></div><p>${esc(p.body)}</p></article><div class="pacts"><button class="ron${on ? ' on' : ''}" id="praise" aria-pressed="${on}" aria-label="Right on">${HEART}</button><button class="keep${kept ? ' on' : ''}" id="keep" aria-pressed="${kept}" aria-label="Save this mellow">${kept ? MARK : MARK0}</button></div>`;
   $('#post').scrollTop = 0;
   // the bookmark in the corner keeps the mellow in your Saved
   $('#keep').onclick = () => {
@@ -958,6 +997,7 @@ R.post = () => {
     setTimeout(() => { y.classList.remove('show'); setTimeout(() => y.classList.remove('on'), 380); }, 1300);
   };
 };
+const HEART = '<svg class="ron-heart" width="40" height="37" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5S2 14.4 2 7.6C2 4.5 4.4 2 7.4 2c2 0 3.6 1 4.6 2.7C13 3 14.6 2 16.6 2 19.6 2 22 4.5 22 7.6c0 6.8-10 12.9-10 12.9Z"/></svg>';
 const WARN = '<svg width="20" height="18" viewBox="0 0 22 20" aria-hidden="true"><path d="M11 1.5 21 18.5H1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 7.5v5M11 15v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const STOP = '<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 6v6.5M11 15.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const REPORT = {
@@ -985,7 +1025,6 @@ $$('.weed-ic').forEach(i => i.innerHTML = WEED(2.6));
 $$('.weed-logo').forEach(i => i.innerHTML = WEED(2));
 S.opens = (S.opens || 0) + 1; save();
 show('home');
-hintOn = true;
 // the weed rolls by a little slower, the line turns up, then it all fades onto Home by itself
 const SLOW = 1.25;
 $('#splash').classList.add('on'); requestAnimationFrame(() => playRoll($('#splash-stage'), false, SLOW));
