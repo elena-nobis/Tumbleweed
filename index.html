@@ -639,12 +639,10 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .post-h{display:block}
 .pk{display:none;align-items:center;gap:6px;margin:0 0 12px;font-size:13px;font-weight:600;color:var(--ink2)}
 .pk .av{width:30px;height:30px;padding:2px;border-radius:50%;background:var(--sheet)}.pk .cat-ic{width:18px;height:18px;margin-left:4px}
-/* A: the whole page in the category colour */
+/* the whole page in the category colour, fading out */
 #s-post.bg-a{background:linear-gradient(180deg,var(--pt),var(--bg) 75%)}
 #s-post.bg-a .pacts .keep{box-shadow:inset 0 0 0 2px rgba(58,46,43,.22)}
-/* B: the mellow on a card in the category colour */
-#s-post.bg-b .post{margin-top:4px;padding:18px 18px 20px;border-radius:22px;background:linear-gradient(180deg,var(--pt),var(--sheet) 70%);box-shadow:0 2px 0 rgba(58,46,43,.1)}
-#s-post.bg-b .pk,#s-post.bg-a .pk{display:flex}
+#s-post.bg-a .pk{display:flex}
 .pacts{display:flex;align-items:center;gap:10px;margin:22px 0 8px}
 .ron{flex:1;min-height:50px;border-radius:14px;background:transparent;box-shadow:inset 0 0 0 2px var(--clay);color:var(--ink);font-weight:600;font-size:17px;transition:background .2s,box-shadow .2s}
 .ron.on{background:var(--clay);box-shadow:inset 0 0 0 2px var(--clay);animation:ronpop .35s cubic-bezier(.3,1.5,.5,1)}
@@ -666,7 +664,7 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .menu-catch.on{display:block}
 </style>
 <!-- 20.x Post -->
-<section class="screen nav-pad bg-b" id="s-post">
+<section class="screen nav-pad bg-a" id="s-post">
   <div class="bar"><button class="back" data-back aria-label="Back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="dots end" id="post-menu" aria-label="More">···</button></div>
   <div class="scroll" id="post"></div>
 </section>
