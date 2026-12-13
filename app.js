@@ -862,9 +862,11 @@ R.drift = () => {
 };
 
 /* ---------- 10 Mellows ---------- */
+const CTINT = ['var(--surf)', '#F4CFB0', '#E3C6B2', 'var(--surf)', '#F4CFB0', '#E3C6B2']; // only the app's palette: sand, light peach, light clay
+const catTint = c => CTINT[Math.max(0, D.CATS.findIndex(x => x.id === c)) % CTINT.length];
 R.mellows = () => {
   $('#banner').hidden = !S.banner;
-  const TINT = ['var(--surf)', '#F4CFB0', '#E3C6B2', 'var(--surf)', '#F4CFB0', '#E3C6B2']; // only the app's palette: sand, light peach, light clay
+  const TINT = CTINT;
   const ref = refreshes(); let fresh = 0, total = 0;
   $('#cat-rows').innerHTML = D.CATS.map((c, i) => {
     const open = openSet(c.id, ref), n = open.filter(p => !S.seen[p.id]).length; fresh += n; total += open.length;
@@ -934,7 +936,8 @@ R.post = () => {
   S.seen[p.id] = true; { const lg = dayLog(); if (!lg.read.includes(p.id)) lg.read.push(p.id); } save();
   const on = !!S.praised[p.id];
   S.kept = S.kept || {}; const kept = !!S.kept[p.id];
-  $('#post').innerHTML = `<article class="post"><div class="post-h"><h2>${esc(p.title)}</h2></div><p>${esc(p.body)}</p></article><div class="pacts"><button class="ron${on ? ' on' : ''}" id="praise" aria-pressed="${on}">Right on</button><button class="keep${kept ? ' on' : ''}" id="keep" aria-pressed="${kept}" aria-label="Save this mellow">${kept ? MARK : MARK0}</button></div>`;
+  $('#s-post').style.setProperty('--pt', catTint(p.cat));
+  $('#post').innerHTML = `<article class="post"><div class="pk"><span class="av">${animal(p.animal)}</span><span class="cat-ic">${catIcon(p.cat)}</span>${esc(p.cat)}</div><div class="post-h"><h2>${esc(p.title)}</h2></div><p>${esc(p.body)}</p></article><div class="pacts"><button class="ron${on ? ' on' : ''}" id="praise" aria-pressed="${on}">Right on</button><button class="keep${kept ? ' on' : ''}" id="keep" aria-pressed="${kept}" aria-label="Save this mellow">${kept ? MARK : MARK0}</button></div>`;
   $('#post').scrollTop = 0;
   // the bookmark in the corner keeps the mellow in your Saved
   $('#keep').onclick = () => {
