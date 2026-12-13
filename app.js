@@ -571,7 +571,7 @@ function wireNew(box, done, cancel) {
 function openFolder(id) {
   const w = $('#dsec'), f = folders().find(x => x.id === id), items = inFolder(id);
   w.innerHTML = savedHead(f.name, `${items.length} saved`) + '<div class="dsec-b">' +
-    (items.length ? items.map(([d, p]) => `<article class="dcard r"><div class="dk"><span class="av">${animal(p.animal)}</span>${esc(p.cat)} · ${esc(longDay(d))}${S.kept[p.id] ? `<button class="fmove" data-mv="${esc(p.id)}">Move</button>` : ''}</div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></article>`).join('')
+    (items.length ? items.map(([d, p]) => `<article class="dcard r"><div class="dk"><span class="av">${animal(p.animal)}</span>${esc(p.cat)} · ${esc(longDay(d))}${(S.kept || {})[p.id] ? `<button class="fmove" data-mv="${esc(p.id)}">Move</button>` : ''}</div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></article>`).join('')
       : '<p class="small">Nothing here yet. When you save a mellow, pick this folder.</p>') + '</div>';
   w.querySelector('.back').onclick = () => openSaved();
   w.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => saveSheet(D.FEED.find(p => p.id === b.dataset.mv), () => openFolder(id), 'Move to'));
@@ -586,7 +586,7 @@ function saveSheet(p, done, title) {
     toast(`Saved in ${f.name}. Find it on You → Saved.`); done && done();
   };
   const list = () => {
-    sh.innerHTML = `<div class="grab"></div><h3>${title || 'Save to'}</h3><p class="sub">Pick a folder for “${esc(p.title)}”.</p>` +
+    sh.innerHTML = `<div class="grab"></div><h3>${title || 'Save to'}</h3>` +
       folders().map((f, i) => `<button class="sopt" data-f="${esc(f.id)}" style="--t:${FTINT[i % FTINT.length]}"><span class="ti">${BMK}</span><span><b>${esc(f.name)}</b><small>${inFolder(f.id).length} saved${S.kept?.[p.id] && folderOf(p) === f.id ? ' · it’s here now' : ''}</small></span></button>`).join('') +
       `<button class="sopt dash" data-new><span class="ti">+</span><span><b>New folder</b><small>Make it and save there</small></span></button>`;
     sh.querySelectorAll('[data-f]').forEach(b => b.onclick = () => pick(folders().find(f => f.id === b.dataset.f)));
