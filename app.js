@@ -29,9 +29,9 @@ const ANIMALS = {
   Turtle: '<path d="M2 46C3.3 23.3 13 11.3 31 10C49 11.3 58.7 23.3 60 46Z" fill="#1A1A1A"/><path d="M13 38 18 24M18 24 31 19M18 24 10 20M31 19 44 24M31 19V12M44 24 49 38M44 24 52 20" stroke-width="1.6" stroke-linecap="round" stroke="#FAFAFA"/><ellipse cx="31" cy="42" rx="16" ry="14" fill="#1A1A1A"/><ellipse cx="31" cy="42" rx="13.5" ry="11.5" fill="none" stroke-width="2.5" stroke="#FAFAFA"/><circle cx="24" cy="39" r="4" fill="#FAFAFA"/><circle cx="38" cy="39" r="4" fill="#FAFAFA"/><circle cx="24.25" cy="39.25" r="1.75" fill="#1A1A1A"/><circle cx="38.25" cy="39.25" r="1.75" fill="#1A1A1A"/><path d="M25 49C29 51 33 51 37 49" stroke-width="1.6" stroke-linecap="round" stroke="#FAFAFA"/>',
   Snail: '<circle cx="31" cy="23" r="20" fill="#1A1A1A"/><path d="M31 23C33 23 34 22 34 20C34 17.3 32.7 16 30 16C26.7 16 25 17.7 25 21C25 25 27.3 27 32 27C36.7 27 39 24.7 39 20" stroke-width="2" stroke-linecap="round" stroke="#FAFAFA"/><path d="M24 33 19 24M38 33 43 24" stroke-width="1.8" stroke-linecap="round" stroke="#FAFAFA"/><circle cx="19" cy="23" r="2.5" fill="#FAFAFA"/><circle cx="43" cy="23" r="2.5" fill="#FAFAFA"/><ellipse cx="31" cy="44" rx="17" ry="13" fill="#1A1A1A"/><ellipse cx="31" cy="44" rx="14.5" ry="10.5" fill="none" stroke-width="2.5" stroke="#FAFAFA"/><circle cx="24" cy="41.5" r="3.5" fill="#FAFAFA"/><circle cx="38" cy="41.5" r="3.5" fill="#FAFAFA"/><circle cx="24.25" cy="41.75" r="1.75" fill="#1A1A1A"/><circle cx="38.25" cy="41.75" r="1.75" fill="#1A1A1A"/><path d="M27 49C29.7 51 32.3 51 35 49" stroke-width="1.6" stroke-linecap="round" stroke="#FAFAFA"/>',
   Lizard: '<path d="M29.1 58C17.1 54.7 9.5 46 6.1 32C4.8 17.3 12.5 8.7 29.1 6C45.8 8.7 53.5 17.3 52.1 32C48.8 46 41.1 54.7 29.1 58Z" fill="#1A1A1A"/><circle cx="26" cy="12" r="1.5" fill="#FAFAFA"/><circle cx="31" cy="10.5" r="1.5" fill="#FAFAFA"/><circle cx="36" cy="12" r="1.5" fill="#FAFAFA"/><circle cx="28.5" cy="17" r="1.5" fill="#FAFAFA"/><circle cx="33.5" cy="17" r="1.5" fill="#FAFAFA"/><ellipse cx="17" cy="29.5" rx="6" ry="6.5" fill="#FAFAFA"/><ellipse cx="45" cy="29.5" rx="6" ry="6.5" fill="#FAFAFA"/><ellipse cx="17" cy="29.5" rx="1.5" ry="5.5" fill="#1A1A1A"/><ellipse cx="45" cy="29.5" rx="1.5" ry="5.5" fill="#1A1A1A"/><path d="M19 40C27 43.3 35 43.3 43 40" stroke-width="1.6" stroke-linecap="round" stroke="#FAFAFA"/>',
-  Rock: '<path d="M5 43C2.3 33.7 5 26.3 13 21C18.3 13 25.7 10.3 35 13C45.7 14.3 51.7 20.3 53 31C55.7 40.3 52.3 46.3 43 49H15C9.7 49 6.3 47 5 43Z" fill="#1A1A1A"/><path d="M40 21C44 22.3 46.7 24.7 48 28" stroke-width="1.6" stroke-linecap="round" stroke="#FAFAFA"/><circle cx="24" cy="32" r="2" fill="#FAFAFA"/><circle cx="38" cy="32" r="2" fill="#FAFAFA"/><path d="M27 40H35" stroke-width="1.6" stroke-linecap="round" stroke="#FAFAFA"/>',
+  Rock: '<path d="M4 48 11 27 24 14 42 17 54 31 58 48Z" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/><path d="M24 14 29 25 42 17M29 25 11 27" fill="none" stroke="#FAFAFA" stroke-width="1.8" stroke-linejoin="round"/><circle cx="23" cy="36" r="2.6" fill="#FAFAFA"/><circle cx="40" cy="36" r="2.6" fill="#FAFAFA"/><path d="M27 42q4.5 3 9 0" fill="none" stroke="#FAFAFA" stroke-width="2" stroke-linecap="round"/>',
 };
-const HAPPY = {"Panda": "<circle cx=\"15.5\" cy=\"13.5\" r=\"8.5\" fill=\"#1A1A1A\"/><circle cx=\"46.5\" cy=\"13.5\" r=\"8.5\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"34\" rx=\"26\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"34\" rx=\"22.5\" ry=\"19.5\" fill=\"#FAFAFA\"/><ellipse cx=\"22\" cy=\"32\" rx=\"6\" ry=\"8\" transform=\"rotate(30 22 32)\" fill=\"#1A1A1A\"/><ellipse cx=\"40\" cy=\"32\" rx=\"6\" ry=\"8\" transform=\"rotate(-30 40 32)\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"42.75\" rx=\"4\" ry=\"2.75\" fill=\"#1A1A1A\"/><path d=\"M20 33C21.8 29 23.7 29 25.5 33\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M36.5 33C38.3 29 40.2 29 42 33\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M27 46.5C29.7 52.5 32.3 52.5 35 46.5Z\" fill=\"#1A1A1A\"/>", "Cheetah": "<circle cx=\"15.5\" cy=\"13.5\" r=\"6.5\" fill=\"#1A1A1A\"/><circle cx=\"46.5\" cy=\"13.5\" r=\"6.5\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"33\" rx=\"25\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"33\" rx=\"22\" ry=\"20\" fill=\"#FAFAFA\"/><circle cx=\"20.75\" cy=\"17.75\" r=\"1.75\" fill=\"#1A1A1A\"/><circle cx=\"27.5\" cy=\"15.5\" r=\"1.5\" fill=\"#1A1A1A\"/><circle cx=\"34.5\" cy=\"15.5\" r=\"1.5\" fill=\"#1A1A1A\"/><circle cx=\"41.75\" cy=\"17.75\" r=\"1.75\" fill=\"#1A1A1A\"/><circle cx=\"14.5\" cy=\"31.5\" r=\"1.5\" fill=\"#1A1A1A\"/><circle cx=\"47.5\" cy=\"31.5\" r=\"1.5\" fill=\"#1A1A1A\"/><path d=\"M22.9 31C21.9 36.3 22.7 41.3 25.4 46\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M38 31C39 36.3 38.2 41.3 35.5 46\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M27.5 38H34.5L31 42Z\" fill=\"#1A1A1A\"/><path d=\"M19.5 26.5C21.8 22.5 24.2 22.5 26.5 26.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M35.5 26.5C37.8 22.5 40.2 22.5 42.5 26.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M27 43C29.7 48.3 32.3 48.3 35 43Z\" fill=\"#1A1A1A\"/>", "Dog": "<path d=\"M15 11C7 12.3 3.4 19 4 31C4.7 37.7 7.4 40 12 38C14 30 16 22.3 18 15Z\" fill=\"#1A1A1A\"/><path d=\"M46 11C54 12.3 57.7 19 57 31C56.3 37.7 53.7 40 49 38C47 30 45 22.3 43 15Z\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"31\" rx=\"20\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"31\" rx=\"17\" ry=\"20\" fill=\"#FAFAFA\"/><ellipse cx=\"37.5\" cy=\"26\" rx=\"6.5\" ry=\"6\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"38.5\" rx=\"5\" ry=\"3.5\" fill=\"#1A1A1A\"/><path d=\"M20.5 25.5C22.5 21.5 24.5 21.5 26.5 25.5\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M34.5 25C36.5 21 38.5 21 40.5 25\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26 43C29.3 49.7 32.7 49.7 36 43Z\" fill=\"#1A1A1A\"/>", "Lizard": "<path d=\"M29.1 58C17.1 54.7 9.5 46 6.1 32C4.8 17.3 12.5 8.7 29.1 6C45.8 8.7 53.5 17.3 52.1 32C48.8 46 41.1 54.7 29.1 58Z\" fill=\"#1A1A1A\"/><circle cx=\"26\" cy=\"12\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"31\" cy=\"10.5\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"36\" cy=\"12\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"28.5\" cy=\"17\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"33.5\" cy=\"17\" r=\"1.5\" fill=\"#FAFAFA\"/><ellipse cx=\"17\" cy=\"29.5\" rx=\"6\" ry=\"6.5\" fill=\"#FAFAFA\"/><ellipse cx=\"45\" cy=\"29.5\" rx=\"6\" ry=\"6.5\" fill=\"#FAFAFA\"/><path d=\"M13.5 28.5C15.8 24.5 18.2 24.5 20.5 28.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M41.5 28.5C43.8 24.5 46.2 24.5 48.5 28.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M24 39C28.7 45 33.3 45 38 39Z\" fill=\"#FAFAFA\"/>", "Cat": "<path d=\"M9 30 12 5 27 16Z\" fill=\"#1A1A1A\"/><path d=\"M53 30 50 5 35 16Z\" fill=\"#1A1A1A\"/><path d=\"M13.5 21 15 11 22 16Z\" fill=\"#FAFAFA\"/><path d=\"M48.5 21 47 11 40 16Z\" fill=\"#FAFAFA\"/><ellipse cx=\"31\" cy=\"34\" rx=\"23\" ry=\"20\" fill=\"#1A1A1A\"/><path d=\"M28.5 37H33.5L31 40Z\" fill=\"#FAFAFA\"/><path d=\"M21 39 12 37M21 42 12 43M41 39 50 37M41 42 50 43\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M18 27.25C20.7 22.6 23.3 22.6 26 27.25\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M36 27.25C38.7 22.6 41.3 22.6 44 27.25\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M27 41C29.7 46.3 32.3 46.3 35 41Z\" fill=\"#FAFAFA\"/>", "Sloth": "<ellipse cx=\"31\" cy=\"32\" rx=\"24\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"33\" rx=\"19\" ry=\"17\" fill=\"#FAFAFA\"/><path d=\"M13.8 23.1C18.5 19.8 22.8 20.4 26.8 25.1C24.1 28.4 20.1 29.8 14.8 29.1C12.8 27.8 12.5 25.8 13.8 23.1Z\" fill=\"#1A1A1A\"/><path d=\"M47 23.1C42.3 19.8 38 20.4 34 25.1C36.7 28.4 40.7 29.8 46 29.1C48 27.8 48.3 25.8 47 23.1Z\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"37\" rx=\"4\" ry=\"3\" fill=\"#1A1A1A\"/><path d=\"M19.75 27.25C21.4 23.9 23.1 23.9 24.75 27.25\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M37.25 27.25C38.9 23.9 40.6 23.9 42.25 27.25\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26 41C29.3 47.7 32.7 47.7 36 41Z\" fill=\"#1A1A1A\"/>", "Turtle": "<path d=\"M2 46C3.3 23.3 13 11.3 31 10C49 11.3 58.7 23.3 60 46Z\" fill=\"#1A1A1A\"/><path d=\"M13 38 18 24M18 24 31 19M18 24 10 20M31 19 44 24M31 19V12M44 24 49 38M44 24 52 20\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><ellipse cx=\"31\" cy=\"42\" rx=\"16\" ry=\"14\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"42\" rx=\"13.5\" ry=\"11.5\" fill=\"none\" stroke-width=\"2.5\" stroke=\"#FAFAFA\"/><path d=\"M20.5 38C22.8 34 25.2 34 27.5 38\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M34.5 38C36.8 34 39.2 34 41.5 38\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26 47C29.3 52.3 32.7 52.3 36 47Z\" fill=\"#FAFAFA\"/>", "Rock": "<path d=\"M5 43C2.3 33.7 5 26.3 13 21C18.3 13 25.7 10.3 35 13C45.7 14.3 51.7 20.3 53 31C55.7 40.3 52.3 46.3 43 49H15C9.7 49 6.3 47 5 43Z\" fill=\"#1A1A1A\"/><path d=\"M40 21C44 22.3 46.7 24.7 48 28\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M21 31.5C23 27.5 25 27.5 27 31.5\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M35 31.5C37 27.5 39 27.5 41 31.5\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M27 39C29.7 44.3 32.3 44.3 35 39Z\" fill=\"#FAFAFA\"/>", "Snail": "<circle cx=\"31\" cy=\"23\" r=\"20\" fill=\"#1A1A1A\"/><path d=\"M31 23C33 23 34 22 34 20C34 17.3 32.7 16 30 16C26.7 16 25 17.7 25 21C25 25 27.3 27 32 27C36.7 27 39 24.7 39 20\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M24 33 19 24M38 33 43 24\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><circle cx=\"19\" cy=\"23\" r=\"2.5\" fill=\"#FAFAFA\"/><circle cx=\"43\" cy=\"23\" r=\"2.5\" fill=\"#FAFAFA\"/><ellipse cx=\"31\" cy=\"44\" rx=\"17\" ry=\"13\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"44\" rx=\"14.5\" ry=\"10.5\" fill=\"none\" stroke-width=\"2.5\" stroke=\"#FAFAFA\"/><path d=\"M20.5 40.5C22.8 36.5 25.2 36.5 27.5 40.5\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M34.5 40.5C36.8 36.5 39.2 36.5 41.5 40.5\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26.5 47C29.5 51.7 32.5 51.7 35.5 47Z\" fill=\"#FAFAFA\"/>"};
+const HAPPY = {"Panda": "<circle cx=\"15.5\" cy=\"13.5\" r=\"8.5\" fill=\"#1A1A1A\"/><circle cx=\"46.5\" cy=\"13.5\" r=\"8.5\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"34\" rx=\"26\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"34\" rx=\"22.5\" ry=\"19.5\" fill=\"#FAFAFA\"/><ellipse cx=\"22\" cy=\"32\" rx=\"6\" ry=\"8\" transform=\"rotate(30 22 32)\" fill=\"#1A1A1A\"/><ellipse cx=\"40\" cy=\"32\" rx=\"6\" ry=\"8\" transform=\"rotate(-30 40 32)\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"42.75\" rx=\"4\" ry=\"2.75\" fill=\"#1A1A1A\"/><path d=\"M20 33C21.8 29 23.7 29 25.5 33\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M36.5 33C38.3 29 40.2 29 42 33\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M27 46.5C29.7 52.5 32.3 52.5 35 46.5Z\" fill=\"#1A1A1A\"/>", "Cheetah": "<circle cx=\"15.5\" cy=\"13.5\" r=\"6.5\" fill=\"#1A1A1A\"/><circle cx=\"46.5\" cy=\"13.5\" r=\"6.5\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"33\" rx=\"25\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"33\" rx=\"22\" ry=\"20\" fill=\"#FAFAFA\"/><circle cx=\"20.75\" cy=\"17.75\" r=\"1.75\" fill=\"#1A1A1A\"/><circle cx=\"27.5\" cy=\"15.5\" r=\"1.5\" fill=\"#1A1A1A\"/><circle cx=\"34.5\" cy=\"15.5\" r=\"1.5\" fill=\"#1A1A1A\"/><circle cx=\"41.75\" cy=\"17.75\" r=\"1.75\" fill=\"#1A1A1A\"/><circle cx=\"14.5\" cy=\"31.5\" r=\"1.5\" fill=\"#1A1A1A\"/><circle cx=\"47.5\" cy=\"31.5\" r=\"1.5\" fill=\"#1A1A1A\"/><path d=\"M22.9 31C21.9 36.3 22.7 41.3 25.4 46\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M38 31C39 36.3 38.2 41.3 35.5 46\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M27.5 38H34.5L31 42Z\" fill=\"#1A1A1A\"/><path d=\"M19.5 26.5C21.8 22.5 24.2 22.5 26.5 26.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M35.5 26.5C37.8 22.5 40.2 22.5 42.5 26.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M27 43C29.7 48.3 32.3 48.3 35 43Z\" fill=\"#1A1A1A\"/>", "Dog": "<path d=\"M15 11C7 12.3 3.4 19 4 31C4.7 37.7 7.4 40 12 38C14 30 16 22.3 18 15Z\" fill=\"#1A1A1A\"/><path d=\"M46 11C54 12.3 57.7 19 57 31C56.3 37.7 53.7 40 49 38C47 30 45 22.3 43 15Z\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"31\" rx=\"20\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"31\" rx=\"17\" ry=\"20\" fill=\"#FAFAFA\"/><ellipse cx=\"37.5\" cy=\"26\" rx=\"6.5\" ry=\"6\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"38.5\" rx=\"5\" ry=\"3.5\" fill=\"#1A1A1A\"/><path d=\"M20.5 25.5C22.5 21.5 24.5 21.5 26.5 25.5\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M34.5 25C36.5 21 38.5 21 40.5 25\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26 43C29.3 49.7 32.7 49.7 36 43Z\" fill=\"#1A1A1A\"/>", "Lizard": "<path d=\"M29.1 58C17.1 54.7 9.5 46 6.1 32C4.8 17.3 12.5 8.7 29.1 6C45.8 8.7 53.5 17.3 52.1 32C48.8 46 41.1 54.7 29.1 58Z\" fill=\"#1A1A1A\"/><circle cx=\"26\" cy=\"12\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"31\" cy=\"10.5\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"36\" cy=\"12\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"28.5\" cy=\"17\" r=\"1.5\" fill=\"#FAFAFA\"/><circle cx=\"33.5\" cy=\"17\" r=\"1.5\" fill=\"#FAFAFA\"/><ellipse cx=\"17\" cy=\"29.5\" rx=\"6\" ry=\"6.5\" fill=\"#FAFAFA\"/><ellipse cx=\"45\" cy=\"29.5\" rx=\"6\" ry=\"6.5\" fill=\"#FAFAFA\"/><path d=\"M13.5 28.5C15.8 24.5 18.2 24.5 20.5 28.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M41.5 28.5C43.8 24.5 46.2 24.5 48.5 28.5\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke=\"#1A1A1A\"/><path d=\"M24 39C28.7 45 33.3 45 38 39Z\" fill=\"#FAFAFA\"/>", "Cat": "<path d=\"M9 30 12 5 27 16Z\" fill=\"#1A1A1A\"/><path d=\"M53 30 50 5 35 16Z\" fill=\"#1A1A1A\"/><path d=\"M13.5 21 15 11 22 16Z\" fill=\"#FAFAFA\"/><path d=\"M48.5 21 47 11 40 16Z\" fill=\"#FAFAFA\"/><ellipse cx=\"31\" cy=\"34\" rx=\"23\" ry=\"20\" fill=\"#1A1A1A\"/><path d=\"M28.5 37H33.5L31 40Z\" fill=\"#FAFAFA\"/><path d=\"M21 39 12 37M21 42 12 43M41 39 50 37M41 42 50 43\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M18 27.25C20.7 22.6 23.3 22.6 26 27.25\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M36 27.25C38.7 22.6 41.3 22.6 44 27.25\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M27 41C29.7 46.3 32.3 46.3 35 41Z\" fill=\"#FAFAFA\"/>", "Sloth": "<ellipse cx=\"31\" cy=\"32\" rx=\"24\" ry=\"23\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"33\" rx=\"19\" ry=\"17\" fill=\"#FAFAFA\"/><path d=\"M13.8 23.1C18.5 19.8 22.8 20.4 26.8 25.1C24.1 28.4 20.1 29.8 14.8 29.1C12.8 27.8 12.5 25.8 13.8 23.1Z\" fill=\"#1A1A1A\"/><path d=\"M47 23.1C42.3 19.8 38 20.4 34 25.1C36.7 28.4 40.7 29.8 46 29.1C48 27.8 48.3 25.8 47 23.1Z\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"37\" rx=\"4\" ry=\"3\" fill=\"#1A1A1A\"/><path d=\"M19.75 27.25C21.4 23.9 23.1 23.9 24.75 27.25\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M37.25 27.25C38.9 23.9 40.6 23.9 42.25 27.25\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26 41C29.3 47.7 32.7 47.7 36 41Z\" fill=\"#1A1A1A\"/>", "Turtle": "<path d=\"M2 46C3.3 23.3 13 11.3 31 10C49 11.3 58.7 23.3 60 46Z\" fill=\"#1A1A1A\"/><path d=\"M13 38 18 24M18 24 31 19M18 24 10 20M31 19 44 24M31 19V12M44 24 49 38M44 24 52 20\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><ellipse cx=\"31\" cy=\"42\" rx=\"16\" ry=\"14\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"42\" rx=\"13.5\" ry=\"11.5\" fill=\"none\" stroke-width=\"2.5\" stroke=\"#FAFAFA\"/><path d=\"M20.5 38C22.8 34 25.2 34 27.5 38\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M34.5 38C36.8 34 39.2 34 41.5 38\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26 47C29.3 52.3 32.7 52.3 36 47Z\" fill=\"#FAFAFA\"/>", "Rock": "<path d=\"M4 48 11 27 24 14 42 17 54 31 58 48Z\" fill=\"#1A1A1A\" stroke=\"#1A1A1A\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M24 14 29 25 42 17M29 25 11 27\" fill=\"none\" stroke=\"#FAFAFA\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M19 37q4-5 8 0M36 37q4-5 8 0M25 41q6.5 7 13 0\" fill=\"none\" stroke=\"#FAFAFA\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>", "Snail": "<circle cx=\"31\" cy=\"23\" r=\"20\" fill=\"#1A1A1A\"/><path d=\"M31 23C33 23 34 22 34 20C34 17.3 32.7 16 30 16C26.7 16 25 17.7 25 21C25 25 27.3 27 32 27C36.7 27 39 24.7 39 20\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M24 33 19 24M38 33 43 24\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><circle cx=\"19\" cy=\"23\" r=\"2.5\" fill=\"#FAFAFA\"/><circle cx=\"43\" cy=\"23\" r=\"2.5\" fill=\"#FAFAFA\"/><ellipse cx=\"31\" cy=\"44\" rx=\"17\" ry=\"13\" fill=\"#1A1A1A\"/><ellipse cx=\"31\" cy=\"44\" rx=\"14.5\" ry=\"10.5\" fill=\"none\" stroke-width=\"2.5\" stroke=\"#FAFAFA\"/><path d=\"M20.5 40.5C22.8 36.5 25.2 36.5 27.5 40.5\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M34.5 40.5C36.8 36.5 39.2 36.5 41.5 40.5\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke=\"#FAFAFA\"/><path d=\"M26.5 47C29.5 51.7 32.5 51.7 35.5 47Z\" fill=\"#FAFAFA\"/>"};
 const RAYS = '<svg class="rays" viewBox="0 0 100 100" aria-hidden="true">' + Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4 - Math.PI / 2, c = Math.cos(a), s = Math.sin(a); return `<line x1="${(50 + c * 41).toFixed(1)}" y1="${(50 + s * 41).toFixed(1)}" x2="${(50 + c * 48).toFixed(1)}" y2="${(50 + s * 48).toFixed(1)}" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" style="animation-delay:${i * 30}ms"/>`; }).join('') + '</svg>';
 const animal = (name, happy) => `<svg viewBox="0 0 62 62" width="100%" height="100%" fill="none" aria-hidden="true">${((happy ? HAPPY : ANIMALS)[name] || ANIMALS.Panda)
   .replace(/fill="#1A1A1A"/g, 'fill="currentColor"').replace(/stroke="#1A1A1A"/g, 'stroke="currentColor"')
@@ -70,14 +70,15 @@ function stopAnims() { anims.forEach(a => a.cancel()); anims = []; }
 const play = (el, kf, dur, extra = {}) => { const a = el.animate(kf, { duration: dur * 1000, iterations: Infinity, ...extra }); anims.push(a); return a; };
 
 // Rolls in from the left, three hops (slow rise, quick drop, a squash and a puff of dust on every landing), rolls out right.
-function playRoll(stage) {
+function playRoll(stage, whole) { // whole: never leaves the screen, so it is never cut
   stopAnims();
   const W = stage.clientWidth, H = stage.clientHeight, S = 84, ground = H - 26, R = S / 2;
   stage.innerHTML = `<div class="ground"></div><div class="shadow"></div>${[0, 1, 2].map(i => `<div class="dust d${i}"><i></i><i></i><i></i></div>`).join('')}<div class="mover"><div class="squash"><svg viewBox="-50 -50 100 100" style="overflow:visible">${BUSH}</svg></div></div>`;
   const m = stage.querySelector('.mover'), sq = stage.querySelector('.squash'), sh = stage.querySelector('.shadow');
   const T = 5.4;
   // waypoints: [time, x as share of width (or px off-screen), hop height]
-  const X = v => typeof v === 'string' ? (v === 'in' ? -S - 20 : W + 20) : v * (W - S);
+  const P = 24;
+  const X = v => whole ? P + (v === 'in' ? 0 : v === 'out' ? 1 : v) * (W - S - 2 * P) : typeof v === 'string' ? (v === 'in' ? -S - 20 : W + 20) : v * (W - S);
   const seg = [[0, 'in', 0], [1.0, .1, 0], [1.6, .32, 74], [1.92, .42, 0], [2.42, .58, 54], [2.66, .66, 0], [3.04, .79, 34], [3.22, .85, 0], [4.1, 'out', 0], [T, 'out', 0]];
   const hops = [[1.0, 1.6, 1.92, 74], [1.92, 2.42, 2.66, 54], [2.66, 3.04, 3.22, 34]];
   const landings = hops.map(h => h[2]);
@@ -93,6 +94,7 @@ function playRoll(stage) {
     kq.push({ offset: i / n, transform: `scale(${(2 - s).toFixed(3)},${s.toFixed(3)})` });
   }
   play(m, kf, T); play(sh, ks, T); play(sq, kq, T);
+  if (whole) play(m, [{ offset: 0, opacity: 0 }, { offset: .07, opacity: 1 }, { offset: .9, opacity: 1 }, { offset: 1, opacity: 0 }], T);
   stage.querySelectorAll('.dust').forEach((d, k) => {
     const L = landings[k], x = xAt(L) + S / 2;
     d.style.left = x + 'px'; d.style.top = ground + 'px';
@@ -144,7 +146,7 @@ function playFire(stage) {
 }
 
 /* ---------- storage ---------- */
-const KEY = 'tumbleweed.site.v1';
+const KEY = 'tumbleweed.site.v2-ui-2';
 let MEM = null;
 const load = () => { try { const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : MEM; } catch (e) { return MEM; } };
 const save = () => { MEM = S; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -156,9 +158,11 @@ function seed() {
     if (v.m) posts.push({ id: 'h' + i + 'm', date, time: (8 + (i * 5) % 14) + ':' + pad((i * 17) % 60), kind: 'm', title: v.m[0], cat: v.m[1], body: v.m[2] });
     if (v.b) posts.push({ id: 'h' + i + 'b', date, kind: 'b', title: v.b });
   });
-  return { v: 1, nick: 'Everyman', animal: 'Panda', since: addDays(D.H[0][0], shift), posts, coins: 1, coinDay: null, level: 0, praised: {}, hidden: {}, streakShown: null, checkin: null, banner: true, praiseTotal: 132 };
+  return { v: 1, nick: 'You', animal: 'Panda', since: addDays(D.H[0][0], shift), posts, coins: 3, coinDay: null, level: 0, praised: {}, hidden: {}, streakShown: null, checkin: null, banner: true, praiseTotal: 132 };
 }
-let S = load() || seed(); S.seen = S.seen || {}; save();
+let S = load() || seed(); S.seen = S.seen || {};
+if (!S.coins3) { S.coins = Math.max(S.coins || 0, 3); S.coins3 = true; } // everyone starts with 3 coins
+save();
 
 /* ---------- helpers ---------- */
 const byDate = () => { const m = {}; for (const p of S.posts) (m[p.date] = m[p.date] || []).push(p); return m; };
@@ -180,29 +184,27 @@ function popover(html, anchor) {
   $('#popw').classList.add('on');
 }
 $('#popw').addEventListener('click', () => $('#popw').classList.remove('on'));
-const COIN_TEXT = 'Seven days rolling and you get your first coin. After that it’s one a day, as long as you keep rolling.';
+const COIN_TEXT = 'Post 7 days in a row to get a coin, then one a day while you keep going. Spend a coin to read more mellows.';
+const GOLD = '<svg class="gold" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#C8901F"/><circle cx="16" cy="15" r="13" fill="#F4C34A"/><circle cx="16" cy="15" r="9" fill="none" stroke="#C8901F" stroke-width="1.6"/><path d="M16 9.5l1.7 3.6 3.9.5-2.9 2.7.8 3.9-3.5-2-3.5 2 .8-3.9-2.9-2.7 3.9-.5z" fill="#FFF1C2"/></svg>';
 
 /* ---------- router ---------- */
 let stack = [], cur = null;
-const NAV = { checkin: 'you', category: 'you', record: 'you', you: 'you', drift: 'you', mine: 'you', mellows: 'mellows', list: 'mellows', post: 'mellows', sent: 'mellows' };
-const KB = { write: '#w-title', bname: '#b-title' };
+const NAV = { home: 'home', checkin: 'you', category: 'you', record: 'you', you: 'you', drift: 'you', mine: 'you', mellows: 'mellows', list: 'mellows', post: 'mellows', sent: 'mellows' };
 function go(name, o = {}) {
   if (o.reset) stack = []; else if (cur && cur !== name && !o.replace) stack.push(cur);
   show(name, false, o);
 }
-function back() { const p = stack.pop(); show(p || 'you', true); }
+function back() { const p = stack.pop(); show(p || 'home', true); }
 function show(name, isBack, o = {}) {
-  closeDay(); closeCompose(); closeMenu(); $('#popw').classList.remove('on'); clearTimeout(sentT);
+  if (cur === 'you' && name !== 'you') hintOn = false;
+  closeDay(); closeCompose(); closeMenu(); if (document.activeElement?.matches('[data-kb]')) document.activeElement.blur(); if (name !== 'record') stopRec(true); $('#popw').classList.remove('on'); clearTimeout(sentT);
   $$('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
   cur = name;
   const tab = NAV[name];
   $('#nav').classList.toggle('on', !!tab);
-  $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab && (name === 'you' || name === 'mellows' || name === 'list' || name === 'post' || name === 'mine' || name === 'drift' || name === 'sent')));
-  const kb = KB[name];
-  $('#kbdock').classList.toggle('on', !!kb);
-  if (kb) requestAnimationFrame(() => { $('#app').style.setProperty('--kbh', $('#kbdock').offsetHeight + 'px'); });
+  $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab && (name === 'home' || name === 'you' || name === 'mellows' || name === 'list' || name === 'post' || name === 'mine' || name === 'drift' || name === 'sent')));
+  $('#plus').classList.toggle('here', tab === 'home'); closeWin();
   if (R[name]) R[name](isBack, o);
-  if (kb && !isBack) setTimeout(() => TWKeyboard.focus($(kb)), 60);
 }
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if (g) { const t = g.dataset.go; go(t, { reset: t === 'you' || t === 'checkin' }); return; }
@@ -210,33 +212,52 @@ document.addEventListener('click', e => {
   const tb = e.target.closest('[data-tab]'); if (tb) go(tb.dataset.tab, { reset: true });
 });
 
+// the keyboard shows up only while a field is being typed in
+const typing = on => { $('#kbdock').classList.toggle('on', on); $('#app').classList.toggle('typing', on); if (on) $('#app').style.setProperty('--kbh', $('#kbdock').offsetHeight + 'px'); };
+const settle = f => { window.scrollTo(0, 0); $('#app').scrollTop = 0; const s = f.closest('.screen'); if (s && s.id === 's-drift') s.scrollTop = 0; };
+document.addEventListener('focusin', e => { if (e.target.matches('[data-kb]')) { typing(true); setTimeout(() => { TWKeyboard.refresh(); settle(e.target); }, 0); } });
+document.addEventListener('focusout', e => { if (e.target.matches('[data-kb]')) setTimeout(() => { if (!document.activeElement?.matches('[data-kb]')) typing(false); }, 0); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input[data-kb]')) e.target.blur(); });
+
 /* ---------- screens ---------- */
 const R = {};
 let draft = { title: '', body: '', cat: null };
 
 
 // 06 write a mellow
-$('#prompts').innerHTML = D.PROMPTS.map((p, i) => `<button class="prompt" data-p="${i}">${esc(p)}</button>`).join('');
-let promptT = null;
+$('#prompts').innerHTML = [0, 1].map(copy => D.PROMPTS.map((p, i) => `<button class="prompt" data-p="${i}"${copy ? ' tabindex="-1" aria-hidden="true"' : ''}>${esc(p)}</button>`).join('')).join(''); // twice, so it loops
+// glides at a steady pace; waits while you touch it, then carries on
+let glideF = 0, holdUntil = 0, holding = false;
 function autoPrompts() {
-  clearInterval(promptT); let i = 0;
-  promptT = setInterval(() => { const c = $('#prompts'); if (cur !== 'write') return clearInterval(promptT); i = (i + 1) % D.PROMPTS.length; c.scrollTo({ left: c.children[i].offsetLeft - c.children[0].offsetLeft, behavior: 'smooth' }); }, 3800);
+  cancelAnimationFrame(glideF); holding = false; // slow and stops when touched, so it runs even with reduced motion (some phones and in-app views turn that on)
+  const c = $('#prompts'); let pos = c.scrollLeft, last = 0;
+  const step = now => {
+    if (cur !== 'write') return;
+    const dt = Math.min(50, now - (last || now)); last = now;
+    const loop = c.children[D.PROMPTS.length].offsetLeft - c.children[0].offsetLeft;
+    if (holding || now < holdUntil || $('.prompt.on')) pos = c.scrollLeft;
+    else { pos += dt * .038; if (pos >= loop) pos -= loop; c.scrollLeft = pos; }
+    glideF = requestAnimationFrame(step);
+  };
+  glideF = requestAnimationFrame(step);
 }
-$('#prompts').addEventListener('pointerdown', () => clearInterval(promptT));
+$('#prompts').addEventListener('pointerdown', () => { holding = true; });
+['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => { if (holding) { holding = false; holdUntil = performance.now() + 1500; } }));
+['touchend', 'touchcancel'].forEach(t => $('#prompts').addEventListener(t, () => { holding = false; holdUntil = performance.now() + 1500; }));
 $('#prompts').addEventListener('click', e => {
   const b = e.target.closest('.prompt'); if (!b) return;
-  $$('.prompt').forEach(x => x.classList.toggle('on', x === b));
+  $$('.prompt').forEach(x => x.classList.toggle('on', x.dataset.p === b.dataset.p));
   $('#w-body').placeholder = b.textContent; TWKeyboard.focus($('#w-body'));
 });
 R.write = isBack => {
-  if (isBack) return;
+  $('#w-sketch').innerHTML = animal(S.animal); // your animal keeps you company while you write
+  if (isBack) return autoPrompts();
   draft = { title: '', body: '', cat: null };
-  $('#w-title').value = ''; $('#w-body').value = ''; $('#w-body').placeholder = 'Lay it on me, man…';
+  $('#w-title').value = ''; $('#w-body').value = ''; $('#w-body').placeholder = 'Tap to write…';
   $$('.prompt').forEach(x => x.classList.remove('on')); $('#prompts').scrollLeft = 0; $('#w-go').disabled = true; autoPrompts();
 };
 $('#w-body').addEventListener('input', e => { $('#w-go').disabled = !e.target.value.trim(); });
-$('#w-title').addEventListener('kbreturn', () => TWKeyboard.focus($('#w-body')));
-$('#w-title').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); TWKeyboard.focus($('#w-body')); } });
+{ let nt = 0; $('#w-body').addEventListener('input', () => { const w = $('#w-sketch'); if (Date.now() - nt < 1400) return; nt = Date.now(); w.classList.remove('nod'); void w.offsetWidth; w.classList.add('nod'); }); } // it nods along as you type
 $('#w-go').onclick = () => {
   draft.body = $('#w-body').value.trim();
   draft.title = $('#w-title').value.trim() || draft.body.split(/\s+/).slice(0, 5).join(' ').replace(/[.,;:!?]$/, '') + '…';
@@ -252,173 +273,610 @@ $('#cat-opts').addEventListener('click', e => {
 R.category = isBack => { if (!isBack) { $$('.cat-opt').forEach(x => x.classList.toggle('on', x.dataset.c === draft.cat)); $('#cat-go').disabled = !draft.cat; } };
 $('#cat-go').onclick = () => post({ kind: 'm', title: draft.title, body: draft.body, cat: draft.cat });
 
-// 06b record a bummer (nothing is kept but the title)
-let rec = null, recT = 0, recTimer = null;
-const fmt = s => Math.floor(s / 60) + ':' + pad(s % 60);
+// record a bummer (the audio is never kept); the title lives on the same screen and is optional
+let rec = null, recTimer = null, recorded = false, tint = [], audio = null, waveF = 0;
+// three soft waves behind the screen (each repeats every 400 units, so they drift forever)
+$('#waves').innerHTML = '<svg viewBox="0 0 800 200" preserveAspectRatio="none">' + [[400, 0, 22, 44], [200, 70, 16, 62], [400, 210, 28, 36]].map(([len, off, hgt, mid]) => { let d = ''; for (let x = 0; x <= 1200; x += 10) d += (x ? 'L' : 'M') + x + ' ' + (mid + hgt * Math.sin((x + off) / len * 2 * Math.PI)).toFixed(1); return `<path d="${d}L1200 200L0 200Z"/>`; }).join('') + '</svg>';
+const amp = v => $('#waves').style.setProperty('--amp', v);
+// the waves follow your voice (gentle default if there is no microphone)
+function listen(stream) {
+  amp(.65);
+  try {
+    audio = new (window.AudioContext || window.webkitAudioContext)();
+    const an = audio.createAnalyser(); an.fftSize = 512; audio.createMediaStreamSource(stream).connect(an);
+    const buf = new Uint8Array(an.fftSize);
+    const tick = () => { an.getByteTimeDomainData(buf); let s = 0; for (const v of buf) s += (v - 128) ** 2; amp(Math.min(1, .5 + Math.sqrt(s / buf.length) / 40).toFixed(2)); waveF = requestAnimationFrame(tick); };
+    tick();
+  } catch (e) {}
+}
+function hush() { cancelAnimationFrame(waveF); audio?.close().catch(() => {}); audio = null; amp(.35); }
+// while you talk, the words that keep coming back pop up behind you; at the end they make a short summary.
+// Speech is turned into text by the browser itself; only the summary and the keywords are kept, never the audio.
+const STOPW = new Set(('a about after again all also am an and any are as at be because been before being but by can could did do does doing done dont down even ever every for from get gets getting got had has have having he her here him his how i if im in into is it its ive just know like make me more most much my myself no not now of off oh ok okay on once one only or other our out over really right said same say says she should so some still such than that thats the their them then there these they thing things think this those though through to too up us very was way we well went were what when where which while who why will with would yeah yes you your youre ' +
+  'anche ancora avere aveva avevo che chi con cosa cosi così come da dal dalla dei del della delle dello di dire dove ed era ero essere fare fatto gli già ha hai hanno ho il in io la le lei li lo loro lui ma me mi mia mie mio molto ne nei nel nella no noi non nostro o per perché però piu più poi proprio può quale quando quanto quella quelle quello questa queste questo qui se sei sempre si sia siamo sono sto su sua sue suo sul sulla te ti tra tu tua tuo tutti tutto un una uno va vabbè voi volta ' +
+  'thinking feel felt feeling want wanted going something anything everything kind maybe today yesterday tomorrow pensavo pensando sento sentito voglio volevo qualcuno adesso allora bene cioè comunque dice dici dopo fa fai insomma niente nulla oggi okay po praticamente qualcosa quindi sai sì solo tipo troppo vero').split(' '));
+let sr = null, said = [], heard = '', kwCount = {}, kwShown = [];
+const words = t => (t.toLowerCase().match(/[\p{L}']+/gu) || []).map(w => w.replace(/^'+|'+$/g, '')).filter(w => w.length > 3 && !STOPW.has(w) && !STOPW.has(w.replace(/'.*$/, '')));
+function popWord(w, big) {
+  const box = $('#kw'); if (kwShown.length >= 12) { box.firstElementChild?.remove(); kwShown.shift(); }
+  // somewhere in the open space: not over the text, the button or the other words
+  const B = box.getBoundingClientRect(), pad = 8;
+  const avoid = ['.rechead', '#rec', '#rec-label', '#b-title', '#b-go', '.bar'].map(q => $('#s-record ' + q)?.getBoundingClientRect()).filter(r => r && r.width)
+    .concat([...box.children].map(c => c.getBoundingClientRect()));
+  const pw = Math.min(B.width - 16, 24 + w.length * (big ? 10 : 8.5)), ph = big ? 36 : 32;
+  let x = 0, y = 0, best = null;
+  for (let n = 0; n < 60; n++) {
+    x = pw / 2 + 8 + Math.random() * (B.width - pw - 16); y = ph / 2 + 8 + Math.random() * (B.height * .72 - ph);
+    const hit = avoid.filter(r => x + pw / 2 + pad > r.left - B.left && x - pw / 2 - pad < r.right - B.left && y + ph / 2 + pad > r.top - B.top && y - ph / 2 - pad < r.bottom - B.top).length;
+    if (!best || hit < best[2]) best = [x, y, hit];
+    if (!hit) break;
+  }
+  [x, y] = best; x = x / B.width * 100; y = y / B.height * 100;
+  const el = document.createElement('span'); el.textContent = w; el.className = big ? 'big' : '';
+  el.style.left = x + '%'; el.style.top = y + '%'; box.appendChild(el); kwShown.push(w);
+}
+function heardText(t) {
+  said.push(t.trim());
+  for (const w of words(t)) {
+    kwCount[w] = (kwCount[w] || 0) + 1;
+    if (!kwShown.includes(w) && (kwCount[w] >= 2 || w.length > 4)) popWord(w, kwCount[w] >= 3);
+  }
+}
+// words still being spoken: show the longer ones straight away, they are counted once the sentence is done
+function hearing(t) { for (const w of words(t)) if (w.length > 5 && !kwShown.includes(w)) popWord(w); }
+const recNote = t => { const l = $('#rec-label'); if (recTimer) l.textContent = t; };
+function startSpeech() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { recNote('Listening… (this browser can’t show your words)'); return; }
+  try {
+    const me = sr = new SR(); sr.lang = navigator.language || 'en-US'; sr.continuous = true; sr.interimResults = true;
+    sr.onresult = e => {
+      amp((.7 + Math.random() * .3).toFixed(2)); clearTimeout(sr?.calm); if (sr) sr.calm = setTimeout(() => { if (recTimer) amp(.65); }, 600); // the waves move while you talk
+      for (let i = e.resultIndex; i < e.results.length; i++) e.results[i].isFinal ? heardText(e.results[i][0].transcript) : hearing(e.results[i][0].transcript);
+    };
+    sr.onerror = e => {
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { sr = null; recNote('Listening… (allow the microphone and speech recognition to see your words)'); }
+      else if (e.error === 'audio-capture') recNote('Listening… (no microphone found)');
+      else if (e.error === 'network') { sr = null; recNote('Listening… (your words need an internet connection)'); }
+    };
+    sr.onend = () => { if (sr === me && recTimer) setTimeout(() => { if (sr === me && recTimer) try { me.start(); } catch (e) {} }, 150); }; // the browser stops after a pause: keep listening
+    sr.start();
+  } catch (e) { sr = null; }
+}
+// prototype: the recording doesn't really listen for words. It plays one of the made-up bummers in bummers.js:
+// its keywords pop up one by one while you talk, and its summary is what gets saved.
+let demo = null, demoT = [];
+function startDemo() {
+  const all = window.TW_BUMMERS.DEMOS; demo = all[Math.floor(Math.random() * all.length)];
+  demo.keywords.forEach((w, i) => demoT.push(setTimeout(() => { if (recTimer) popWord(w, i < 2); }, 900 + i * (1000 + Math.random() * 600))));
+}
+function stopDemo() { demoT.forEach(clearTimeout); demoT = []; }
+function stopSpeech() { stopDemo(); const s = sr; sr = null; try { s?.stop(); } catch (e) {} }
+const topWords = n => Object.entries(kwCount).sort((a, b) => b[1] - a[1] || b[0].length - a[0].length).slice(0, n).map(x => x[0]);
+// a short summary made from what you said: the sentences that carry the most of your keywords, in the order you said them
+function summarize() {
+  const top = topWords(8); if (!said.length) return null;
+  const parts = said.flatMap(t => t.split(/(?<=[.!?])\s+/)).map(t => t.trim()).filter(Boolean);
+  const scored = parts.map((t, i) => ({ t, i, s: words(t).reduce((a, w) => a + (top.includes(w) ? kwCount[w] : 0), 0) / Math.sqrt(words(t).length || 1) }));
+  const pick = scored.filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 3).sort((a, b) => a.i - b.i);
+  let text = (pick.length ? pick : scored.slice(0, 2)).map(x => x.t.charAt(0).toUpperCase() + x.t.slice(1)).map(t => /[.!?]$/.test(t) ? t : t + '.').join(' ');
+  if (text.length > 420) text = text.slice(0, 417).replace(/\s+\S*$/, '') + '…';
+  return { text, keywords: top.slice(0, 6) };
+}
+function clearWords() { said = []; kwCount = {}; kwShown = []; $('#kw').innerHTML = ''; }
+const untint = () => { tint.forEach(a => a.cancel()); tint = []; };
+const MAX_MS = 180000;
 function recUI(on) {
   $('#rec').classList.toggle('on', on);
-  $('#rec-label').textContent = on ? 'I’m all ears… tap when you’re done' : 'Whenever you’re ready, man';
+  $('#rec-label').textContent = on ? 'Listening… tap to stop' : recorded ? 'Got it.' : 'Tap when you’re ready';
+  $('#rec-btn').textContent = recorded ? 'Redo' : 'Start';
   $('#rec-btn').setAttribute('aria-label', on ? 'Stop' : 'Record');
+  $('#b-go').disabled = on || !recorded;
 }
-R.record = isBack => { stopRec(true); recUI(false); $('#rec-time').innerHTML = '&nbsp;'; };
+const bLabel = () => { $('#b-go').textContent = $('#b-title').value.trim() ? 'Post' : 'Post without a title'; };
+$('#b-title').addEventListener('input', bLabel);
+R.record = isBack => { stopRec(true); clearWords(); demo = null; recorded = false; untint(); $('#b-title').value = ''; bLabel(); recUI(false); };
 async function startRec() {
-  rec = null;
+  rec = null; clearWords();
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     rec = new MediaRecorder(stream);
     rec.onstop = () => stream.getTracks().forEach(t => t.stop()); // the audio rolls away: never stored
-    rec.start();
-  } catch (e) { rec = null; }
-  recT = 0; $('#rec-time').textContent = '0:00'; recUI(true);
-  recTimer = setInterval(() => { recT++; $('#rec-time').textContent = fmt(recT); if (recT >= 180) stopRec(); }, 1000);
+    rec.start(); listen(stream);
+  } catch (e) { rec = null; amp(.65); }
+  if (cur !== 'record') { if (rec) rec.stop(); hush(); return; }
+  // the ring around the button is eaten away over three minutes, no numbers
+  // green slowly turns red as the time runs out
+  untint();
+  const over = (el, frames) => tint.push(el.animate(frames, { duration: MAX_MS, fill: 'forwards' }));
+  // green blends into orange across the first half, orange into red across the second
+  const G = '#5E8C4A', O = '#E07B24', Rd = '#C22F22';
+  const mix = k => [{ [k]: G, offset: 0 }, { [k]: O, offset: .5 }, { [k]: Rd, offset: 1 }];
+  over($('#rec-ring'), mix('stroke'));
+  over($('#rec-ring'), [{ strokeDashoffset: 0 }, { strokeDashoffset: -100 }]);
+  over($('#rec-btn'), mix('backgroundColor'));
+  over($('#waves'), mix('color'));
+  over($('#rec'), mix('color'));
+  recTimer = setTimeout(() => stopRec(), MAX_MS); recUI(true); startDemo();
 }
 function stopRec(silent) {
-  const was = !!recTimer; clearInterval(recTimer); recTimer = null;
-  if (rec && rec.state !== 'inactive') rec.stop(); rec = null;
+  const was = !!recTimer; clearTimeout(recTimer); recTimer = null;
+  if (rec && rec.state !== 'inactive') rec.stop(); rec = null; stopSpeech();
+  tint.forEach(a => a.pause()); hush();
+  if (was && !silent) recorded = true;
   recUI(false);
-  if (was && !silent) setTimeout(() => go('bname'), 300);
 }
 $('#rec-btn').onclick = () => { if (recTimer) stopRec(); else startRec(); };
-
-// 06c name the bummer
-R.bname = isBack => { if (isBack) return; $('#b-title').value = ''; $('#b-go').disabled = true; };
-$('#b-title').addEventListener('input', e => { $('#b-go').disabled = !e.target.value.trim(); });
-const nameDone = () => { if (!$('#b-go').disabled) $('#b-go').click(); };
-$('#b-title').addEventListener('kbreturn', nameDone);
-$('#b-title').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); nameDone(); } });
-$('#b-go').onclick = () => post({ kind: 'b', title: $('#b-title').value.trim() });
+$('#b-go').onclick = () => {
+  // the browser may hand over the last words a moment after you stop
+  setTimeout(() => { const sum = demo ? { text: demo.summary, keywords: demo.keywords.slice(0, 6) } : summarize(); demo = null; post({ kind: 'b', title: $('#b-title').value.trim() || 'Untitled bummer', ...(sum ? { summary: sum.text, keywords: sum.keywords } : {}) }); clearWords(); }, 300);
+};
 
 // save, then the tumbleweed the first time each day
 function post(p) {
   p.id = 'u' + Date.now(); p.date = today(); p.time = clock();
   S.posts.push(p); S.checkin = today();
   if (rolling() >= 7 && S.coinDay !== today()) { S.coins++; S.coinDay = today(); }
-  const first = S.streakShown !== today();
-  S.streakShown = today(); save();
-  if (first) go('streak', { reset: true, kind: p.kind });
-  else { go('you', { reset: true }); toast(p.kind === 'm' ? 'Nice one, man. It’s on the calendar.' : 'Let it roll away, man.'); }
+  save();
+  go('streak', { reset: true, kind: p.kind }); // every post gets its tumbleweed: rolling or burning
 }
 R.streak = (isBack, o) => {
   stopAnims();
   const n = rolling();
   $('#st-title').textContent = rollText(n) + '.';
-  $('#st-sub').textContent = n >= 7 ? 'There’s a coin in it for you today, man.' : 'Keep rolling all week and there’s a coin in it for you.';
-  requestAnimationFrame(() => (o.kind === 'b' ? playFire : playRoll)($('#stage')));
+  $('#st-sub').textContent = n >= 7 ? 'You earned today’s coin.' : 'Seven days in a row earns a coin.';
+  requestAnimationFrame(() => o.kind === 'b' ? playFire($('#stage')) : playRoll($('#stage'), true));
 };
 
-/* ---------- 11.2 You ---------- */
+/* ---------- You: today + earlier ---------- */
+let hintOn = false;
 R.you = () => {
   stopAnims();
-  $('#me-ani').innerHTML = animal(S.animal); $('#nav-ani').innerHTML = animal(S.animal);
-  $('#me-nick').textContent = S.nick;
-  $('#me-since').textContent = 'Taking it easy since ' + nice(S.since);
-  const n = rolling();
-  $('#me-roll').textContent = rollText(n);
-  $('#me-meter').style.width = Math.max(4, Math.min(100, n / 7 * 100)) + '%';
-  $('#coin-n').textContent = S.coins;
+  $('#me-ani').innerHTML = animal(S.animal);
+  $('#me-nick').textContent = S.nick; $('#me-sub').textContent = `Your animal: ${S.animal}`;
+  $('#me-roll').textContent = rollText(rolling());
+  $('#coin-n').textContent = S.coins + (S.coins === 1 ? ' coin' : ' coins');
+  $('#hint').hidden = !hintOn;
+  // so far: this week and your animal (moved here from Home)
+  const t = today(), m = byDate(), dt = parse(t), mon = addDays(t, -((dt.getDay() + 6) % 7)), week = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i));
+  $('#y-week').innerHTML = week.map(d => { const ps = m[d] || [], a = ps.some(p => p.kind === 'm'), b = ps.some(p => p.kind === 'b'); return `<i class="${a && b ? 'mb' : a ? 'm' : b ? 'b' : ''}${d === t ? ' now' : ''}"></i>`; }).join('');
+  $('#y-week-n').textContent = week.filter(d => m[d]).length;
+  const ai = D.DRIFT.findIndex(x => x[0] === S.animal), nx = D.DRIFT[ai + 1], n = S.praiseTotal || 0;
+  $('#y-ani').innerHTML = animal(S.animal); $('#y-next').textContent = nx ? `Next: ${nx[0]}` : S.animal;
+  $('#y-bar').style.width = (nx ? Math.min(100, n / nx[1] * 100) : 100) + '%';
   renderCal();
 };
-function renderCal() {
-  const m = byDate(), t = today();
-  const first = parse(S.since); first.setDate(1);
-  const end = parse(t);
-  let html = '';
-  for (let y = end.getFullYear(), mo = end.getMonth(); ; mo--) {
-    if (mo < 0) { mo = 11; y--; }
-    if (new Date(y, mo, 1) < first) break;
-    const n = new Date(y, mo + 1, 0).getDate();
-    let mc = 0, bc = 0, cells = '';
-    const lead = (new Date(y, mo, 1).getDay() + 6) % 7;
-    for (let i = 0; i < lead; i++) cells += '<span></span>';
-    for (let d = 1; d <= n; d++) {
-      const ds = y + '-' + pad(mo + 1) + '-' + pad(d), ps = m[ds] || [];
-      const hasM = ps.some(p => p.kind === 'm'), hasB = ps.some(p => p.kind === 'b');
-      if (hasM) mc++; if (hasB) bc++;
-      const cls = (hasM && hasB ? 'x' : hasM ? 'm' : hasB ? 'b' : '') + (ds === t ? ' today' : '');
-      cells += ps.length ? `<button class="day ${cls}" data-d="${ds}" aria-label="${esc(longDay(ds))}">${d}</button>` : `<span class="day ${cls}">${d}</span>`;
-    }
-    html += `<section><div class="mh"><b>${MONTHS[mo]}<span>${y}</span></b><small>${mc} mellow${mc === 1 ? '' : 's'} · ${bc} bummer${bc === 1 ? '' : 's'}</small></div><div class="mgrid">${cells}</div></section>`;
-  }
-  $('#months').innerHTML = html;
-  $('#months').scrollTop = 0;
+const catChip = p => p.cat ? `<span class="cat-ic" style="width:18px;height:18px;display:inline-grid;vertical-align:-4px;margin-right:4px">${catIcon(p.cat)}</span>` : '';
+const MARK = '<svg class="mark" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.5h12v15l-6-4.5-6 4.5Z" fill="currentColor"/></svg>', MARK0 = MARK.replace('fill="currentColor"', 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"');
+// each tab: the day, a dot for mellow and one for bummer (full when you posted one), the latest title and a bookmark if you saved something
+const ASHPIC = '<svg class="ashpic" viewBox="0 0 104 88" aria-hidden="true" fill="none" stroke-linecap="round"><path d="M46 44c-5-5 3-9-1-15s3-10 0-16" stroke="#8d847d" stroke-width="1.8" opacity=".45"/><path d="M60 46c4-6-3-8 1-14" stroke="#8d847d" stroke-width="1.8" opacity=".3"/><path d="M10 80c3-4 7-5 10-8 3-2 4-6 8-7s6 1 9-2 6-6 10-5 5 4 9 3 6-3 9-1 3 5 7 6 6 2 8 5 6 5 9 9z" fill="#a39992"/><path d="M24 80c3-3 6-6 10-7s5-3 9-4 6 1 9 0 5-2 8 0 4 4 7 5 5 3 7 6z" fill="#857b74"/><path d="M38 74l4-3 3 2M58 72l3-2 4 3M48 77l3-2" stroke="#3A2E2B" stroke-width="1.6" opacity=".45"/><circle cx="52" cy="75" r="2.4" fill="#D9793F" opacity=".85"/><circle cx="63" cy="77" r="1.5" fill="#E9A060" opacity=".75"/><g fill="#a39992"><circle cx="16" cy="70" r="1.4"/><circle cx="88" cy="66" r="1.2"/><circle cx="80" cy="56" r="1"/><circle cx="26" cy="60" r=".9"/><circle cx="94" cy="76" r="1.5"/><circle cx="6" cy="78" r="1.2"/></g></svg>';
+const burned = p => !!(S.burned && S.burned[p.id]);
+const row = (d, ps) => { const p = ps[ps.length - 1], dt = parse(d), m = ps.some(x => x.kind === 'm'), bs = ps.filter(x => x.kind === 'b'), b = bs.length, ash = b && bs.every(burned), sv = dayStats(d).saved.length;
+  return `<button class="entry${p.feel === 'cute' ? ' loved' : ''}${burned(p) ? ' ash' : ''}" data-d="${d}" aria-label="${esc(longDay(d))}"><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><span class="dots">${m ? '<i class="dot m on"></i>' : ''}${b ? `<i class="dot b on${ash ? ' ash' : ''}"></i>` : ''}</span><strong>${esc(p.title)}</strong>${sv ? MARK.replace('class="mark"', 'class="mark on"') : MARK0}</button>`; };
+// prototype: what you read, liked and saved each day is made up, the same for a given day every time
+function dayStats(d) {
+  let h = 0; for (const c of d) h = (h * 31 + c.charCodeAt(0)) | 0;
+  const r = () => ((h = (h * 1103515245 + 12345) | 0) >>> 0) / 4294967296;
+  const feed = D.FEED.filter(p => !p.demo), read = [];
+  const n = 3 + Math.floor(r() * 5); while (read.length < n) { const p = feed[Math.floor(r() * feed.length)]; if (!read.includes(p)) read.push(p); }
+  const liked = read.filter(() => r() < .45), saved = read.filter(() => r() < .25);
+  return { read, liked, saved, got: Math.floor(r() * 15), minutes: 3 + Math.floor(r() * 20) };
 }
-function closeDay() { $('#dsheet').classList.remove('on'); $('#dsheet-in').classList.remove('exp'); }
-$('#dsheet').addEventListener('click', e => { if (e.target.id === 'dsheet') closeDay(); });
-$('#months').addEventListener('click', e => {
-  const b = e.target.closest('button.day'); if (!b) return;
-  const d = b.dataset.d, ps = byDate()[d] || [];
-  const ms = ps.filter(p => p.kind === 'm'), bs = ps.filter(p => p.kind === 'b');
-  const when = longDay(d) + (d === today() ? ' · today' : '');
-  let h = `<div class="grab" aria-hidden="true"></div>`;
-  if (ms.length) {
-    const p = ms[ms.length - 1];
-    h += `<div class="drow"><span>${esc(when)}</span><span class="chip">Mellow</span></div><h3>${esc(p.title)}</h3><div class="body"><p class="ex">${esc(p.body)}</p></div><p class="t">${p.date === today() ? 'Just rolled in · ' : ''}${esc(p.time || '')}</p>`;
-    h += bs.map(x => `<div class="brow"><span class="chip b">Bummer</span><span>${esc(x.title)}</span></div>`).join('');
-    h += `<p class="hint">Slide it up for the whole thing, man.</p>`;
-  } else {
-    h += `<div class="drow"><span>${esc(when)}</span><span class="chip b">Bummer</span></div>` + bs.map(x => `<h3>${esc(x.title)}</h3>`).join('') + `<p class="t" style="font-size:14px;margin-top:2px">Let it roll away, man.</p>`;
-  }
-  const sh = $('#dsheet-in'); sh.innerHTML = h; sh.classList.remove('exp'); sh.dataset.mellow = ms.length ? '1' : '';
-  $('#dsheet').classList.add('on'); $('#toast').classList.remove('on');
-});
-// drag the sheet: up opens the whole text (mellows only), down folds it back or closes it
+function openWin(btn) {
+  const d = btn.dataset.d, ps = byDate()[d] || [], st = dayStats(d), w = $('#dwin');
+  const pane = (k, t, body) => `<div class="pane" role="button" tabindex="0" data-sec="${k}"><h5>${t} <span class="more">Open ›</span></h5>${body}</div>`;
+  w.innerHTML = `<button class="x" aria-label="Close">×</button><h3>${esc(longDay(d))}</h3><p class="sub">Tap a box to open it</p><div class="panes">` +
+    pane(0, 'Your day', ps.map((p, i) => `<div class="li${burned(p) ? ' ash' : ''}"><i class="dot ${p.kind}"></i><span>${esc(p.title)}</span><small>${p.kind === 'm' ? esc(p.cat) : 'Only you'}</small></div>`).join('') || '<p class="empty">Nothing posted yet.</p>') +
+    pane(2, 'Saved', st.saved.length ? st.saved.map(p => `<div class="li">${MARK}<span>${esc(p.title)}</span></div>`).join('') : '<p class="empty">Nothing saved this day.</p>') +
+    `</div>`;
+  // grow out of the top corner of the tab you tapped
+  const a = $('#app').getBoundingClientRect(), t = btn.getBoundingClientRect();
+  const top = Math.max(16, Math.min(t.top - a.top, a.height - 420 - 120));
+  w.style.top = top + 'px'; w.style.transformOrigin = `${t.left - a.left - 12}px ${t.top - a.top - top}px`;
+  w.classList.add('on'); $('#dwin-catch').classList.add('on'); $$('.entry').forEach(e => e.classList.toggle('sel', e === btn));
+  const panes = w.querySelector('.panes');
+  w.querySelector('.x').onclick = closeWin;
+  // each panel opens the whole day on its own page, at that panel's part
+  w.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => openPart(d, +b.dataset.sec, b));
+}
+// the whole day: everything you posted, read and saved, in full
+// each panel opens its own little window with just that part of the day, in full
+function dayPart(d, sec, only) {
+  const ps = (byDate()[d] || []).filter((x, k) => only == null || k === only), st = dayStats(d);
+  const sum = p => p.summary ? [p.summary, p.keywords] : window.TW_BUMMERS?.SUMS[p.title] || null;
+  const mine = p => p.kind === 'm'
+    ? `<article class="dcard m"><div class="dk"><i class="dot m"></i>Mellow · ${catChip(p)}${esc(p.cat)}${p.time ? ' · ' + esc(p.time) : ''}</div><h3>${esc(p.title)}</h3><p>${esc(p.body || '')}</p></article>`
+    : burned(p) ? `<article class="dcard ash"><div class="dk">Let go · only ashes left</div><h3>${esc(p.title)}</h3>${ASHPIC}</article>`
+    : (() => { const s2 = sum(p), can = d !== today(); return `<article class="dcard b"${can ? ` data-burn="${esc(p.id)}"` : ''}><div class="dk"><i class="dot b"></i>Bummer · only you${p.time ? ' · ' + esc(p.time) : ''}</div><h3>${esc(p.title)}</h3>${s2 ? `<p>${esc(s2[0])}</p>${s2[1]?.length ? `<div class="tags">${s2[1].map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}` : '<p>No summary for this one.</p>'}<p class="burnhint">${can ? 'Slide right to let it go <b>→</b>' : 'From tomorrow you can let it go.'}</p></article>`; })();
+  const theirs = (p, extra) => `<article class="dcard r"><div class="dk"><span class="av">${animal(p.animal, st.liked.includes(p))}</span>${esc(p.cat)}${st.liked.includes(p) ? ' · <b>Right on</b>' : ''}${extra || ''}</div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></article>`;
+  return [
+    ['Your day', ps.length ? ps.map(mine).join('') : '<p class="small">Nothing posted this day.</p>'],
+    [`You read · ${st.read.length}`, st.read.map(p => theirs(p)).join('')],
+    [`Saved · ${st.saved.length}`, st.saved.length ? st.saved.map(p => theirs(p, ' · ' + MARK)).join('') : '<p class="small">Nothing saved this day.</p>'],
+    ['In numbers', `<div class="dnums"><div><b>${st.read.length}</b><span>mellows read</span></div><div><b>${st.liked.length}</b><span>Right on given</span></div><div><b>${st.got}</b><span>Right on on yours</span></div><div><b>${st.minutes}′</b><span>slow reading</span></div></div>`],
+  ][sec];
+}
+function openPart(d, sec, from, only) {
+  const [t, html] = dayPart(d, sec, only), w = $('#dsec');
+  w.innerHTML = `<div class="dsec-h"><button class="back" aria-label="Back to the day"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span><b>${esc(t)}</b><small>${esc(longDay(d))}</small></span></div><div class="dsec-b">${html}</div>`;
+  // it grows out of the panel you tapped
+  const a = w.getBoundingClientRect(), r = from.getBoundingClientRect();
+  w.style.transformOrigin = `${r.left + r.width / 2 - a.left}px ${r.top + r.height / 2 - a.top}px`;
+  w.classList.add('on');
+  w.querySelector('.back').onclick = closePart;
+}
+// slide a bummer to the right to let it go: it crumbles, then stays as ashes you can't open
 {
-  const sh = $('#dsheet-in'); let y0 = null, dy = 0, fromBody = false;
+  let card = null, x0 = 0, dx = 0;
+  $('#dsec').addEventListener('pointerdown', e => { const c = e.target.closest('.dcard.b[data-burn]'); if (!c) return; card = c; x0 = e.clientX; dx = 0; c.classList.add('drag'); try { c.setPointerCapture(e.pointerId); } catch (er) {} });
+  $('#dsec').addEventListener('pointermove', e => { if (!card) return; dx = Math.max(0, e.clientX - x0); card.style.transform = `translateX(${dx}px) rotate(${dx / 40}deg)`; card.style.opacity = 1 - Math.min(.35, dx / 600); });
+  const end = () => {
+    if (!card) return; const c = card; card = null; c.classList.remove('drag');
+    if (dx < 110) { c.animate([{ transform: c.style.transform }, { transform: 'none' }], { duration: 250, easing: 'ease-out' }); c.style.transform = ''; c.style.opacity = ''; return; }
+    const id = c.dataset.burn; c.style.transform = ''; c.style.opacity = '';
+    const after = () => {
+      (S.burned = S.burned || {})[id] = today(); save();
+      const p = S.posts.find(x => x.id === id);
+      c.outerHTML = `<article class="dcard ash"><div class="dk">Let go · only ashes left</div><h3>${esc(p ? p.title : '')}</h3>${ASHPIC}</article>`;
+      renderCal(true); toast('Let go. Only ashes left.');
+    };
+    dust(c, after, true);
+  };
+  $('#dsec').addEventListener('pointerup', end); $('#dsec').addEventListener('pointercancel', end);
+}
+function closePart() { $('#dsec')?.classList.remove('on'); }
+// everything you saved, all days together, in the same kind of window
+// everything saved: the ones you bookmarked and the ones of past days, oldest first
+function savedAll() {
+  const mine = Object.entries(S.kept || {}).map(([id, d]) => [d, D.FEED.find(p => p.id === id)]).filter(x => x[1]);
+  return [...Object.keys(byDate()).filter(d => d <= today()).flatMap(d => dayStats(d).saved.map(p => [d, p])), ...mine].sort((x, y) => x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0);
+}
+function openSaved(from, only) {
+  const every = savedAll(), all = only == null ? every.slice().reverse() : [every[only]];
+  const w = $('#dsec');
+  w.innerHTML = `<div class="dsec-h"><button class="back" aria-label="Back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span><b>${only == null ? 'Saved · ' + all.length : 'Saved'}</b><small>${only == null ? 'Mellows you kept' : esc(longDay(all[0][0]))}</small></span></div><div class="dsec-b">` +
+    (all.length ? all.map(([d, p]) => `<article class="dcard r"><div class="dk"><span class="av">${animal(p.animal)}</span>${esc(p.cat)} · ${esc(longDay(d))} · ${MARK}</div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></article>`).join('') : '<p class="small">Nothing saved yet.</p>') + '</div>';
+  const a = w.getBoundingClientRect(), r = from.getBoundingClientRect();
+  w.style.transformOrigin = `${r.left + r.width / 2 - a.left}px ${r.top + r.height / 2 - a.top}px`;
+  w.classList.add('on'); w.querySelector('.back').onclick = closePart;
+}
+function closeWin() { closePart(); $('#dwin')?.classList.remove('on'); $('#dwin-catch')?.classList.remove('on'); $$('.entry').forEach(e => e.classList.remove('sel')); }
+$('#dwin-catch').onclick = closeWin;
+// how you're doing so far: a few lines worked out from your own posts; one shows, tap for the next
+function progressLines() {
+  const t = today(), mon = t.slice(0, 7), dt = parse(t), prev = new Date(dt.getFullYear(), dt.getMonth() - 1, 1);
+  const pmon = prev.getFullYear() + '-' + String(prev.getMonth() + 1).padStart(2, '0'), monthName = MONTHS[dt.getMonth()];
+  const inMon = S.posts.filter(p => p.date.startsWith(mon)), inPrev = S.posts.filter(p => p.date.startsWith(pmon));
+  const m = inMon.filter(p => p.kind === 'm').length, b = inMon.filter(p => p.kind === 'b').length, days = new Set(inMon.map(p => p.date)).size;
+  const cats = {}; inMon.filter(p => p.kind === 'm').forEach(p => cats[p.cat] = (cats[p.cat] || 0) + 1);
+  const fav = Object.entries(cats).sort((x, y) => y[1] - x[1])[0];
+  const allM = S.posts.filter(p => p.kind === 'm').length, n = rolling(), praise = S.praiseTotal || 0;
+  const L = [];
+  if (inMon.length) L.push(`So far in ${monthName} you’ve posted ${inMon.length} time${inMon.length > 1 ? 's' : ''}: ${m} mellow${m === 1 ? '' : 's'} and ${b} bummer${b === 1 ? '' : 's'}. Nice going.`);
+  else L.push(`${monthName} is still a blank page. One small moment is enough to start.`);
+  if (days) L.push(`You showed up on ${days} day${days > 1 ? 's' : ''} this month. That’s ${days} moment${days > 1 ? 's' : ''} you stopped to notice.`);
+  if (inPrev.length && inMon.length) L.push(inMon.length >= inPrev.length ? `You’ve already matched last month’s ${inPrev.length} posts. Congrats.` : `Last month you posted ${inPrev.length} times. You’re at ${inMon.length}, no rush.`);
+  if (fav) L.push(`${fav[0]} is your favourite this month, with ${fav[1]} mellow${fav[1] > 1 ? 's' : ''}.`);
+  if (b) L.push(`You let out ${b} bummer${b > 1 ? 's' : ''} this month instead of carrying ${b > 1 ? 'them' : 'it'} around. Good for you.`);
+  L.push(n ? `You’ve been rolling for ${n} day${n > 1 ? 's' : ''} in a row. Keep it easy.` : 'Not rolling right now. Today is a fine day to start again.');
+  L.push(`${allM} mellows written since you started. That’s a lot of slow moments.`);
+  if (praise < 160) L.push(`${praise} Right on so far. ${160 - praise} more and the Sloth is yours.`);
+  return L;
+}
+let quoteN = null;
+function showQuote(next) {
+  const L = progressLines(), dn = Math.floor(parse(today()).getTime() / 864e5); quoteN = dn % L.length; // one line a day: it changes the next time you open the app on a new day
+  const q = $('#h-quote'); q.classList.add('fade');
+  setTimeout(() => { $('#h-quote-t').textContent = L[quoteN]; q.classList.remove('fade'); }, next ? 220 : 0);
+}
+function dayLog() { if (!S.log || S.log.d !== today()) S.log = { d: today(), read: [], right: [] }; return S.log; }
+R.home = () => {
+  const t = today(), m = byDate(), dt = parse(t), mon = addDays(t, -((dt.getDay() + 6) % 7));
+  const days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i));
+  // today's progress: four small slow steps, nothing else
+  const tmine = m[t] || [], lg = dayLog(), steps = [
+    ['Write a mellow', tmine.some(p => p.kind === 'm')], ['Let out a bummer', tmine.some(p => p.kind === 'b')],
+    ['Read a mellow', lg.read.length > 0], ['Give a Right on', lg.right.length > 0]];
+  const done = steps.filter(x => x[1]).length;
+  $('#h-prog').innerHTML = `<div class="tp-h"><b>Today so far</b><span>${done} of 4</span></div><div class="tp-bar">${steps.map((x, k) => `<i class="${k < done ? 'on' : ''}"></i>`).join('')}</div><div class="tp-steps">${steps.map(([l, on]) => `<span class="${on ? 'on' : ''}"><i>${on ? '✓' : ''}</i>${l}</span>`).join('')}</div>`;
+  $('#h-date').textContent = `${WEEK[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]}`;
+  showQuote(); // fresh numbers every time you come back
+  requestAnimationFrame(() => R.homeSlider && R.homeSlider());
+  // today's notes sit in one tab, like a day in the calendar; it opens into the same window
+  const mine = m[t] || [], p = mine[mine.length - 1], a = mine.some(x => x.kind === 'm'), b = mine.some(x => x.kind === 'b');
+  $('#h-today').innerHTML = `<div class="htoday"><span class="hh"><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="4.5"/><path d="M14 3.5v2.5M14 22v2.5M3.5 14H6M22 14h2.5M6.6 6.6l1.8 1.8M19.6 19.6l1.8 1.8M6.6 21.4l1.8-1.8M19.6 8.4l1.8-1.8"/></svg></span><b>Today’s notes</b><span class="new${mine.length ? '' : ' done'}">${mine.length ? mine.length + ' posted' : 'Nothing yet'}</span></span>` +
+    (mine.length ? mine.map((x, k) => [x, k]).reverse().map(([x, k]) => `<button class="tl" data-i="${k}"><i class="dot ${x.kind === 'b' ? 'b' : 'm'} on"></i><span>${esc(x.title)}</span><small>${x.time || ''}</small></button>`).join('') : '<span class="tl empty">No rush. Write or say something when it comes.</span>') + '</div>';
+};
+// today's tab opens straight onto everything you posted today, in full
+// every note of today is listed; tapping one opens just that one
+$('#h-today').addEventListener('click', e => { const b = e.target.closest('.tl[data-i]'); if (b) openPart(today(), 0, b, +b.dataset.i); });
+// the slider: the dark thumb follows the cards as you swipe them, and dragging or tapping the slider moves the cards
+(() => {
+  const sw = $('#kswitch'), mk = $('#makers'), max = () => mk.scrollWidth - mk.clientWidth || 1;
+  const paint = () => {
+    const f = Math.min(1, Math.max(0, mk.scrollLeft / max())), k = Math.round(f);
+    sw.style.setProperty('--k', f.toFixed(3));
+    sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', +b.dataset.k === k));
+    mk.querySelectorAll('.maker').forEach((c, i) => c.classList.toggle('dim', i !== k));
+  };
+  const to = k => mk.scrollTo({ left: k * max(), behavior: 'smooth' });
+  mk.addEventListener('scroll', paint, { passive: true });
+  let x0 = null, f0 = 0, moved = false;
+  sw.addEventListener('pointerdown', e => { x0 = e.clientX; f0 = mk.scrollLeft / max(); moved = false; sw.setPointerCapture(e.pointerId); });
+  sw.addEventListener('pointermove', e => {
+    if (x0 === null) return; const dx = e.clientX - x0; if (Math.abs(dx) > 4) moved = true; if (!moved) return;
+    sw.classList.add('drag'); mk.style.scrollSnapType = 'none';
+    mk.scrollLeft = Math.min(1, Math.max(0, f0 + dx / (sw.clientWidth / 2))) * max();
+  });
+  sw.addEventListener('pointerup', e => {
+    if (x0 === null) return; sw.classList.remove('drag'); mk.style.scrollSnapType = '';
+    if (moved) to(Math.round(mk.scrollLeft / max()));
+    else { const b = e.target.closest('[data-k]') || document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-k]'); to(b ? +b.dataset.k : (e.clientX - sw.getBoundingClientRect().left > sw.clientWidth / 2 ? 1 : 0)); }
+    x0 = null;
+  });
+  sw.addEventListener('pointercancel', () => { x0 = null; sw.classList.remove('drag'); mk.style.scrollSnapType = ''; });
+  R.homeSlider = paint;
+})();
+let calFilter = 'all';
+$('#cfilter').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; calFilter = b.dataset.f; $$('#cfilter button').forEach(x => x.classList.toggle('on', x === b)); renderCal(); });
+function renderCal(keep) { // keep: leave the list where the person had scrolled it
+  const list = $('#months'), was = list.scrollTop, atNow = list.scrollHeight - list.clientHeight - was < 5;
+  const m = byDate(), t = today(), mine = m[t] || [], dt = parse(t);
+  $('#todaycard').innerHTML = `<div class="thead"><span class="big display">Today</span><p>${WEEK[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]}</p></div>` +
+    mine.map((p, i) => i < mine.length - 2 ? '' : `<button class="tline${p.feel === 'cute' ? ' loved' : ''}" data-i="${i}"><i class="dot ${p.kind}"></i><span>${catChip(p)}${esc(p.title)}</span><small>${esc(p.time || '')}</small></button>`).join('') +
+    (mine.length > 2 ? `<button class="tmore">+${mine.length - 2} more</button>` : '');
+  let month = '', html = '';
+  const head = d => { const x = parse(d), name = MONTHS[x.getMonth()] + ' ' + x.getFullYear(); if (name !== month) { month = name; html += `<div class="mh">${name}</div>`; } };
+  if (calFilter === 's') savedAll().forEach(([d, p], k) => { const dt = parse(d); head(d);
+    html += `<button class="entry sv" data-sv="${k}" aria-label="${esc(longDay(d))}"><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><span class="dots"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1.5 1h9v12L6 9.8 1.5 13Z" fill="currentColor"/></svg></span><strong>${esc(p.title)}</strong><span class="av">${animal(p.animal)}</span></button>`; });
+  else Object.keys(m).filter(d => d <= t).sort().forEach(d => { // oldest on top, today at the bottom; the filter keeps only mellows or only bummers
+    const ps = calFilter === 'all' ? m[d] : m[d].filter(x => x.kind === calFilter); if (!ps.length) return;
+    head(d); html += row(d, ps);
+  });
+  if (!html) html = `<p class="small" style="text-align:center;margin:24px 0">${{ b: 'No bummers yet.', m: 'No mellows yet.', s: 'Nothing saved yet. Tap the bookmark on a mellow to keep it.' }[calFilter] || ''}</p>`;
+  $('#past').innerHTML = html;
+  if (keep && !atNow) list.scrollTop = was; else requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
+}
+
+function closeDay() { $('#dsheet').classList.remove('on'); $('#dsheet-in').classList.remove('exp'); $$('.entry').forEach(e => e.classList.remove('sel')); }
+let openDay = null, openIdx = 0;
+const REPLY = { cute: 'Kept close. It gets a little heart.', meh: 'Fair. Not every day is a postcard.', '': '' };
+const face = f => f === 'cute' ? animal(S.animal, true) + RAYS : animal(S.animal);
+function memory(p, d) {
+  const ago = diffDays(today(), d), n = S.posts.filter(x => x.kind === 'm' && x.cat === p.cat && x.date <= p.date).length;
+  const nth = n + (n % 10 === 1 && n % 100 !== 11 ? 'st' : n % 10 === 2 && n % 100 !== 12 ? 'nd' : n % 10 === 3 && n % 100 !== 13 ? 'rd' : 'th');
+  const f = p.feel || '';
+  return `<div class="memory"><div class="face${f === 'meh' ? ' meh' : ''}">${face(f)}</div><h4>${ago ? 'Remember this one?' : 'How does it feel now?'}</h4>
+    <p class="facts">${ago === 0 ? 'Posted today' : ago === 1 ? 'Yesterday' : ago + ' days ago'} · your ${nth} ${esc(p.cat)} mellow</p>
+    <div class="pick"><button data-feel="cute" class="${f === 'cute' ? 'on' : ''}">Cute!</button><button data-feel="meh" class="${f === 'meh' ? 'on' : ''}">Meh</button></div>
+    <p class="reply" aria-live="polite">${REPLY[f]}</p><button class="another">Show me another one</button></div>`;
+}
+function feel(v) {
+  const p = (byDate()[openDay] || [])[openIdx], box = $('#dsheet-in .memory'); if (!p || !box) return;
+  const f = p.feel === v ? '' : v; p.feel = f; save(); // tap again to undo
+  box.querySelectorAll('[data-feel]').forEach(b => b.classList.toggle('on', b.dataset.feel === f));
+  const fc = box.querySelector('.face'); fc.innerHTML = face(f); fc.classList.toggle('meh', f === 'meh');
+  box.querySelector('.reply').textContent = REPLY[f];
+  $$(`.entry[data-d="${openDay}"], .tline[data-i="${openIdx}"]`).forEach(el => { if (el.matches('.entry') || openDay === today()) el.classList.toggle('loved', f === 'cute'); });
+  if (f === 'cute') {
+    fc.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'ease-out' });
+    for (let i = 0; i < 7; i++) { const q = document.createElement('i'); q.className = 'heart'; q.textContent = '♥'; fc.appendChild(q);
+      q.animate([{ opacity: 0, transform: 'translate(-50%,0) scale(.5)' }, { offset: .2, opacity: 1 }, { opacity: 0, transform: `translate(${(i - 3) * 26 - 8}px,${-60 - (i % 3) * 22}px) scale(1.2)` }], { duration: 900, delay: i * 50, easing: 'ease-out', fill: 'both' }).onfinish = () => q.remove(); }
+  }
+}
+function another() {
+  const mine = S.posts.filter(x => x.kind === 'm' && !(x.date === openDay && byDate()[openDay][openIdx] === x));
+  if (!mine.length) return;
+  const x = mine[Math.floor(Math.random() * mine.length)];
+  showDay(x.date, byDate()[x.date].indexOf(x)); $('#dsheet-in').classList.add('exp');
+}
+// a bummer shows only its title; slid open, it asks what to do with it
+function decide(d, p) {
+  const ago = diffDays(today(), d);
+  const old = p && !p.summary && window.TW_BUMMERS?.SUMS[p.title]; // the bummers already in your history have a made-up summary too
+  const text = p?.summary || old?.[0], keys = p?.summary ? p.keywords : old?.[1];
+  const sum = text ? `<div class="bsum"><h5>What you said</h5><p>${esc(text)}</p>${keys?.length ? `<div class="tags">${keys.map(k => `<span>${esc(k)}</span>`).join('')}</div>` : ''}</div>` : '';
+  return sum + `<div class="memory"><div class="face">${animal(S.animal)}</div><h4>Still carrying this one?</h4>
+    <p class="facts">${ago === 0 ? 'Posted today' : ago === 1 ? 'Yesterday' : ago + ' days ago'} · only you can see it</p>
+    ${ago === 0 ? '<p class="facts" style="margin:0">Sleep on it. From tomorrow you can choose to let it go.</p>' : '<div class="pick"><button data-let="go">Let it go</button><button data-let="keep">Keep it</button></div>'}</div>`;
+}
+function showDay(d, i) {
+  const ps = byDate()[d] || []; if (!ps.length) return closeDay();
+  openDay = d; openIdx = i ?? ps.length - 1; // opens on the latest thing posted
+  const p = ps[openIdx], isM = p.kind === 'm';
+  let h = `<div class="grab" aria-hidden="true"></div><button class="close" data-close aria-label="Close">×</button>`;
+  if (ps.length > 1) h += `<div class="bubbles">${ps.map((x, k) => `<button class="${x.kind}${k === openIdx ? ' on' : ''}" data-i="${k}" aria-label="${x.kind === 'm' ? 'Mellow' : 'Bummer'} ${k + 1}">${k + 1}</button>`).join('')}</div>`;
+  h += `<div class="drow"><span>${esc(d === today() ? 'Today' : shortDay(d))}${p.time ? ' · ' + esc(p.time) : ''}</span><span class="chip">${isM ? catChip(p) + 'Shared in ' + esc(p.cat) : 'Only you'}</span></div><h3>${esc(p.title)}</h3>`;
+  h += isM ? `<div class="body"><p class="ex">${esc(p.body)}</p>${memory(p, d)}</div>` : `<div class="body">${decide(d, p)}</div><p class="hint">${d === today() ? 'Slide up to see what you said' : 'Slide up to keep it or let it go'}</p>`;
+  const sh = $('#dsheet-in'); sh.innerHTML = h; sh.classList.remove('exp', 'm', 'b'); sh.classList.add(p.kind);
+  sh.style.height = ''; sh.style.transform = ''; sh.style.opacity = '';
+  $('#dsheet').classList.add('on'); $('#toast').classList.remove('on');
+  sh.dataset.more = '1'; // a mellow opens onto its memory, a bummer onto the choice: keep it or let it go
+  if (isM) sh.insertAdjacentHTML('beforeend', '<p class="hint">Slide up for more</p>');
+  $$('.entry').forEach(e => e.classList.toggle('sel', e.dataset.d === d));
+}
+$('#months').addEventListener('click', e => { const b = e.target.closest('.entry'); if (!b) return; if (b.dataset.sv) openSaved(b, +b.dataset.sv); else openWin(b); });
+$('#todaycard').addEventListener('click', e => { const b = e.target.closest('.tline'); if (b) showDay(today(), +b.dataset.i); else if (e.target.closest('.tmore')) showDay(today(), 0); });
+$('#dsheet-in').addEventListener('click', e => {
+  if (e.target.closest('[data-close]')) return closeDay();
+  const f = e.target.closest('[data-feel]'); if (f) return feel(f.dataset.feel);
+  if (e.target.closest('.another')) return another();
+  const l = e.target.closest('[data-let]'); if (l) return l.dataset.let === 'go' ? burst() : closeDay();
+  const b = e.target.closest('[data-i]'); if (b) showDay(openDay, +b.dataset.i);
+});
+let bursting = false;
+function burst() {
+  const sh = $('#dsheet-in'), p = (byDate()[openDay] || [])[openIdx]; if (!p || p.kind !== 'b' || bursting) return;
+  bursting = true; sh.classList.add('lift');
+  // the card crumbles into dust from top to bottom and the wind takes it
+  const done = () => {
+    bursting = false; sh.classList.remove('lift'); sh.style.maskImage = sh.style.webkitMaskImage = ''; sh.style.opacity = '';
+    const at = S.posts.indexOf(p); if (at < 0) return;
+    S.posts.splice(at, 1); save(); closeDay(); renderCal(true);
+    toast('Gone.'); const u = document.createElement('button'); u.textContent = 'Undo';
+    u.onclick = () => { S.posts.splice(at, 0, p); save(); renderCal(true); $('#toast').classList.remove('on'); };
+    $('#toast').appendChild(u);
+  };
+  dust(sh, done);
+}
+function dust(sh, done, across) { // across: crumbles from left to right, like the slide
+  const app = $('#app').getBoundingClientRect(), box = sh.getBoundingClientRect(), W = Math.round(box.width), H = Math.round(Math.min(box.height, app.bottom - box.top));
+  // a rough picture of the card, only to give every grain the colour of the spot it comes from
+  const pic = document.createElement('canvas'); pic.width = W; pic.height = H; const g = pic.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = getComputedStyle(sh).backgroundColor; g.fillRect(0, 0, W, H);
+  sh.querySelectorAll('.memory, .memory button, .chip, .face svg').forEach(el => { const r = el.getBoundingClientRect(), c = getComputedStyle(el).backgroundColor;
+    g.fillStyle = el.matches('svg') || el.matches('button') ? '#3A2E2B' : c; if (el.matches('button')) { g.strokeStyle = g.fillStyle; g.lineWidth = 2; g.strokeRect(r.left - box.left, r.top - box.top, r.width, r.height); } else if (el.matches('svg')) { g.beginPath(); g.arc(r.left - box.left + r.width / 2, r.top - box.top + r.height / 2, r.width * .4, 0, 7); g.fill(); } else g.fillRect(r.left - box.left, r.top - box.top, r.width, r.height); });
+  sh.querySelectorAll('h3, h4, .facts, .memory button, .drow span, .dk, p').forEach(el => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    g.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; g.fillStyle = cs.color; g.textBaseline = 'middle'; const mid = el.matches('h4, .facts, button'); g.textAlign = mid ? 'center' : 'left';
+    g.fillText(el.textContent.trim(), r.left - box.left + (mid ? r.width / 2 : 0), r.top - box.top + r.height / 2); });
+  const px = g.getImageData(0, 0, W, H).data, SWEEP = 900, LIFE = 900, step = 4, bits = [];
+  for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) {
+    const i = (y * W + x) * 4; if (px[i + 3] < 40) continue;
+    bits.push({ x, y, c: `rgb(${px[i]},${px[i + 1]},${px[i + 2]})`, t: (across ? x / W : y / H) * SWEEP + Math.random() * 220, vx: (across ? 60 : 30) + Math.random() * 130, vy: -20 - Math.random() * 110, w: Math.random() * 6.28, s: 2 + Math.random() * 2.5 });
+  }
+  const cv = document.createElement('canvas'), dpr = Math.min(2, devicePixelRatio || 1); cv.width = app.width * dpr; cv.height = app.height * dpr;
+  cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:39;pointer-events:none'; $('#app').appendChild(cv);
+  const c = cv.getContext('2d'); c.scale(dpr, dpr);
+  const ox = box.left - app.left, oy = box.top - app.top, t0 = performance.now();
+  const frame = now => {
+    const t = now - t0, edge = t / SWEEP * 100; // the part of the card that is still whole
+    // mask positions are in pixels of the visible card (it may reach below the screen)
+    const at = edge / 100 * (across ? W : H);
+    const m = edge < 112 ? `linear-gradient(${across ? 90 : 180}deg,transparent ${at - 30}px,#000 ${at + 40}px)` : 'linear-gradient(transparent,transparent)';
+    sh.style.maskImage = sh.style.webkitMaskImage = m;
+    c.clearRect(0, 0, app.width, app.height);
+    for (const b of bits) {
+      const k = (t - b.t) / LIFE; if (k < 0 || k >= 1) continue;
+      c.globalAlpha = 1 - k * k; c.fillStyle = b.c; const z = b.s * (1 - k * .6);
+      c.fillRect(ox + b.x + b.vx * k * k + Math.sin(b.w + k * 6) * 5 * k, oy + b.y + b.vy * k * k, z, z);
+    }
+    if (t < SWEEP + 220 + LIFE) requestAnimationFrame(frame); else { cv.remove(); sh.style.opacity = '0'; done(); }
+  };
+  requestAnimationFrame(frame);
+}
+// drag the sheet. It stays attached to the bottom bar: sliding up grows it, mellow or bummer
+{
+  const sh = $('#dsheet-in'), ease = { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' };
+  let y0 = null, dy = 0, h0 = 0;
   sh.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
     const body = sh.querySelector('.body');
-    fromBody = sh.classList.contains('exp') && body && body.contains(e.target) && body.scrollTop > 0;
-    if (fromBody) return;
-    e.preventDefault(); y0 = e.clientY; dy = 0; sh.classList.add('drag'); try { sh.setPointerCapture(e.pointerId); } catch (er) {}
+    if (sh.classList.contains('exp') && body && body.contains(e.target) && body.scrollTop > 0) return;
+    e.preventDefault(); y0 = e.clientY; dy = 0; h0 = sh.offsetHeight; sh.classList.add('drag'); try { sh.setPointerCapture(e.pointerId); } catch (er) {}
   });
   sh.addEventListener('pointermove', e => {
     if (y0 === null) return; dy = e.clientY - y0;
-    const up = dy < 0 && !sh.classList.contains('exp') && sh.dataset.mellow;
-    sh.style.transform = dy > 0 ? `translateY(${dy}px)` : up ? `translateY(${dy * .35}px)` : '';
+    const exp = sh.classList.contains('exp'), up = dy < 0 && !exp;
+    sh.style.transform = dy > 0 && !exp ? `translateY(${dy}px)` : '';
+    sh.style.height = up ? `${h0 - dy * (sh.dataset.more ? 1 : .12)}px` : dy > 0 && exp ? `${h0 - dy}px` : '';
   });
-  const end = () => {
-    if (y0 === null) return; y0 = null; sh.classList.remove('drag'); sh.style.transform = '';
-    if (dy < -40 && sh.dataset.mellow) sh.classList.add('exp');
-    else if (dy > 60) { if (sh.classList.contains('exp')) { sh.classList.remove('exp'); sh.querySelector('.body').scrollTop = 0; } else closeDay(); }
+  const end = e => {
+    if (y0 === null) return; if (e.type === 'pointerup') dy = e.clientY - y0; y0 = null; sh.classList.remove('drag');
+    const from = { height: sh.offsetHeight + 'px', transform: sh.style.transform || 'translateY(0px)' };
+    sh.style.height = ''; sh.style.transform = ''; sh.style.opacity = ''; sh.classList.remove('lift');
+    if (dy < -40 && sh.dataset.more) sh.classList.add('exp');
+    else if (dy > 60) { if (sh.classList.contains('exp')) { sh.classList.remove('exp'); sh.querySelector('.body').scrollTop = 0; } else return closeDay(); }
+    sh.animate([from, { height: sh.offsetHeight + 'px', transform: 'translateY(0px)' }], ease); // settles smoothly
   };
   sh.addEventListener('pointerup', end); sh.addEventListener('pointercancel', end);
 }
-function closeCompose() { $('#compose').classList.remove('on'); }
-$('#plus').onclick = () => $('#compose').classList.toggle('on');
-$('#coin-btn').onclick = e => popover(`<b>The coin thing</b>${COIN_TEXT}`, $('#coin-btn'));
+function closeCompose() { $('#drawer').classList.remove('on'); $('#plus').classList.remove('on'); }
+function toggleCompose() { closeDay(); const on = $('#drawer').classList.toggle('on'); $('#plus').classList.toggle('on', on); }
+$('#plus').onclick = () => go('home', { reset: true }); // the middle of the bar is now Home
+$('#drawer').addEventListener('click', e => { if (e.target.id === 'drawer') closeCompose(); });
+let dy0 = null;
+$('#drawer').addEventListener('touchstart', e => dy0 = e.touches[0].clientY, { passive: true });
+$('#drawer').addEventListener('touchend', e => { if (dy0 !== null && e.changedTouches[0].clientY - dy0 > 50) closeCompose(); dy0 = null; });
+$('#legend').onclick = () => {
+  popover(`<div class="kinds"><b>Two kinds of moments</b><p><i class="dot m"></i><span><b>Mellow</b>: a good, slow moment. You write it, others can read it.</span></p><p><i class="dot b"></i><span><b>Bummer</b>: something to get off your chest. You say it, only you see it. The audio is never saved, only a short summary of what you said.</span></p></div>`);
+  $('#pop').style.top = ($('#legend').getBoundingClientRect().bottom - $('#app').getBoundingClientRect().top + 6) + 'px';
+};
+$('#coin-btn').onclick = () => popover(`<b>Coins</b>${COIN_TEXT}`, $('#coin-btn'));
+$('#hint-x').onclick = () => { hintOn = false; $('#hint').hidden = true; };
 $('#me').onclick = () => go('drift');
+$('#p-name').addEventListener('input', e => { S.nick = e.target.value.trim() || 'You'; save(); });
 
 /* ---------- 11.1 Your drift ---------- */
 R.drift = () => {
+  $('#p-name').value = S.nick === 'You' ? '' : S.nick; $('#p-name').placeholder = 'Type your name';
   const i = D.DRIFT.findIndex(a => a[0] === S.animal), nxt = D.DRIFT[i + 1];
-  $('#drift-sub').textContent = `${S.praiseTotal} praise so far.${nxt ? ` ${nxt[0]} at ${nxt[1]}.` : ''} No rush.`;
-  $('#drift').innerHTML = D.DRIFT.map(([a, at, txt], k) => `<article class="stagecard${k === i ? ' now' : ''}"><small>STAGE ${k + 1} OF ${D.DRIFT.length}</small><div class="ani">${animal(a)}</div><h3>${a}</h3>
-    <span class="chip"${k > i ? ' style="background:var(--surf);box-shadow:inset 0 0 0 1.5px var(--clay)"' : ''}>${k < i ? 'Been there, man' : k === i ? 'That’s you, man' : 'Shows up at ' + at + ' praise'}</span><p>${esc(txt)}</p></article>`).join('');
-  requestAnimationFrame(() => { const c = $('#drift'), card = c.children[i]; c.scrollLeft = card.offsetLeft - (c.clientWidth - card.offsetWidth) / 2; });
+  const n = S.praiseTotal || 0, cur = D.DRIFT[i], from = cur[1], to = nxt ? nxt[1] : n || 1, pct = nxt ? Math.min(100, n / to * 100) : 100;
+  // where you are now, and how far to the next animal
+  $('#drift-hero').innerHTML = `<div class="dhero"><span class="big-ani">${animal(S.animal)}</span><small>Stage ${i + 1} of ${D.DRIFT.length}</small><h2>You’re a ${esc(S.animal)}</h2></div>
+    <div class="dwhy"><b>Why a ${esc(S.animal)}?</b><p>${esc(cur[2])} Your animal changes with the Right on people give to your mellows: the more slow moments you share, the slower it gets.</p></div>`;
+  $('#drift-sub').innerHTML = `    <div class="dprog"><div class="dp-row"><span>${nxt ? `Next: <b>${esc(nxt[0])}</b>` : 'You found every animal'}</span><span><b>${n}</b>${nxt ? ' / ' + to : ''} Right on</span></div><div class="dp-bar"><u style="width:${pct}%"></u></div>${nxt ? `<p>${to - n} more Right on to become a ${esc(nxt[0])}. No rush.</p>` : ''}</div>
+    <h4 class="dpath-h">Your path</h4>`;
+  // the whole path: done ones are grey and quiet, yours is lit, the next ones wait
+  $('#drift').innerHTML = D.DRIFT.map(([a, at, txt], k) => {
+    const st = k < i ? 'done' : k === i ? 'now' : k === i + 1 ? 'next' : 'later';
+    const tag = st === 'done' ? '<span class="dtag">✓ Done</span>' : st === 'now' ? '<span class="dtag on">You’re here</span>' : `<span class="dtag">at ${at}</span>`;
+    return `<div class="dstep ${st}"><span class="ds-ani">${animal(a)}</span><span class="ds-t"><b>${k + 1}. ${a}</b><small>${st === 'done' ? 'Completed' : st === 'now' ? 'Your animal now' : st === 'next' ? `${at - n} Right on to go` : 'Later on'}</small></span>${tag}</div>`;
+  }).join('');
 };
 
 /* ---------- 10 Mellows ---------- */
 R.mellows = () => {
   $('#banner').hidden = !S.banner;
-  $('#cat-rows').innerHTML = D.CATS.map(c => `<button class="row" data-cat="${esc(c.id)}"><span class="cat-ic">${catIcon(c.id)}</span><span><b>${esc(c.id)}</b><span class="small">${esc(c.desc)}</span></span><span class="chev">›</span></button>`).join('');
+  const TINT = ['var(--surf)', '#F4CFB0', '#E3C6B2', 'var(--surf)', '#F4CFB0', '#E3C6B2']; // only the app's palette: sand, light peach, light clay
+  const ref = refreshes(); let fresh = 0, total = 0;
+  $('#cat-rows').innerHTML = D.CATS.map((c, i) => {
+    const open = openSet(c.id, ref), n = open.filter(p => !S.seen[p.id]).length; fresh += n; total += open.length;
+    return `<button class="tile" data-cat="${esc(c.id)}" style="--t:${TINT[i % TINT.length]};--i:${i}"><span class="ti"><span class="cat-ic">${catIcon(c.id)}</span></span><b>${esc(c.id)}</b><span class="small">${esc(c.desc)}</span><span class="who">${open.map(p => `<span>${animal(p.animal)}</span>`).join('')}</span></button>`;
+  }).join('');
+  const read = total - fresh; // the count of new ones is the same every day, so say what changes: how much you've read
 };
 $('#banner-x').onclick = e => { e.stopPropagation(); S.banner = false; save(); $('#banner').hidden = true; };
 $('#cat-rows').addEventListener('click', e => { const r = e.target.closest('[data-cat]'); if (r) { listCat = r.dataset.cat; go('list'); } });
 
 let listCat = 'Friendship', openPost = null, sentT = null;
-const feedFor = cat => D.FEED.filter(p => p.cat === cat);
+const isOpenCat = c => !!(S.unlocked && S.unlocked[c]), isOpen = () => isOpenCat(listCat);
+const feedFor = cat => D.FEED.filter(p => p.cat === cat && !p.demo).slice(0, 6); // 6 per category: 3 open, 3 behind a coin
+// two made-up posts that deserve a report, to show how reporting works; they sit on top of Friendship
+const DEMO = [
+  { id: 'demo-ad', demo: true, cat: 'Friendship', animal: 'Cheetah', title: '50% off slow candles!!!', body: 'Feeling stressed? Buy our Ultra Chill candles TODAY and get 50% off with code RELAX50. Limited time only, hurry up, only a few left! Click the link in my profile and tell all your friends. No refunds.' },
+  { id: 'demo-mean', demo: true, cat: 'Friendship', animal: 'Lizard', title: 'My classmate is useless', body: 'Spent the whole group project watching this one guy mess everything up, as usual. He is so slow and clueless it is actually funny. We made a second group chat without him just to laugh about it. Honestly the best part of my week.' },
+];
+D.FEED.push(...DEMO);
+// three random stories you haven't been shown yet; kept for the rest of the day
+function draw(cat, ref) {
+  const all = feedFor(cat), coin = all.slice(3, 6), pool = all.filter(p => !coin.includes(p));
+  const n = ref.used[cat] || 0, key = cat + '|' + n;
+  ref.sets = ref.sets || {};
+  if (!ref.sets[key]) {
+    S.shown = S.shown || {};
+    let seen = S.shown[cat] || [], ids;
+    if (!seen.length && !n) ids = pool.slice(0, 3).map(p => p.id); // very first visit
+    else {
+      let left = pool.filter(p => !seen.includes(p.id) && !S.hidden[p.id]);
+      if (left.length < 3) { const today3 = Object.entries(ref.sets).filter(([k]) => k.startsWith(cat + '|')).flatMap(([, v]) => v); seen = today3; left = pool.filter(p => !seen.includes(p.id) && !S.hidden[p.id]); } // all read: start the pile again
+      ids = left.map(p => [Math.random(), p.id]).sort((x, y) => x[0] - y[0]).slice(0, 3).map(x => x[1]);
+    }
+    ref.sets[key] = ids; S.shown[cat] = [...seen, ...ids]; save();
+  }
+  return ref.sets[key].map(id => all.find(p => p.id === id)).filter(Boolean);
+}
+// each category shows the same three all day, new ones the next day
+function openSet(cat, ref) {
+  ref.open = ref.open || {}; const key = cat + '|' + (ref.used[cat] || 0);
+  if (!ref.open[key]) { ref.open[key] = [...DEMO.filter(p => p.cat === cat), ...draw(cat, ref)].filter(p => !S.hidden[p.id]).slice(0, 3).map(p => p.id); save(); }
+  return ref.open[key].map(id => D.FEED.find(p => p.id === id)).filter(p => p && !S.hidden[p.id]);
+}
+function refreshes() { if (!S.ref || S.ref.day !== today() || typeof S.ref.used !== 'object') S.ref = { day: today(), used: {} }; return S.ref; }
+if (location.search.includes('reset')) { delete S.ref; ['demo-ad', 'demo-mean'].forEach(id => delete S.hidden[id]); save(); } // for testing: .../?reset
 R.list = () => {
   $('#list-h').textContent = listCat;
-  const all = feedFor(listCat), open = S.level > 0 ? all.length : 3;
-  const vis = all.slice(0, open).filter(p => !S.hidden[p.id]), locked = all.slice(open);
+  const ref = refreshes(), base = feedFor(listCat);
+  const fresh = openSet(listCat, ref); // the same 3 all day; a reported one just goes away
+  const vis = [...fresh, ...(isOpen() ? base.slice(3, 6) : [])].filter(p => !S.hidden[p.id]), locked = isOpen() ? [] : base.slice(3, 6);
   if (!vis.length && !locked.length) {
-    $('#list').innerHTML = `<div class="empty"><div style="width:84px;height:84px;margin:0 auto 14px">${animal('Snail')}</div><h3 style="margin:0 0 6px;font-size:22px">Huh. Nothing here, man.</h3><p class="small" style="margin:0 auto;max-width:280px">No mellows left in here. Nothing to scroll, nothing to catch up on. Just take it easy.</p></div>`;
+    $('#list').innerHTML = `<div class="empty"><div style="width:84px;height:84px;margin:0 auto 14px">${animal('Snail')}</div><h3 style="margin:0 0 6px;font-size:22px">Nothing here.</h3><p class="small" style="margin:0 auto;max-width:280px">Nothing to catch up on. Take it easy.</p></div>`;
     return;
   }
   const li = (p, lock) => `<button class="pli${!lock && S.seen[p.id] ? ' seen' : ''}" data-post="${p.id}"${lock ? ' tabindex="-1" aria-hidden="true"' : ''}><span class="av">${animal(p.animal, !lock && S.praised[p.id])}${!lock && S.praised[p.id] ? RAYS : ''}</span><span><b>${esc(p.title)}</b><p>${esc(p.body)}</p></span><span class="chev">›</span></button>`;
-  $('#list').innerHTML = vis.map(p => li(p)).join('') + (locked.length ? `<div class="locked">${locked.map(p => li(p, true)).join('')}<button class="unlock" id="unlock"><i></i><span><b>Open up three more mellows</b><span>One coin, fresh stuff everywhere</span></span></button></div>` : '');
+  $('#list').innerHTML = vis.map(p => li(p)).join('') + (locked.length ? `<div class="locked">${locked.map(p => li(p, true)).join('')}<button class="btn unlock" id="unlock">${GOLD}Use 1 coin to read more</button></div>` : '');
   const u = $('#unlock'); if (u) u.onclick = () => {
-    if (!S.coins) { popover(`<b>No coins yet, man. No sweat.</b>${COIN_TEXT}`); return; }
-    S.coins--; S.level = 1; save(); R.list(); toast('Fresh stuff everywhere, man.');
+    if (!S.coins) { popover(`<b>No coins yet</b>${COIN_TEXT}`); return; }
+    S.coins--; (S.unlocked = S.unlocked || {})[listCat] = true; save(); R.list(); toast('More mellows unlocked.');
   };
 };
 $('#list').addEventListener('click', e => { const b = e.target.closest('[data-post]'); if (!b) return; openPost = D.FEED.find(p => p.id === b.dataset.post); if (openPost) go('post'); });
@@ -426,14 +884,25 @@ $('#list').addEventListener('click', e => { const b = e.target.closest('[data-po
 /* ---------- 20.x Post ---------- */
 R.post = () => {
   const p = openPost; if (!p) return;
-  S.seen[p.id] = true; save();
+  S.seen[p.id] = true; { const lg = dayLog(); if (!lg.read.includes(p.id)) lg.read.push(p.id); } save();
   const on = !!S.praised[p.id];
-  $('#post').innerHTML = `<article class="post"><h2>${esc(p.title)}</h2><p>${esc(p.body)}</p></article><button class="btn${on ? ' pressed' : ''}" id="praise" aria-pressed="${on}" style="width:100%;margin:22px 0 8px">Right on!</button>`;
+  S.kept = S.kept || {}; const kept = !!S.kept[p.id];
+  $('#post').innerHTML = `<article class="post"><div class="post-h"><h2>${esc(p.title)}</h2><button class="keep${kept ? ' on' : ''}" id="keep" aria-pressed="${kept}" aria-label="Save this mellow">${kept ? MARK : MARK0}</button></div><p>${esc(p.body)}</p></article><button class="btn${on ? ' pressed' : ''}" id="praise" aria-pressed="${on}" style="width:100%;margin:22px 0 8px">Right on</button>`;
   $('#post').scrollTop = 0;
+  // the bookmark in the corner keeps the mellow in your Saved
+  $('#keep').onclick = () => {
+    const k = $('#keep'), on = !S.kept[p.id];
+    if (on) S.kept[p.id] = today(); else delete S.kept[p.id];
+    save(); k.classList.toggle('on', on); k.setAttribute('aria-pressed', on); k.innerHTML = on ? MARK : MARK0;
+    toast(on ? 'Saved. You’ll find it in your profile.' : 'Removed from Saved.');
+  };
   $('#praise').onclick = () => {
     const b = $('#praise');
-    if (S.praised[p.id]) { delete S.praised[p.id]; save(); b.classList.remove('pressed'); b.setAttribute('aria-pressed', false); return; }
-    S.praised[p.id] = true; save(); b.classList.add('pressed'); b.setAttribute('aria-pressed', true);
+    if (S.praised[p.id]) {
+      delete S.praised[p.id]; delete S.seen[p.id]; save(); b.classList.remove('pressed'); b.setAttribute('aria-pressed', false);
+      b.blur(); setTimeout(() => { if (cur === 'post') back(); }, 350); return;
+    }
+    S.praised[p.id] = true; { const lg = dayLog(); if (!lg.right.includes(p.id)) lg.right.push(p.id); } save(); b.classList.add('pressed'); b.setAttribute('aria-pressed', true);
     // the Right on! moment: the animal cheers up, then everything dissolves back to the list
     const y = $('#yay'); $('#yay-ani').innerHTML = animal(p.animal, true) + RAYS;
     y.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => y.classList.add('show')));
@@ -443,8 +912,8 @@ R.post = () => {
 const WARN = '<svg width="20" height="18" viewBox="0 0 22 20" aria-hidden="true"><path d="M11 1.5 21 18.5H1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 7.5v5M11 15v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const STOP = '<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 6v6.5M11 15.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const REPORT = {
-  off: [WARN, 'Something’s kinda off here', ['Feels more like a bummer, man', 'It wandered into the wrong spot', 'Not very mellow, if you ask me', 'Smells like spam, or an ad']],
-  bad: [STOP, 'Not cool, man. Not cool.', ['It’s pushing violence', 'It’s hateful, or it’s picking on someone', 'It’s encouraging self-harm', 'It’s sexually explicit', 'It’s sharing someone’s private stuff']],
+  off: [WARN, 'Something’s off', ['It’s more of a bummer', 'Wrong category', 'Not mellow', 'Spam or an ad']],
+  bad: [STOP, 'This is harmful', ['It’s pushing violence', 'It’s hateful, or it’s picking on someone', 'It’s encouraging self-harm', 'It’s sexually explicit', 'It’s sharing someone’s private stuff']],
 };
 function menu(html) { closeMenu(); const m = document.createElement('div'); m.className = 'menu'; m.id = 'menu'; m.innerHTML = html; $('#app').appendChild(m); $('#menu-catch').classList.add('on'); }
 function closeMenu() { $('#menu')?.remove(); $('#menu-catch').classList.remove('on'); }
@@ -462,17 +931,24 @@ $('#app').addEventListener('click', e => {
 
 /* ---------- start ---------- */
 TWKeyboard.mount($('#kbdock'));
+$$('.goldslot').forEach(i => i.innerHTML = GOLD);
 $$('.weed-ic').forEach(i => i.innerHTML = WEED(2.6));
 $$('.weed-logo').forEach(i => i.innerHTML = WEED(2));
-$('#nav-ani').innerHTML = animal(S.animal);
 S.opens = (S.opens || 0) + 1; save();
-show(S.opens % 2 === 1 ? 'checkin' : 'you'); // the question shows up every other time the app opens
+show('home');
+hintOn = true;
+$('#splash').classList.add('on'); requestAnimationFrame(() => playRoll($('#splash-stage')));
+setTimeout(() => $('#splash').classList.add('ready'), 2000); // the button turns up after the first roll
+$('#start').onclick = () => {
+  $('#splash').classList.add('leaving'); // fades away onto the home screen
+  setTimeout(() => { stopAnims(); $('#splash').classList.remove('on', 'ready', 'leaving'); }, 820);
+};
 // Phone back button / gesture stays inside the app, like a native one (matters most when launched from the home screen).
 const anyOverlay = () => {
   if ($('#dsheet').classList.contains('on')) { closeDay(); return true; }
   if ($('#popw').classList.contains('on')) { $('#popw').classList.remove('on'); return true; }
   if ($('#menu')) { closeMenu(); return true; }
-  if ($('#compose').classList.contains('on')) { closeCompose(); return true; }
+  if ($('#drawer').classList.contains('on')) { closeCompose(); return true; }
   return false;
 };
 try { history.replaceState({ tw: 0 }, ''); history.pushState({ tw: 1 }, ''); } catch (e) {}
@@ -483,12 +959,27 @@ addEventListener('popstate', e => {
   else { history.back(); return; }
   try { history.pushState({ tw: 1 }, ''); } catch (er) {}
 });
-// Coming back to the app after a while counts as opening it again (home-screen apps often stay in memory).
-let hiddenAt = 0;
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { hiddenAt = Date.now(); return; }
-  if (hiddenAt && Date.now() - hiddenAt > 30000) { S.opens = (S.opens || 0) + 1; save(); go(S.opens % 2 === 1 ? 'checkin' : 'you', { reset: true }); }
-});
-addEventListener('resize', () => { if (KB[cur]) $('#app').style.setProperty('--kbh', $('#kbdock').offsetHeight + 'px'); });
+addEventListener('resize', () => { if ($('#kbdock').classList.contains('on')) $('#app').style.setProperty('--kbh', $('#kbdock').offsetHeight + 'px'); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }
+
+/* ---------- the floating bar: one outline that goes all the way round and rises over the plus ---------- */
+function drawNav() {
+  const nav = $('#nav'), W = nav.clientWidth, H = nav.clientHeight; if (!W) return;
+  const y = 1.5, cx = W / 2, R = 41, f = 14, d = Math.sqrt(R * R + 2 * R * f), tx = d * R / (R + f), ty = y - f * R / (R + f);
+  const l = 12, r = W - 12, b = H - 2.5, c = 28;
+  // white base under the bar: same shape on top, rounded top corners, straight down to the screen edge
+  const o = 11, Y = y - o, R2 = R + o, f2 = 12, up = y - (Y - f2), d2 = Math.sqrt((R2 + f2) ** 2 - up * up), k = R2 / (R2 + f2), c2 = c + o;
+  $('#nav-shape .base').setAttribute('d', `M0 ${Y + c2} A${c2} ${c2} 0 0 1 ${c2} ${Y} H${cx - d2} A${f2} ${f2} 0 0 0 ${cx - d2 * k} ${y - up * k} A${R2} ${R2} 0 0 1 ${cx + d2 * k} ${y - up * k} A${f2} ${f2} 0 0 0 ${cx + d2} ${Y} H${W - c2} A${c2} ${c2} 0 0 1 ${W} ${Y + c2} V${H + 90} H0 Z`);
+  $('#nav-shape .bar').setAttribute('d', `M${l} ${y + c} A${c} ${c} 0 0 1 ${l + c} ${y} H${cx - d} A${f} ${f} 0 0 0 ${cx - tx} ${ty} A${R} ${R} 0 0 1 ${cx + tx} ${ty} A${f} ${f} 0 0 0 ${cx + d} ${y} H${r - c} A${c} ${c} 0 0 1 ${r} ${y + c} V${b - c} A${c} ${c} 0 0 1 ${r - c} ${b} H${l + c} A${c} ${c} 0 0 1 ${l} ${b - c} Z`);
+}
+new ResizeObserver(drawNav).observe($('#nav'));
+// a short tour of the app: shown once, then from the ? on Home
+function guide(on) { if (on) $('#guide .gpage').scrollTop = 0; $('#guide').classList.toggle('on', on); if (!on && !S.guided) { S.guided = true; save(); } }
+$('#guide-btn').onclick = () => guide(true);
+$('#guide-x').onclick = () => guide(false);
+$('#guide-back').onclick = () => guide(false);
+$('#g-path').innerHTML = D.DRIFT.map(([a]) => `<span>${animal(a)}</span>`).join('');
+$('#g-ash').innerHTML = ASHPIC;
+$('#p-howto').onclick = () => guide(true);
+$('#start').addEventListener('click', () => { if (!S.guided) setTimeout(() => guide(true), 900); });
 }

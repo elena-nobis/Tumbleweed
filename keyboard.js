@@ -52,7 +52,11 @@ window.TWKeyboard = (() => {
     if (k === 'return') {
       const f = field(); if (!f) return;
       if (f.tagName === 'TEXTAREA') { insert('\n'); autoShift(); }
-      else f.dispatchEvent(new CustomEvent('kbreturn', { bubbles: true }));
+      else {
+        f.dispatchEvent(new CustomEvent('kbreturn', { bubbles: true }));
+        const close = () => { removeEventListener('pointerup', close); removeEventListener('pointercancel', close); setTimeout(() => f.blur(), 120); };
+        addEventListener('pointerup', close); addEventListener('pointercancel', close);
+      }
       return;
     }
     insert(layout === 'abc' && shift ? k.toUpperCase() : k);
@@ -61,13 +65,20 @@ window.TWKeyboard = (() => {
   }
   function label(k) {
     if (k === 'space') return 'space';
+    if (k === 'return') return field() && field().tagName === 'INPUT' ? 'done' : 'return';
     if (k === '⇧') return `<svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true"><path d="M11 2 2 11h5v7h8v-7h5Z" fill="${shift ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>${caps ? '<path d="M7 19h8" stroke="currentColor" stroke-width="1.8"/>' : ''}</svg>`;
     if (k === '⌫') return '<svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M8 2h15a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 23 18H8l-6.5-8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11.5 6.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
     return layout === 'abc' && shift && k.length === 1 ? k.toUpperCase() : k;
   }
   const ARIA = { '⇧': 'Shift', '⌫': 'Delete', space: 'Space', return: 'Return', '123': 'Numbers', '#+=': 'Symbols', ABC: 'Letters' };
+  let drawn = null;
   function render() {
     if (!el) return;
+    if (drawn === layout) { // same keys: only update what they show
+      el.querySelectorAll('.kb-key').forEach(b => { const k = b.dataset.k, h = label(k); if (b._h !== h) { b.innerHTML = h; b._h = h; } if (k === '⇧') b.classList.toggle('kb-on', !!(shift || caps)); });
+      return;
+    }
+    drawn = layout;
     el.innerHTML = LAYOUTS[layout].map((row, r) => `<div class="kb-row kb-r${r}${layout !== 'abc' && r === 2 ? ' kb-wide' : ''}">${row.map(k => {
       const fn = ['⇧', '⌫', '123', '#+=', 'ABC', 'return'].includes(k);
       const cls = 'kb-key' + (fn ? ' kb-fn' : '') + (k === 'space' ? ' kb-space' : '') + (k === 'return' ? ' kb-ret' : '') + (k === '⇧' && (shift || caps) ? ' kb-on' : '');
@@ -77,12 +88,20 @@ window.TWKeyboard = (() => {
   function mount(container) {
     el = document.createElement('div'); el.className = 'kb'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'Keyboard');
     container.appendChild(el); render();
+    // iPhone drops the field's focus unless the touch itself is cancelled
+    ['touchstart', 'touchend', 'mousedown'].forEach(t => el.addEventListener(t, e => e.preventDefault(), { passive: false }));
+    const nearest = e => { // a tap in the gap between keys goes to the closest one
+      let best = null, min = 14;
+      el.querySelectorAll('.kb-key').forEach(b => { const r = b.getBoundingClientRect(), d = Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom)); if (d < min) { min = d; best = b; } });
+      return best;
+    };
     el.addEventListener('pointerdown', e => {
-      const b = e.target.closest('.kb-key'); if (!b) return;
       e.preventDefault(); // keep the caret in the field
+      const b = e.target.closest('.kb-key') || nearest(e); if (!b) return;
+      up();
       const k = b.dataset.k;
       b.classList.add('kb-down');
-      if (k.length === 1 && layout) { b.dataset.pop = label(k); }
+      if (k.length === 1 && k !== '⌫' && k !== '⇧') { b.dataset.pop = label(k); }
       press(k);
       if (k === '⌫') { clearTimeout(repeatT); clearInterval(repeatI); repeatT = setTimeout(() => { repeatI = setInterval(() => { backspace(); }, 70); }, 420); }
     });
@@ -90,5 +109,5 @@ window.TWKeyboard = (() => {
     el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('pointerleave', up);
     document.addEventListener('focusin', e => { const f = e.target.closest && e.target.closest('[data-kb]'); if (f) { target = f; if (layout !== 'abc') { layout = 'abc'; } caps = false; render(); autoShift(); } });
   }
-  return { mount, focus: f => { target = f; f.focus({ preventScroll: true }); autoShift(); }, autoShift };
+  return { mount, refresh: render, focus: f => { target = f; f.focus({ preventScroll: true }); autoShift(); }, autoShift };
 })();
