@@ -418,14 +418,12 @@ async function startRec() {
   untint();
   const over = (el, frames) => tint.push(el.animate(frames, { duration: MAX_MS, fill: 'forwards' }));
   // green blends into orange across the first half, orange into red across the second
-  const G = '#8F8680', O = '#E07B24', Rd = '#C22F22';
+  const G = '#3A2E2B', O = '#3A2E2B', Rd = '#3A2E2B'; // the button and its ring stay black
   const mix = k => [{ [k]: G, offset: 0 }, { [k]: O, offset: .5 }, { [k]: Rd, offset: 1 }];
   over($('#rec-ring'), mix('stroke'));
   over($('#rec-ring'), [{ strokeDashoffset: 0 }, { strokeDashoffset: -100 }]);
   over($('#rec-btn'), mix('backgroundColor'));
-  over($('#waves'), mix('color'));
   over($('#rec'), mix('color'));
-  over($('#s-record .motes'), mix('color'));
   recAt = Date.now(); recTimer = setTimeout(() => stopRec(), MAX_MS); recUI(true); startDemo(); startSpeech(); // real words where the browser can hear them, made-up ones otherwise
 }
 function stopRec(silent) {
@@ -448,7 +446,7 @@ function post(p, o = {}) {
   S.posts.push(p); S.checkin = today();
   if (rolling() >= 7 && S.coinDay !== today()) { S.coins++; S.coinDay = today(); }
   save();
-  if (p.kind === 'b' && o.burn != null) { go('burn', { reset: true, p, text: o.burn }); return; } // a bummer: the note itself burns
+  if (p.kind === 'b' && o.burn != null) { burnHere(() => go('home', { reset: true })); return; } // a bummer: the note burns right where you read it, then Home
   go('streak', { reset: true, kind: p.kind }); // every post gets its tumbleweed: rolling or burning
 }
 R.streak = (isBack, o) => {
@@ -479,6 +477,21 @@ R.burn = (isBack, o) => {
   };
   burnRaf = requestAnimationFrame(step);
 };
+// the note on the record page catches fire at a corner and burns to ash, quickly
+function burnHere(done) {
+  const n = $('#rec-note'), wrap = $('#s-record'); $('#b-go').disabled = true;
+  if (getComputedStyle(n).display === 'none') return done();
+  n.style.setProperty('--r', '-10%'); n.classList.add('burning');
+  const T = 1800, t0 = performance.now() + 150; let last = 0;
+  const step = now => {
+    const p = Math.max(0, (now - t0) / T), e = p < 1 ? p * p * (3 - 2 * p) : 1, r = -10 + e * 150;
+    n.style.setProperty('--r', r + '%');
+    if (p > 0 && p < 1 && now - last > 24) { last = now; flakes(n, wrap, r); }
+    if (p < 1) burnRaf = requestAnimationFrame(step);
+    else burnT = setTimeout(() => { n.classList.remove('burning'); n.style.removeProperty('--r'); $$('#s-record .flake').forEach(f => f.remove()); done(); }, 350);
+  };
+  burnRaf = requestAnimationFrame(step);
+}
 function flakes(n, wrap, r) {
   const b = n.getBoundingClientRect(), w0 = wrap.getBoundingClientRect();
   const cx = b.left + b.width * .3, cy = b.top + b.height * 1.12, R0 = Math.hypot(b.width, b.height) * r / 100 * 1.0;
