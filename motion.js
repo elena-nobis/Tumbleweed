@@ -40,7 +40,29 @@
   .ron.on .ron-heart { animation: mHeart .6s cubic-bezier(.34,1.56,.64,1) }
   @keyframes mHeart { 0% { transform: scale(.6) } 45% { transform: scale(1.3) } 100% { transform: none } }
 }`;
-  const st = document.createElement('style'); st.id = 'motion'; st.textContent = css; document.head.appendChild(st);
+  // iPhone and iPad: Safari renders the springy, scaling motion badly (blurry text, jumps, cards shrinking while you scroll),
+  // so there the motion is calmer: plain slides and fades, no overshoot, no moving glow
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) document.documentElement.classList.add('ios');
+  const iosCss = `
+  html.ios, html.ios * { -webkit-tap-highlight-color: transparent }
+  @media (prefers-reduced-motion: no-preference) {
+  html.ios .screen.m-fwd { animation: iFwd .34s cubic-bezier(.25,.8,.3,1) both }
+  html.ios .screen.m-back { animation: iBack .34s cubic-bezier(.25,.8,.3,1) both }
+  html.ios .screen.m-tab { animation: iFade .26s ease-out both }
+  @keyframes iFwd { from { opacity: 0; transform: translate3d(24px,0,0) } }
+  @keyframes iBack { from { opacity: 0; transform: translate3d(-24px,0,0) } }
+  @keyframes iFade { from { opacity: 0 } }
+  html.ios .m-in { animation: iIn .4s ease-out both; animation-delay: calc(var(--mi, 0) * 35ms) }
+  @keyframes iIn { from { opacity: 0; transform: translate3d(0,8px,0) } }
+  html.ios .btn, html.ios .go, html.ios .coin, html.ios .ysave, html.ios .prompt, html.ios .chip, html.ios .tile, html.ios .ron, html.ios #keep, html.ios .hcard, html.ios .hli, html.ios .hmonth,
+  html.ios #cat-rows [data-cat], html.ios #list [data-post], html.ios #months .entry { transition: transform .18s ease-out, background-color .2s }
+  html.ios .hprompt .blob { animation: none }
+  html.ios .nav button.on i { animation: none }
+  html.ios .ron.on .ron-heart { animation: iHeart .3s ease-out }
+  @keyframes iHeart { 50% { transform: scale(1.18) } }
+  }`;
+  const st = document.createElement('style'); st.id = 'motion'; st.textContent = css + iosCss; document.head.appendChild(st);
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   // what arrives one after the other on each screen

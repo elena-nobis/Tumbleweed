@@ -326,7 +326,7 @@ function heardText(t) {
 function hearing(t) { for (const w of words(t)) if (w.length > 5 && !kwShown.includes(w)) popWord(w); }
 let txFinal = '', txLive = '', txReal = false;
 function showTx() { const el = $('#rec-tx'); if (el) el.innerHTML = esc(txFinal) + (txLive ? ' <em>' + esc(txLive) + '</em>' : ''); }
-const recNote = t => { const l = $('#rec-label'); if (recTimer) l.textContent = t; };
+const recNote = () => {}; // the label always says just Listening…
 function startSpeech() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { recNote('Listening… (this browser can’t show your words)'); return; }
@@ -481,14 +481,15 @@ function burnHere(done) {
   const n = $('#rec-note'), wrap = $('#rec-ash'); $('#b-go').disabled = true;
   if (getComputedStyle(n).display === 'none') return done();
   const W = Math.ceil(n.offsetWidth), H = Math.ceil(n.offsetHeight), D = Math.hypot(W, H), ox = W * .3, oy = H * 1.12;
-  const cv = document.createElement('canvas'), mk = document.createElement('canvas'); cv.width = mk.width = W; cv.height = mk.height = H; cv.className = 'rburn'; n.appendChild(cv);
-  const cx = cv.getContext('2d'), mx = mk.getContext('2d'), img = cx.createImageData(W, H), msk = mx.createImageData(W, H);
+  const q = 2, w = Math.ceil(W / q), h = Math.ceil(H / q); // drawn at half size and stretched: much lighter on phones (iPhone above all)
+  const cv = document.createElement('canvas'), mk = document.createElement('canvas'); cv.width = mk.width = w; cv.height = mk.height = h; cv.className = 'rburn'; n.appendChild(cv);
+  const cx = cv.getContext('2d'), mx = mk.getContext('2d'), img = cx.createImageData(w, h), msk = mx.createImageData(w, h);
   // a few layers of soft noise make the burning edge ragged instead of a clean circle
   const noise = sc => { const gw = Math.ceil(W / sc) + 2, gh = Math.ceil(H / sc) + 2, g = Float32Array.from({ length: gw * gh }, Math.random);
     return (x, y) => { const fx = x / sc, fy = y / sc, i = fx | 0, j = fy | 0, u = fx - i, v = fy - j, s = t => t * t * (3 - 2 * t), a = g[j * gw + i], b = g[j * gw + i + 1], c = g[(j + 1) * gw + i], d = g[(j + 1) * gw + i + 1];
       return a + (b - a) * s(u) + (c - a) * s(v) + (a - b - c + d) * s(u) * s(v); }; };
-  const n1 = noise(56), n2 = noise(18), n3 = noise(6), base = new Float32Array(W * H);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) base[y * W + x] = Math.hypot(x - ox, y - oy) / D + (n1(x, y) - .5) * .32 + (n2(x, y) - .5) * .12 + (n3(x, y) - .5) * .05;
+  const n1 = noise(56), n2 = noise(18), n3 = noise(6), base = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const X = x * q, Y = y * q; base[y * w + x] = Math.hypot(X - ox, Y - oy) / D + (n1(X, Y) - .5) * .32 + (n2(X, Y) - .5) * .12 + (n3(X, Y) - .5) * .05; }
   n.style.webkitMaskSize = n.style.maskSize = '100% 100%'; n.style.webkitMaskRepeat = n.style.maskRepeat = 'no-repeat';
   const T = 3000, t0 = performance.now() + 200; let last = 0;
   const paint = t => {
@@ -1082,11 +1083,11 @@ R.post = () => {
   const on = !!S.praised[p.id];
   S.kept = S.kept || {}; const kept = !!S.kept[p.id];
   $('#s-post').style.setProperty('--pt', catTint(p.cat));
-  $('#post').innerHTML = `<article class="post"><div class="pk"><span class="av">${animal(p.animal)}</span><span class="cat-ic">${catIcon(p.cat)}</span>${esc(p.cat)}</div><div class="post-h"><h2>${esc(p.title)}</h2></div><p>${esc(p.body)}</p></article><div class="pacts"><button class="ron${on ? ' on' : ''}" id="praise" aria-pressed="${on}" aria-label="Right on">${HEART}</button><button class="keep${kept ? ' on' : ''}" id="keep" aria-pressed="${kept}" aria-label="Save this mellow">${kept ? MARK : MARK0}</button></div>`;
+  $('#post').innerHTML = `<article class="post"><div class="pk"><span class="av">${animal(p.animal)}</span><span class="cat-ic">${catIcon(p.cat)}</span>${esc(p.cat)}</div><div class="post-h"><h2>${esc(p.title)}</h2></div><p>${esc(p.body)}</p></article><div class="pacts"><button class="ron${on ? ' on' : ''}" id="praise" aria-pressed="${on}" aria-label="Right on">${HEART}<span class="ron-t">${on ? 'You said right on' : 'Right on'}</span><small class="ron-n">· ${ronBase(p) + (on ? 1 : 0)}</small></button><button class="keep${kept ? ' on' : ''}" id="keep" aria-pressed="${kept}" aria-label="Save this mellow">${kept ? MARK : MARK0}<span>${kept ? 'Saved' : 'Save'}</span></button></div>`;
   $('#post').scrollTop = 0;
   // the bookmark in the corner keeps the mellow in your Saved
   $('#keep').onclick = () => {
-    const k = $('#keep'), mark = on => { k.classList.toggle('on', on); k.setAttribute('aria-pressed', on); k.innerHTML = on ? MARK : MARK0; };
+    const k = $('#keep'), mark = on => { k.classList.toggle('on', on); k.setAttribute('aria-pressed', on); k.innerHTML = (on ? MARK : MARK0) + `<span>${on ? 'Saved' : 'Save'}</span>`; };
     if (S.kept[p.id]) { delete S.kept[p.id]; if (S.inFolder) delete S.inFolder[p.id]; save(); mark(false); toast('Removed from Saved.'); return; }
     saveSheet(p, () => mark(true));
   };
@@ -1094,15 +1095,18 @@ R.post = () => {
     const b = $('#praise');
     // like a like: tap to colour it in, tap again to take it back; you stay on the mellow
     if (S.praised[p.id]) {
-      delete S.praised[p.id]; { const lg = dayLog(); lg.right = lg.right.filter(x => x !== p.id); } save(); b.classList.remove('on'); b.setAttribute('aria-pressed', false); b.blur(); return;
+      delete S.praised[p.id]; { const lg = dayLog(); lg.right = lg.right.filter(x => x !== p.id); } save(); b.classList.remove('on'); b.setAttribute('aria-pressed', false); ronText(b, p, false); b.blur(); return;
     }
-    S.praised[p.id] = true; { const lg = dayLog(); if (!lg.right.includes(p.id)) lg.right.push(p.id); } save(); b.classList.add('on'); b.setAttribute('aria-pressed', true);
+    S.praised[p.id] = true; { const lg = dayLog(); if (!lg.right.includes(p.id)) lg.right.push(p.id); } save(); b.classList.add('on'); b.setAttribute('aria-pressed', true); ronText(b, p, true);
     // the Right on! moment: the animal cheers up for a second, then you're back on the same mellow
     const y = $('#yay'); $('#yay-ani').innerHTML = animal(p.animal, true) + RAYS;
     y.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => y.classList.add('show')));
     setTimeout(() => { y.classList.remove('show'); setTimeout(() => y.classList.remove('on'), 380); }, 1300);
   };
 };
+// how many others said right on: a steady made-up number per mellow (prototype)
+const ronBase = p => { let h = 0; for (const c of String(p.id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return 4 + h % 37; };
+const ronText = (b, p, on) => { b.querySelector('.ron-t').textContent = on ? 'You said right on' : 'Right on'; b.querySelector('.ron-n').textContent = '· ' + (ronBase(p) + (on ? 1 : 0)); };
 const HEART = '<svg class="ron-heart" width="40" height="37" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5S2 14.4 2 7.6C2 4.5 4.4 2 7.4 2c2 0 3.6 1 4.6 2.7C13 3 14.6 2 16.6 2 19.6 2 22 4.5 22 7.6c0 6.8-10 12.9-10 12.9Z"/></svg>';
 const WARN = '<svg width="20" height="18" viewBox="0 0 22 20" aria-hidden="true"><path d="M11 1.5 21 18.5H1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 7.5v5M11 15v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const STOP = '<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 6v6.5M11 15.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
