@@ -205,6 +205,7 @@ function show(name, isBack, o = {}) {
   $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab && lit));
   $('#plus').classList.toggle('here', tab === 'home'); closeWin();
   if (R[name]) R[name](isBack, o);
+  window.TWMotion?.($('#s-' + name), isBack ? 'back' : o.reset ? 'tab' : 'fwd');
   // inside the iOS app (expo/): tell it whether to show its tab bar and which tab to select (none: keep the selection)
   window.ReactNativeWebView?.postMessage(JSON.stringify({ type: 'tab', tab: tab || null, select: lit ? tab : null }));
 }
