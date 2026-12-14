@@ -668,7 +668,7 @@ let homePeek = [], homePrompt = 0;
 R.home = () => {
   const t = today(), mon = t.slice(0, 7);
   $('#h-name').textContent = S.nick && S.nick !== 'You' ? S.nick : 'User'; // "Hello, User" until you give yourself a name
-  homePrompt = dayNo() % D.PROMPTS.length; $('#h-prompt').textContent = D.PROMPTS[homePrompt]; // a new prompt each day
+  homePrompt = dayNo() % D.PROMPTS.length; { const hp = $('#h-prompt'); if (hp) hp.textContent = D.PROMPTS[homePrompt]; } // a new prompt each day
   { const bs = S.posts.filter(x => x.kind === 'b' && x.date === t); $('.hc-p.b').classList.toggle('ash', bs.length > 0 && bs.every(burned)); } // a bummer let go today: the box turns to ash
   // this month: the days you posted, and how close the next animal is
   const days = new Set(S.posts.filter(p => p.date.startsWith(mon) && p.date <= t).map(p => p.date)).size;
