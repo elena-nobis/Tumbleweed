@@ -56,7 +56,7 @@ input,textarea{font:inherit;color:inherit}
 #s-mellows .tile b{font:400 clamp(15px,4.4vw,20px)/1.15 "Young Serif",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #s-mellows .tile b,#s-mellows .tile .small,#s-mellows .tile .who{flex-shrink:0}#s-mellows .tile{isolation:isolate;background:radial-gradient(120% 90% at 0% 0%,rgba(250,243,225,.55),rgba(250,243,225,0) 60%),var(--t)}
 #s-mellows .tile .wm{position:absolute;z-index:-1;right:-14%;bottom:-12%;width:62%;aspect-ratio:1;color:var(--deep);opacity:.09;transform:rotate(-14deg);pointer-events:none}#s-mellows .tile .wm svg{width:100%;height:100%}
-#s-mellows .tile .new{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--sheet);background:var(--deep);padding:3px 9px;border-radius:99px}#s-mellows .tile .who{padding-top:8px}#s-mellows .tile .who span{width:26px;height:26px}
+#s-mellows .tile .who{padding-top:8px}#s-mellows .tile .who span{width:26px;height:26px}
 #s-mellows .tile .small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .ib-sticky{position:sticky;top:calc(-8px - var(--top));border-bottom-color:transparent;transition:border-color .2s}
 .ib-sticky .ib-t{opacity:0;transition:opacity .2s}
@@ -313,15 +313,19 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .hpq{border-radius:24px;padding:16px 18px;background:var(--sheet);box-shadow:0 2px 0 var(--line)}
 .hpq small,.hai small{display:block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--deep)}
 .hpq h2{margin:6px 0 0;font:400 21px/1.25 "Young Serif",Georgia,serif}
-.hcomp{margin-top:12px;border-radius:26px;padding:16px 18px 18px;background:linear-gradient(180deg,#F3BE9C,#F4D9BD 55%,var(--sheet));box-shadow:0 2px 0 var(--line)}
-.hcomp .seg{display:grid;grid-template-columns:1fr 1fr;margin-bottom:18px}
-.hcomp .seg button{min-height:40px;border-radius:99px;font-size:15px;font-weight:600;color:var(--ink2);transition:background .2s,color .2s}
-.hcomp .seg button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
-.hcomp h3{margin:0 0 6px;font:400 26px/1.15 "Young Serif",Georgia,serif;max-width:12ch}
-.hcomp p{margin:0 0 26px;font-size:13px;color:var(--ink2)}
-.hcomp .hgo-m,.hcomp .hgo-b{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600}
-.hcomp[data-k="m"] .hgo-b,.hcomp[data-k="b"] .hgo-m{display:none}
-.hcomp[data-k="b"]{background:linear-gradient(180deg,var(--clay),#E2BBAA 55%,var(--sheet))}
+.hcomp{--x:0;position:relative;margin-top:12px;border-radius:26px;overflow:hidden;isolation:isolate;box-shadow:0 2px 0 var(--line);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.hcomp .seg{position:absolute;z-index:2;top:16px;left:18px;right:18px;display:grid;grid-template-columns:1fr 1fr}
+.hcomp .seg .pill{position:absolute;inset:0 50% 0 0;border-radius:99px;background:var(--ink);transform:translateX(calc(var(--x) * 100%));transition:transform .38s cubic-bezier(.3,1.1,.4,1)}
+.hcomp .seg button{position:relative;min-height:40px;border-radius:99px;font-size:15px;font-weight:600;color:var(--ink2);transition:color .25s}
+.hcomp .seg button[aria-selected="true"]{color:var(--bg)}
+.hcomp .hc-track{display:flex;width:200%;transform:translateX(calc(-50% + var(--x) * 50%));transition:transform .38s cubic-bezier(.3,1.1,.4,1)}
+.hcomp.drag .pill,.hcomp.drag .hc-track{transition:none}
+.hc-p{width:50%;padding:76px 18px 20px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.hc-p.m{background:linear-gradient(180deg,#F3BE9C,#F4D9BD 55%,var(--sheet))}
+.hc-p.b{background:linear-gradient(180deg,var(--clay),#E2BBAA 55%,var(--sheet))}
+.hc-p h3{margin:0 0 6px;font:400 26px/1.15 "Young Serif",Georgia,serif}
+.hc-p p{margin:0 0 24px;font-size:13px;color:var(--ink2)}
+.hc-p .hgo{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600}
 .hai{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 16px;border-radius:22px;background:#E4C6AF;box-shadow:0 2px 0 var(--line)}
 .hai i{flex:none;width:44px;height:44px;border-radius:14px;background:var(--sheet);display:grid;place-items:center;color:var(--ink)}
 .hai small{color:var(--ink2);margin-bottom:3px}
@@ -415,9 +419,11 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
   <div class="hhello"><small>Hello,</small><h1><span id="h-name">User</span> <span class="hwave" aria-hidden="true">👋</span></h1></div>
   <div class="hpq"><small>Today’s mellow prompt</small><h2 id="h-prompt"></h2></div>
   <div class="hcomp" id="h-comp" data-k="m">
-    <div class="seg" role="tablist"><button type="button" role="tab" data-k="m" aria-selected="true">Mellow</button><button type="button" role="tab" data-k="b" aria-selected="false">Bummer</button></div>
-    <h3 id="h-ct">A good, slow moment</h3><p id="h-cs">Write it, others can read it</p>
-    <button type="button" class="hgo-m" id="h-write">Write a mellow <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button><button type="button" class="hgo-b" data-go="record">Record a bummer <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"/><path d="M3 8a5 5 0 0 0 10 0M8 13v2"/></svg></button>
+    <div class="seg" role="tablist"><i class="pill" aria-hidden="true"></i><button type="button" role="tab" data-k="m" aria-selected="true">Mellow</button><button type="button" role="tab" data-k="b" aria-selected="false">Bummer</button></div>
+    <div class="hc-track">
+      <div class="hc-p b"><h3>Something heavy</h3><p>Say it out loud, only you hear it</p><button type="button" class="hgo" data-go="record">Record a bummer <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"/><path d="M3 8a5 5 0 0 0 10 0M8 13v2"/></svg></button></div>
+      <div class="hc-p m"><h3>A good, slow moment</h3><p>Write it, others can read it</p><button type="button" class="hgo" id="h-write">Write a mellow <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button></div>
+    </div>
   </div>
   <div class="hai"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6Z"/><path d="M18 14.5c.3 1.7 1.1 2.5 2.8 2.8-1.7.3-2.5 1.1-2.8 2.8-.3-1.7-1.1-2.5-2.8-2.8 1.7-.3 2.5-1.1 2.8-2.8Z"/></svg></i><span><small>How you’re doing</small><b id="h-ai"></b></span></div>
   <div class="hsec"><b>The latest mellows</b><button type="button" data-tab="mellows">See all <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>

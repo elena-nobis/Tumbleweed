@@ -629,14 +629,22 @@ R.home = () => {
     return `<button type="button" class="hli" data-d="${d}" data-i="${i}"><span class="hck${b ? ' b' : ''}${ash ? ' ash' : ''}">${TICK}</span><span><b>${esc(p.title)}</b><small>${meta}</small></span>${CHEV}</button>`;
   }).join('') : '<div class="hempty"><i><b></b></i><p>What you post shows up here, mellows and bummers together.</p></div>';
 };
-// the Mellow / Bummer switch on Home
-const HCOMP = { m: ['A good, slow moment', 'Write it, others can read it'], b: ['Something heavy', 'Say it out loud, only you hear it'] };
-$('#h-comp .seg').addEventListener('click', e => {
-  const t = e.target.closest('[data-k]'); if (!t) return;
-  $('#h-comp').dataset.k = t.dataset.k;
-  $$('#h-comp .seg button').forEach(x => x.setAttribute('aria-selected', x === t));
-  $('#h-ct').textContent = HCOMP[t.dataset.k][0]; $('#h-cs').textContent = HCOMP[t.dataset.k][1];
-});
+// the Mellow / Bummer box on Home: tap a side or swipe; the dark pill rides along with the cards
+{
+  const box = $('#h-comp'), W = () => box.clientWidth;
+  const setK = k => { box.dataset.k = k; box.style.setProperty('--x', k === 'b' ? 1 : 0); $$('#h-comp .seg button').forEach(x => x.setAttribute('aria-selected', x.dataset.k === k)); };
+  $('#h-comp .seg').addEventListener('click', e => { const t = e.target.closest('[data-k]'); if (t) setK(t.dataset.k); });
+  let x0 = null, y0 = 0, base = 0, dx = 0, lock = null;
+  box.addEventListener('pointerdown', e => { if (e.target.closest('.seg,.hgo')) return; x0 = e.clientX; y0 = e.clientY; base = box.dataset.k === 'b' ? 1 : 0; dx = 0; lock = null; });
+  box.addEventListener('pointermove', e => {
+    if (x0 === null) return; dx = e.clientX - x0;
+    if (!lock) { if (Math.abs(dx) < 6 && Math.abs(e.clientY - y0) < 6) return; lock = Math.abs(dx) > Math.abs(e.clientY - y0) ? 'x' : 'y'; if (lock === 'x') { box.classList.add('drag'); box.setPointerCapture(e.pointerId); } }
+    if (lock !== 'x') return;
+    box.style.setProperty('--x', Math.min(1.08, Math.max(-.08, base + dx / W()))); // finger, pill and cards all go the same way
+  });
+  const end = () => { if (x0 === null) return; box.classList.remove('drag'); if (lock === 'x') setK(Math.abs(dx) > W() * .18 ? (dx > 0 ? 'b' : 'm') : (base ? 'b' : 'm')); x0 = null; };
+  box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+}
 // write a mellow from today's prompt: the writing page opens with that prompt picked
 $('#h-write').addEventListener('click', () => {
   go('write');
@@ -891,10 +899,32 @@ R.mellows = () => {
   const ref = refreshes(); let fresh = 0, total = 0;
   $('#cat-rows').innerHTML = D.CATS.map((c, i) => {
     const open = openSet(c.id, ref), n = open.filter(p => !S.seen[p.id]).length; fresh += n; total += open.length;
-    return `<button class="tile" data-cat="${esc(c.id)}" style="--t:${TINT[i % TINT.length]};--i:${i}"><span class="wm" aria-hidden="true">${catIcon(c.id)}</span>${n ? `<span class="new">${n} new</span>` : ''}<span class="ti"><span class="cat-ic">${catIcon(c.id)}</span></span><b>${esc(c.id)}</b><span class="small">${esc(c.desc)}</span><span class="who">${open.map(p => `<span>${animal(p.animal)}</span>`).join('')}</span></button>`;
+    return `<button class="tile" data-cat="${esc(c.id)}" style="--t:${TINT[i % TINT.length]};--i:${i}"><span class="wm" aria-hidden="true">${catIcon(c.id)}</span><span class="ti"><span class="cat-ic">${catIcon(c.id)}</span></span><b>${esc(c.id)}</b><span class="small">${esc(c.desc)}</span><span class="who">${open.map(p => `<span>${animal(p.animal)}</span>`).join('')}</span></button>`;
   }).join('');
   const read = total - fresh; // the count of new ones is the same every day, so say what changes: how much you've read
 };
+// Feed comes alive as you move: tiles drift at their own pace and the big icons turn
+{
+  const sc = $('#s-mellows .scroll'); let y0 = null, pull = 0, raf = 0;
+  const paint = () => {
+    raf = 0; const st = sc.scrollTop;
+    $$('#cat-rows .tile').forEach((t, i) => {
+      const row = Math.floor(i / 2), col = i % 2, k = 1 + row * .35 + col * .15;
+      t.style.translate = `0 ${(pull * .12 * k).toFixed(1)}px`;
+      t.style.rotate = `${(pull * .006 * (col ? 1 : -1)).toFixed(2)}deg`;
+      const w = t.querySelector('.wm'); if (w) w.style.rotate = `${((st + pull) * .25 * (col ? 1 : -1)).toFixed(1)}deg`;
+      const ic = t.querySelector('.ti .cat-ic'); if (ic) ic.style.translate = `0 ${(-pull * .05 * k).toFixed(1)}px`;
+    });
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  const settle = () => { $$('#cat-rows .tile, #cat-rows .wm, #cat-rows .cat-ic').forEach(x => x.style.transition = 'translate .6s cubic-bezier(.3,1.5,.5,1), rotate .6s cubic-bezier(.3,1.5,.5,1)'); pull = 0; ask(); };
+  const live = () => $$('#cat-rows .tile, #cat-rows .wm, #cat-rows .cat-ic').forEach(x => x.style.transition = 'none');
+  sc.addEventListener('scroll', ask, { passive: true });
+  sc.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; live(); }, { passive: true });
+  sc.addEventListener('touchmove', e => { if (y0 === null) return; const d = e.touches[0].clientY - y0; pull = Math.sign(d) * Math.min(90, Math.abs(d) * .6); ask(); }, { passive: true });
+  sc.addEventListener('touchend', () => { y0 = null; settle(); }, { passive: true });
+  let wt; sc.addEventListener('wheel', e => { live(); pull = Math.max(-60, Math.min(60, pull - e.deltaY * .3)); ask(); clearTimeout(wt); wt = setTimeout(settle, 120); }, { passive: true });
+}
 $('#banner-x').onclick = e => { e.stopPropagation(); S.banner = false; save(); $('#banner').hidden = true; };
 $('#cat-rows').addEventListener('click', e => { const r = e.target.closest('[data-cat]'); if (r) { listCat = r.dataset.cat; go('list'); } });
 
