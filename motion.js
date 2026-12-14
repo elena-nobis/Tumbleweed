@@ -31,8 +31,6 @@
 
   /* a slow sunset glow moves inside today's prompt; the hand waves hello */
   .hprompt .blob { animation: mGlow 9s ease-in-out infinite alternate }
-  .hwave.hi { animation: mWave 1.4s ease-in-out .35s }
-  @keyframes mWave { 15%, 45% { transform: rotate(18deg) } 30%, 60% { transform: rotate(-10deg) } 75% { transform: none } }
   @keyframes mGlow { 0% { transform: translate(0, 0) scale(.9) } 50% { transform: translate(-60%, 25%) scale(1.15) } 100% { transform: translate(-25%, 55%) scale(1) } }
 
   /* Right on: little sparks fly out of the heart */

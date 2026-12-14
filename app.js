@@ -510,7 +510,7 @@ const catChip = p => p.cat ? `<span class="cat-ic" style="width:18px;height:18px
 const MARK = '<svg class="mark" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.5h12v15l-6-4.5-6 4.5Z" fill="currentColor"/></svg>', MARK0 = MARK.replace('fill="currentColor"', 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"');
 // each tab: the day, a dot for mellow and one for bummer (full when you posted one), the latest title and a bookmark if you saved something
 const ASHPIC = '<svg class="ashpic" viewBox="0 0 104 88" aria-hidden="true" fill="none" stroke-linecap="round"><path d="M46 44c-5-5 3-9-1-15s3-10 0-16" stroke="#8d847d" stroke-width="1.8" opacity=".45"/><path d="M60 46c4-6-3-8 1-14" stroke="#8d847d" stroke-width="1.8" opacity=".3"/><path d="M10 80c3-4 7-5 10-8 3-2 4-6 8-7s6 1 9-2 6-6 10-5 5 4 9 3 6-3 9-1 3 5 7 6 6 2 8 5 6 5 9 9z" fill="#a39992"/><path d="M24 80c3-3 6-6 10-7s5-3 9-4 6 1 9 0 5-2 8 0 4 4 7 5 5 3 7 6z" fill="#857b74"/><path d="M38 74l4-3 3 2M58 72l3-2 4 3M48 77l3-2" stroke="#3A2E2B" stroke-width="1.6" opacity=".45"/><circle cx="52" cy="75" r="2.4" fill="#D9793F" opacity=".85"/><circle cx="63" cy="77" r="1.5" fill="#E9A060" opacity=".75"/><g fill="#a39992"><circle cx="16" cy="70" r="1.4"/><circle cx="88" cy="66" r="1.2"/><circle cx="80" cy="56" r="1"/><circle cx="26" cy="60" r=".9"/><circle cx="94" cy="76" r="1.5"/><circle cx="6" cy="78" r="1.2"/></g></svg>';
-const burned = p => !!(S.burned && S.burned[p.id]);
+const burned = p => p.kind === 'b'; // every bummer is burnt: only ashes stay
 const row = (d, ps) => { const p = ps[ps.length - 1], dt = parse(d), m = ps.some(x => x.kind === 'm'), bs = ps.filter(x => x.kind === 'b'), b = bs.length, ash = b && bs.every(burned);
   return `<button class="entry${p.feel === 'cute' ? ' loved' : ''}${burned(p) ? ' ash' : ''}" data-d="${d}" aria-label="${esc(longDay(d))}"><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><span class="dots">${m ? '<i class="dot m on"></i>' : ''}${b ? `<i class="dot b on${ash ? ' ash' : ''}"></i>` : ''}</span><strong>${esc(p.title)}</strong></button>`; };
 // prototype: what you read, liked and saved each day is made up, the same for a given day every time
@@ -663,14 +663,12 @@ const TICK = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke
 const CHEV = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
 const ARROW = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const SMALLHEART = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14S1.5 10 1.5 5.6A3.4 3.4 0 0 1 8 4a3.4 3.4 0 0 1 6.5 1.6C14.5 10 8 14 8 14Z" fill="currentColor"/></svg>';
-const PEEK_TINT = ['#F2C9A9', '#DCD3AE', '#F4D9BD'];
-let homePeek = [], homePrompt = 0;
+const PEEK_TINT = ['#F2C9A9']; // every latest mellow in the same peach
+let homePeek = [];
 R.home = () => {
   const t = today(), mon = t.slice(0, 7);
   $('#h-name').textContent = S.nick && S.nick !== 'You' ? S.nick : 'User'; // "Hello, User" until you give yourself a name
-  { const w = $('.hwave'); w.classList.remove('hi'); void w.offsetWidth; w.classList.add('hi'); } // the hand waves each time you come to Home
   { const bs = S.posts.filter(x => x.kind === 'b' && x.date === t); $('.hc-p.b').classList.toggle('ash', bs.length > 0 && bs.every(burned)); } // a bummer let go today: the box turns to ash
-  homePrompt = dayNo() % D.PROMPTS.length; $('#h-prompt').textContent = D.PROMPTS[homePrompt]; // a new prompt each day
   // this month: the days you posted, and how close the next animal is
   const days = new Set(S.posts.filter(p => p.date.startsWith(mon) && p.date <= t).map(p => p.date)).size;
   const ai = D.DRIFT.findIndex(x => x[0] === S.animal), nx = D.DRIFT[ai + 1], n = S.praiseTotal || 0;
@@ -705,11 +703,7 @@ R.home = () => {
   const end = () => { if (x0 === null) return; box.classList.remove('drag'); if (lock === 'x') setK(Math.abs(dx) > W() * .18 ? (dx > 0 ? 'b' : 'm') : (base ? 'b' : 'm')); x0 = null; };
   box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
 }
-// write a mellow from today's prompt: the writing page opens with it as the first line to answer
-$('#h-write').addEventListener('click', () => {
-  go('write');
-  $('#w-body').placeholder = D.PROMPTS[homePrompt];
-});
+$('#h-write').addEventListener('click', () => go('write'));
 $('#h-peek').addEventListener('click', e => { const b = e.target.closest('[data-hp]'); if (!b) return; openPost = homePeek[+b.dataset.hp]; if (openPost) go('post'); });
 $('#h-sofar').addEventListener('click', e => { const b = e.target.closest('.hli'); if (b) openPart(b.dataset.d, 0, b, +b.dataset.i); });
 let calFilter = 'all';
