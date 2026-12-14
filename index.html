@@ -514,6 +514,16 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 
 <style>
 .dsec{position:absolute;z-index:31;left:12px;right:12px;top:calc(50% + (var(--top) + 24px - var(--dock) - 12px) / 2);max-height:calc(100% - var(--top) - 24px - var(--dock) - 12px);display:flex;flex-direction:column;background:var(--bg);border-radius:var(--R);box-shadow:0 18px 40px rgba(58,46,43,.3);transform:translateY(-50%) scale(.1);opacity:0;pointer-events:none;transition:transform .34s cubic-bezier(.3,1.2,.5,1),opacity .18s}
+/* the day window is the card itself: no frame, its colour fills the whole window */
+.dsec:has(.dcard.m){background:linear-gradient(180deg,#F6BE9B,var(--sheet) 75%)}
+.dsec:has(.dcard.b){background:linear-gradient(180deg,#8C5A4F,#A9786C);color:var(--bg)}
+.dsec:has(.dcard.ash){background:linear-gradient(160deg,#d6cec6,#bdb3aa);color:#5d5550}
+.dsec:has(.dcard) .dsec-h{border-bottom:0}
+.dsec:has(.dcard) .dsec-b{padding-top:2px}
+.dsec .dcard{background:none!important;box-shadow:none!important;border-radius:0;margin:0;padding:6px 6px 4px}
+.dsec .dcard+.dcard{border-top:1.5px solid rgba(58,46,43,.12);margin-top:10px;padding-top:14px}
+.dsec .dcard.ash{padding-right:120px;min-height:96px}
+.dsec:has(.dcard.b) .dsec-h small{color:inherit;opacity:.8}
 .dsec.on{transform:translateY(-50%);opacity:1;pointer-events:auto;box-shadow:0 18px 40px rgba(58,46,43,.3),0 0 0 100vmax rgba(58,46,43,.28)}
 .dsec-h{display:flex;align-items:center;gap:6px;padding:10px 16px 8px 8px;border-bottom:1.5px solid var(--line);flex:none}
 .dsec-h b{display:block;font:400 21px/1.2 "Young Serif",Georgia,serif}.dsec-h small{font-size:12px;color:var(--ink2)}
