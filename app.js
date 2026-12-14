@@ -279,7 +279,22 @@ $('#cat-go').onclick = () => post({ kind: 'm', title: draft.title, body: draft.b
 let rec = null, recTimer = null, recorded = false, tint = [], audio = null, waveF = 0;
 // three soft waves behind the screen (each repeats every 400 units, so they drift forever)
 $('#waves').innerHTML = '<svg viewBox="0 0 800 200" preserveAspectRatio="none">' + [[400, 0, 22, 44], [200, 70, 16, 62], [400, 210, 28, 36]].map(([len, off, hgt, mid]) => { let d = ''; for (let x = 0; x <= 1200; x += 10) d += (x ? 'L' : 'M') + x + ' ' + (mid + hgt * Math.sin((x + off) / len * 2 * Math.PI)).toFixed(1); return `<path d="${d}L1200 200L0 200Z"/>`; }).join('') + '</svg>';
-const amp = v => $('#waves').style.setProperty('--amp', v);
+let ampNow = .35;
+const amp = v => { ampNow = +v; $('#waves').style.setProperty('--amp', v); $('#rec').style.setProperty('--amp', v); };
+// the ring of bars around the button, each one a little different, all moving with your voice
+$('#rec-bars').innerHTML = Array.from({ length: 36 }, (_, i) => `<i style="transform:rotate(${i * 10}deg)"><em></em></i>`).join('');
+let barsF = 0;
+function dance(fake) {
+  cancelAnimationFrame(barsF);
+  const ems = $$('#rec-bars em'), seed = ems.map(() => Math.random());
+  const step = t => {
+    if (fake) amp((.55 + .22 * Math.sin(t / 260) * Math.sin(t / 610) + .12 * Math.sin(t / 97)).toFixed(2)); // no microphone: a calm made-up voice
+    const lv = Math.max(0, ampNow - .45) * 1.8;
+    ems.forEach((e, i) => { seed[i] += (Math.random() - .5) * .35; seed[i] = Math.max(0, Math.min(1, seed[i])); e.style.setProperty('--s', (.25 + lv * (.4 + seed[i] * 1.6)).toFixed(2)); });
+    barsF = requestAnimationFrame(step);
+  };
+  barsF = requestAnimationFrame(step);
+}
 // the waves follow your voice (gentle default if there is no microphone)
 function listen(stream) {
   amp(.65);
@@ -291,32 +306,15 @@ function listen(stream) {
     tick();
   } catch (e) {}
 }
-function hush() { cancelAnimationFrame(waveF); audio?.close().catch(() => {}); audio = null; amp(.35); }
-// while you talk, the words that keep coming back pop up behind you; at the end they make a short summary.
+function hush() { cancelAnimationFrame(waveF); cancelAnimationFrame(barsF); audio?.close().catch(() => {}); audio = null; amp(.35); $$('#rec-bars em').forEach(e => e.style.setProperty('--s', .2)); }
+// while you talk, the words that keep coming back are counted; at the end they make a short summary.
 // Speech is turned into text by the browser itself; only the summary and the keywords are kept, never the audio.
 const STOPW = new Set(('a about after again all also am an and any are as at be because been before being but by can could did do does doing done dont down even ever every for from get gets getting got had has have having he her here him his how i if im in into is it its ive just know like make me more most much my myself no not now of off oh ok okay on once one only or other our out over really right said same say says she should so some still such than that thats the their them then there these they thing things think this those though through to too up us very was way we well went were what when where which while who why will with would yeah yes you your youre ' +
   'anche ancora avere aveva avevo che chi con cosa cosi così come da dal dalla dei del della delle dello di dire dove ed era ero essere fare fatto gli già ha hai hanno ho il in io la le lei li lo loro lui ma me mi mia mie mio molto ne nei nel nella no noi non nostro o per perché però piu più poi proprio può quale quando quanto quella quelle quello questa queste questo qui se sei sempre si sia siamo sono sto su sua sue suo sul sulla te ti tra tu tua tuo tutti tutto un una uno va vabbè voi volta ' +
   'thinking feel felt feeling want wanted going something anything everything kind maybe today yesterday tomorrow pensavo pensando sento sentito voglio volevo qualcuno adesso allora bene cioè comunque dice dici dopo fa fai insomma niente nulla oggi okay po praticamente qualcosa quindi sai sì solo tipo troppo vero').split(' '));
 let sr = null, said = [], heard = '', kwCount = {}, kwShown = [];
 const words = t => (t.toLowerCase().match(/[\p{L}']+/gu) || []).map(w => w.replace(/^'+|'+$/g, '')).filter(w => w.length > 3 && !STOPW.has(w) && !STOPW.has(w.replace(/'.*$/, '')));
-function popWord(w, big) {
-  const box = $('#kw'); if (kwShown.length >= 12) { box.firstElementChild?.remove(); kwShown.shift(); }
-  // somewhere in the open space: not over the text, the button or the other words
-  const B = box.getBoundingClientRect(), pad = 8;
-  const avoid = ['.rechead', '#rec', '#rec-label', '#b-title', '#b-go', '.iosbar'].map(q => $('#s-record ' + q)?.getBoundingClientRect()).filter(r => r && r.width)
-    .concat([...box.children].map(c => c.getBoundingClientRect()));
-  const pw = Math.min(B.width - 16, 24 + w.length * (big ? 10 : 8.5)), ph = big ? 36 : 32;
-  let x = 0, y = 0, best = null;
-  for (let n = 0; n < 60; n++) {
-    x = pw / 2 + 8 + Math.random() * (B.width - pw - 16); y = ph / 2 + 8 + Math.random() * (B.height * .72 - ph);
-    const hit = avoid.filter(r => x + pw / 2 + pad > r.left - B.left && x - pw / 2 - pad < r.right - B.left && y + ph / 2 + pad > r.top - B.top && y - ph / 2 - pad < r.bottom - B.top).length;
-    if (!best || hit < best[2]) best = [x, y, hit];
-    if (!hit) break;
-  }
-  [x, y] = best; x = x / B.width * 100; y = y / B.height * 100;
-  const el = document.createElement('span'); el.textContent = w; el.className = big ? 'big' : '';
-  el.style.left = x + '%'; el.style.top = y + '%'; box.appendChild(el); kwShown.push(w);
-}
+function popWord() {} // keywords are no longer shown while you record; they still shape the summary
 function heardText(t) {
   said.push(t.trim());
   for (const w of words(t)) {
@@ -326,6 +324,8 @@ function heardText(t) {
 }
 // words still being spoken: show the longer ones straight away, they are counted once the sentence is done
 function hearing(t) { for (const w of words(t)) if (w.length > 5 && !kwShown.includes(w)) popWord(w); }
+let txFinal = '', txLive = '', txReal = false;
+function showTx() { const el = $('#rec-tx'); if (el) el.innerHTML = esc(txFinal) + (txLive ? ' <em>' + esc(txLive) + '</em>' : ''); }
 const recNote = t => { const l = $('#rec-label'); if (recTimer) l.textContent = t; };
 function startSpeech() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -334,7 +334,10 @@ function startSpeech() {
     const me = sr = new SR(); sr.lang = navigator.language || 'en-US'; sr.continuous = true; sr.interimResults = true;
     sr.onresult = e => {
       amp((.7 + Math.random() * .3).toFixed(2)); clearTimeout(sr?.calm); if (sr) sr.calm = setTimeout(() => { if (recTimer) amp(.65); }, 600); // the waves move while you talk
-      for (let i = e.resultIndex; i < e.results.length; i++) e.results[i].isFinal ? heardText(e.results[i][0].transcript) : hearing(e.results[i][0].transcript);
+      if (!txReal) { txReal = true; stopDemo(); txFinal = ''; }
+      txLive = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) { heardText(t); txFinal = (txFinal + ' ' + t.trim()).trim(); } else { hearing(t); txLive += t; } }
+      showTx();
     };
     sr.onerror = e => {
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { sr = null; recNote('Listening… (allow the microphone and speech recognition to see your words)'); }
@@ -350,7 +353,7 @@ function startSpeech() {
 let demo = null, demoT = [];
 function startDemo() {
   const all = window.TW_BUMMERS.DEMOS; demo = all[Math.floor(Math.random() * all.length)];
-  demo.keywords.forEach((w, i) => demoT.push(setTimeout(() => { if (recTimer) popWord(w, i < 2); }, 900 + i * (1000 + Math.random() * 600))));
+  let t = 700; demo.summary.split(/\s+/).forEach(w => { t += 170 + Math.random() * 260 + (/[.,!?]$/.test(w) ? 380 : 0); demoT.push(setTimeout(() => { if (recTimer && !txReal) { txFinal = (txFinal + ' ' + w).trim(); showTx(); } }, t)); });
 }
 function stopDemo() { demoT.forEach(clearTimeout); demoT = []; }
 function stopSpeech() { stopDemo(); const s = sr; sr = null; try { s?.stop(); } catch (e) {} }
@@ -365,17 +368,20 @@ function summarize() {
   if (text.length > 420) text = text.slice(0, 417).replace(/\s+\S*$/, '') + '…';
   return { text, keywords: top.slice(0, 6) };
 }
-function clearWords() { said = []; kwCount = {}; kwShown = []; $('#kw').innerHTML = ''; }
+function clearWords() { said = []; kwCount = {}; kwShown = []; $('#kw').innerHTML = ''; txFinal = txLive = ''; txReal = false; showTx(); }
 const untint = () => { tint.forEach(a => a.cancel()); tint = []; };
 const MAX_MS = 180000;
 function recUI(on) {
-  $('#rec').classList.toggle('on', on);
+  $('#rec').classList.toggle('on', on); $('#s-record').classList.toggle('recing', on);
   $('#rec-label').textContent = on ? 'Listening… tap to stop' : recorded ? 'Got it.' : 'Tap when you’re ready';
   $('#rec-btn').textContent = recorded ? 'Redo' : 'Start';
   $('#rec-btn').setAttribute('aria-label', on ? 'Stop' : 'Record');
   $('#b-go').disabled = on || !recorded;
+  const done = !on && recorded; $('#s-record').classList.toggle('done', done);
+  if (done) { if (txLive) { txFinal = (txFinal + ' ' + txLive).trim(); txLive = ''; } $('#rec-note-t').textContent = txFinal || 'You said it out loud. That counts.'; }
 }
-const bLabel = () => { $('#b-go').textContent = $('#b-title').value.trim() ? 'Post' : 'Post without a title'; };
+$('#rec-redo').onclick = () => { recorded = false; clearWords(); recUI(false); startRec(); };
+const bLabel = () => {};
 $('#b-title').addEventListener('input', bLabel);
 R.record = isBack => { stopRec(true); clearWords(); demo = null; recorded = false; untint(); $('#b-title').value = ''; bLabel(); recUI(false); };
 async function startRec() {
@@ -384,8 +390,8 @@ async function startRec() {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     rec = new MediaRecorder(stream);
     rec.onstop = () => stream.getTracks().forEach(t => t.stop()); // the audio rolls away: never stored
-    rec.start(); listen(stream);
-  } catch (e) { rec = null; amp(.65); }
+    rec.start(); listen(stream); dance(false);
+  } catch (e) { rec = null; amp(.65); dance(true); }
   if (cur !== 'record') { if (rec) rec.stop(); hush(); return; }
   // the ring around the button is eaten away over three minutes, no numbers
   // green slowly turns red as the time runs out
@@ -399,6 +405,7 @@ async function startRec() {
   over($('#rec-btn'), mix('backgroundColor'));
   over($('#waves'), mix('color'));
   over($('#rec'), mix('color'));
+  over($('#s-record .motes'), mix('color'));
   recTimer = setTimeout(() => stopRec(), MAX_MS); recUI(true); startDemo();
 }
 function stopRec(silent) {
@@ -411,15 +418,16 @@ function stopRec(silent) {
 $('#rec-btn').onclick = () => { if (recTimer) stopRec(); else startRec(); };
 $('#b-go').onclick = () => {
   // the browser may hand over the last words a moment after you stop
-  setTimeout(() => { const sum = demo ? { text: demo.summary, keywords: demo.keywords.slice(0, 6) } : summarize(); demo = null; post({ kind: 'b', title: $('#b-title').value.trim() || 'Untitled bummer', ...(sum ? { summary: sum.text, keywords: sum.keywords } : {}) }); clearWords(); }, 300);
+  setTimeout(() => { const sum = demo ? { text: demo.summary, keywords: demo.keywords.slice(0, 6) } : summarize(); demo = null; const text = txFinal; post({ kind: 'b', title: $('#b-title').value.trim() || 'Untitled bummer', ...(sum ? { summary: sum.text, keywords: sum.keywords } : {}) }, { burn: text }); clearWords(); }, 300);
 };
 
 // save, then the tumbleweed the first time each day
-function post(p) {
+function post(p, o = {}) {
   p.id = 'u' + Date.now(); p.date = today(); p.time = clock();
   S.posts.push(p); S.checkin = today();
   if (rolling() >= 7 && S.coinDay !== today()) { S.coins++; S.coinDay = today(); }
   save();
+  if (p.kind === 'b' && o.burn != null) { go('burn', { reset: true, p, text: o.burn }); return; } // a bummer: the note itself burns
   go('streak', { reset: true, kind: p.kind }); // every post gets its tumbleweed: rolling or burning
 }
 R.streak = (isBack, o) => {
@@ -429,6 +437,39 @@ R.streak = (isBack, o) => {
   $('#st-sub').textContent = n >= 7 ? 'You earned today’s coin.' : 'Seven days in a row earns a coin.';
   requestAnimationFrame(() => o.kind === 'b' ? playFire($('#stage')) : playRoll($('#stage'), true));
 };
+
+// the note you just said catches fire at a corner, chars, crumbles into ash and the ash blows away
+let burnRaf = 0, burnT = 0;
+R.burn = (isBack, o) => {
+  cancelAnimationFrame(burnRaf); clearTimeout(burnT); $$('#b-wrap .flake').forEach(f => f.remove());
+  const s = $('#s-burn'), n = $('#b-note'); s.classList.remove('out'); n.style.display = ''; n.style.setProperty('--r', '-10%');
+  $('#bn-title').textContent = o.p?.title || 'Untitled bummer';
+  $('#bn-text').textContent = o.text || o.p?.summary || '';
+  if (o.p) { (S.burned = S.burned || {})[o.p.id] = today(); save(); }
+  const k = rolling(); $('#bn-sub').textContent = `Only ashes left. ${rollText(k)}.`;
+  const T = 5200, t0 = performance.now() + 900, wrap = $('#b-wrap');
+  let last = 0;
+  const step = now => {
+    const p = Math.max(0, (now - t0) / T), e = p < 1 ? p * p * (3 - 2 * p) : 1, r = -10 + e * 150; // % radius of the burnt hole
+    n.style.setProperty('--r', r + '%');
+    if (p > 0 && p < 1 && now - last > 28) { last = now; flakes(n, wrap, r); }
+    if (p < 1) burnRaf = requestAnimationFrame(step);
+    else { n.style.display = 'none'; burnT = setTimeout(() => s.classList.add('out'), 500); }
+  };
+  burnRaf = requestAnimationFrame(step);
+};
+function flakes(n, wrap, r) {
+  const b = n.getBoundingClientRect(), w0 = wrap.getBoundingClientRect();
+  const cx = b.left + b.width * .3, cy = b.top + b.height * 1.12, R0 = Math.hypot(b.width, b.height) * r / 100 * 1.0;
+  for (let i = 0; i < 3; i++) {
+    const a = -Math.PI * (.05 + Math.random() * .9) - (Math.random() < .3 ? 0 : 0), x = cx + Math.cos(a) * R0, y = cy + Math.sin(a) * R0;
+    if (x < b.left || x > b.right || y < b.top || y > b.bottom) continue;
+    const f = document.createElement('i'), hot = Math.random() < .25, sz = hot ? 2 + Math.random() * 3 : 3 + Math.random() * 7;
+    f.className = 'flake' + (hot ? ' hot' : ''); f.style.setProperty('--s', sz + 'px'); wrap.appendChild(f);
+    const X = x - w0.left, Y = y - w0.top, dx = 60 + Math.random() * 220, dy = -(120 + Math.random() * 320), rot = Math.random() * 720 - 360;
+    f.animate([{ transform: `translate(${X}px,${Y}px) rotate(0)`, opacity: 1 }, { transform: `translate(${X + dx * .35}px,${Y + dy * .3}px) rotate(${rot / 3}deg)`, opacity: .9, offset: .3 }, { transform: `translate(${X + dx}px,${Y + dy}px) rotate(${rot}deg) scale(.3)`, opacity: 0 }], { duration: 1800 + Math.random() * 1800, easing: 'cubic-bezier(.3,.1,.5,1)' }).onfinish = () => f.remove();
+  }
+}
 
 /* ---------- You: today + earlier ---------- */
 R.you = () => {
