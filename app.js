@@ -230,37 +230,38 @@ let draft = { title: '', body: '', cat: null };
 
 
 // 06 write a mellow
-$('#prompts').innerHTML = [0, 1].map(copy => D.PROMPTS.map((p, i) => `<button class="prompt" data-p="${i}"${copy ? ' tabindex="-1" aria-hidden="true"' : ''}>${esc(p)}</button>`).join('')).join(''); // twice, so it loops
-// glides at a steady pace; waits while you touch it, then carries on
-let glideF = 0, holdUntil = 0, holding = false;
-function autoPrompts() {
-  cancelAnimationFrame(glideF); holding = false; // slow and stops when touched, so it runs even with reduced motion (some phones and in-app views turn that on)
-  const c = $('#prompts'); let pos = c.scrollLeft, last = 0;
-  const step = now => {
-    if (cur !== 'write') return;
-    const dt = Math.min(50, now - (last || now)); last = now;
-    const loop = c.children[D.PROMPTS.length].offsetLeft - c.children[0].offsetLeft;
-    if (holding || now < holdUntil || $('.prompt.on')) pos = c.scrollLeft;
-    else { pos += dt * .038; if (pos >= loop) pos -= loop; c.scrollLeft = pos; }
-    glideF = requestAnimationFrame(step);
-  };
-  glideF = requestAnimationFrame(step);
-}
-$('#prompts').addEventListener('pointerdown', () => { holding = true; });
-['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => { if (holding) { holding = false; holdUntil = performance.now() + 1500; } }));
-['touchend', 'touchcancel'].forEach(t => $('#prompts').addEventListener(t, () => { holding = false; holdUntil = performance.now() + 1500; }));
-$('#prompts').addEventListener('click', e => {
-  const b = e.target.closest('.prompt'); if (!b) return;
-  $$('.prompt').forEach(x => x.classList.toggle('on', x.dataset.p === b.dataset.p));
-  $('#w-body').placeholder = b.textContent; TWKeyboard.focus($('#w-body'));
-});
 R.write = isBack => {
   $('#w-sketch').innerHTML = animal(S.animal); // your animal keeps you company while you write
-  if (isBack) return autoPrompts();
+  if (isBack) return;
   draft = { title: '', body: '', cat: null };
+  $('#w-prompt').textContent = D.PROMPTS[dayNo() % D.PROMPTS.length]; // today's prompt, the same one as on Home
   $('#w-title').value = ''; $('#w-body').value = ''; $('#w-body').placeholder = 'Tap to write…';
-  $$('.prompt').forEach(x => x.classList.remove('on')); $('#prompts').scrollLeft = 0; $('#w-go').disabled = true; autoPrompts();
+  typeInk(); $('#w-go').disabled = true;
 };
+// the typewriter: every letter lands with a little strike, slightly uneven, like ink on paper
+const inkTimes = []; let inkLen = 0;
+function typeInk() {
+  const ta = $('#w-body'), v = ta.value, now = performance.now();
+  // keep the time each letter was typed, so only the new ones strike
+  const prev = typeInk.last || ''; let p = 0; while (p < prev.length && p < v.length && prev[p] === v[p]) p++;
+  let q = 0; while (q < prev.length - p && q < v.length - p && prev[prev.length - 1 - q] === v[v.length - 1 - q]) q++;
+  inkTimes.splice(p, prev.length - p - q, ...Array(v.length - p - q).fill(now));
+  typeInk.last = v; inkLen = v.length;
+  let h = '', open = false; // letters of one word stay together, so lines wrap where the text box wraps them
+  for (let i = 0; i < v.length; i++) {
+    const c = v[i];
+    if (c === '\n' || c === ' ') { if (open) { h += '</b>'; open = false; } h += c; continue; }
+    if (!open) { h += '<b>'; open = true; }
+    const r = Math.sin(i * 12.9898) * 43758.5453, f = r - Math.floor(r); // the same small wobble for a letter every time
+    const st = `--y:${((f - .5) * 1.6).toFixed(2)}px;--r:${((f - .5) * 3).toFixed(2)}deg;--o:${(.82 + f * .18).toFixed(2)}`;
+    const age = now - inkTimes[i];
+    h += age < 260 ? `<i class="k" style="${st};animation-delay:-${age.toFixed(0)}ms">${esc(c)}</i>` : `<i style="${st};transform:translateY(var(--y)) rotate(var(--r));opacity:var(--o)">${esc(c)}</i>`;
+  }
+  if (open) h += '</b>';
+  const ink = $('#w-ink'); ink.innerHTML = h + '\u200b'; ink.scrollTop = ta.scrollTop;
+}
+$('#w-body').addEventListener('input', () => { typeInk(); if (navigator.vibrate) try { navigator.vibrate(4); } catch (e) {} }); // a tiny knock on phones that can
+$('#w-body').addEventListener('scroll', () => { $('#w-ink').scrollTop = $('#w-body').scrollTop; });
 $('#w-body').addEventListener('input', e => { $('#w-go').disabled = !e.target.value.trim(); });
 { let nt = 0; $('#w-body').addEventListener('input', () => { const w = $('#w-sketch'); if (Date.now() - nt < 1400) return; nt = Date.now(); w.classList.remove('nod'); void w.offsetWidth; w.classList.add('nod'); }); } // it nods along as you type
 $('#w-go').onclick = () => {
@@ -645,12 +646,10 @@ R.home = () => {
   const end = () => { if (x0 === null) return; box.classList.remove('drag'); if (lock === 'x') setK(Math.abs(dx) > W() * .18 ? (dx > 0 ? 'b' : 'm') : (base ? 'b' : 'm')); x0 = null; };
   box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
 }
-// write a mellow from today's prompt: the writing page opens with that prompt picked
+// write a mellow from today's prompt: the writing page opens with it as the first line to answer
 $('#h-write').addEventListener('click', () => {
   go('write');
-  const c = $('#prompts'), b = c.querySelector(`.prompt[data-p="${homePrompt}"]`); if (!b) return;
-  $$('.prompt').forEach(x => x.classList.toggle('on', x.dataset.p === b.dataset.p));
-  $('#w-body').placeholder = b.textContent; c.scrollLeft = b.offsetLeft - c.offsetLeft - 8;
+  $('#w-body').placeholder = D.PROMPTS[homePrompt];
 });
 $('#h-peek').addEventListener('click', e => { const b = e.target.closest('[data-hp]'); if (!b) return; openPost = homePeek[+b.dataset.hp]; if (openPost) go('post'); });
 $('#h-sofar').addEventListener('click', e => { const b = e.target.closest('.hli'); if (b) openPart(b.dataset.d, 0, b, +b.dataset.i); });

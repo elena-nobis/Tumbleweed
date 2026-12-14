@@ -131,11 +131,11 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 <section class="screen kb-pad" id="s-write">
   <div class="w-sketch" id="w-sketch" aria-hidden="true"></div>
   <div class="iosbar"><button class="ib-back" data-back aria-label="Back"><svg width="13" height="21" viewBox="0 0 13 21" aria-hidden="true"><path d="M11 2 2.5 10.5 11 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="ib-t">Writing a mellow</h1></div>
-  <p class="prompts-h">Need a nudge?</p>
-  <div class="prompts" id="prompts"></div>
   <div class="paper">
+    <p class="w-prompt"><small>Today’s prompt</small><span id="w-prompt"></span></p>
     <input id="w-title" class="field" data-kb inputmode="none" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="Title (optional)" enterkeyhint="done">
-    <textarea id="w-body" class="field" data-kb inputmode="none" autocomplete="off" spellcheck="false" placeholder="Tap to write…"></textarea>
+    <div class="tw"><div class="tw-ink" id="w-ink" aria-hidden="true"></div>
+      <textarea id="w-body" class="field" data-kb inputmode="none" autocomplete="off" spellcheck="false" placeholder="Tap to write…"></textarea></div>
   </div>
   <div class="cool-row"><button class="btn cool" id="w-go" disabled>Next</button></div>
 </section>
@@ -146,6 +146,19 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 .cat-opt .rad{margin-left:auto;width:20px;height:20px;border-radius:50%;border:2px solid var(--clay);flex:none}
 .cat-opt.on{background:var(--surf);border-color:var(--deep)}.cat-opt.on .rad{border:6px solid var(--deep)}
 .cat-ic{width:30px;height:30px;flex:none;display:grid;place-items:center}.cat-ic svg{width:100%;height:100%}
+
+/* writing a mellow: a sheet of paper and a slow typewriter */
+#s-write .paper{position:relative;margin:4px 0 0}
+.w-prompt{margin:6px 0 10px;font:400 20px/1.25 "Young Serif",Georgia,serif;color:var(--ink);flex:none}
+.w-prompt small{display:block;margin-bottom:4px;font:700 11px/1.2 Figtree,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
+.tw{position:relative;flex:1;min-height:80px;margin-top:10px}
+.tw textarea,.tw .tw-ink{position:absolute;inset:0;margin:0;padding:0;border:0;font:400 16px/25px Figtree,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}
+.tw textarea{z-index:1;width:100%;height:100%;background:transparent;color:transparent;caret-color:var(--deep);-webkit-text-fill-color:transparent}
+.tw textarea::placeholder{color:var(--ink3);-webkit-text-fill-color:var(--ink3)}
+.tw .tw-ink{z-index:2;overflow:hidden;pointer-events:none;color:var(--ink)}
+.tw-ink b{font-weight:inherit;white-space:nowrap}.tw-ink i{font-style:normal;display:inline-block;white-space:pre}
+.tw-ink i.k{animation:tstrike .26s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes tstrike{0%{opacity:0;transform:translateY(-5px) scale(1.35)}45%{opacity:1;transform:translateY(1px) scale(.96)}100%{opacity:var(--o,1);transform:translateY(var(--y,0)) rotate(var(--r,0))}}
 </style>
 <!-- 07.1 New mellow – choose category -->
 <section class="screen nav-pad" id="s-category">
