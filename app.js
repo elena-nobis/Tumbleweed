@@ -238,7 +238,7 @@ R.write = isBack => {
   $('#w-title').value = ''; $('#w-body').value = ''; $('#w-body').placeholder = 'Tap to write…';
   typeInk(); $('#w-go').disabled = true;
 };
-// the typewriter: every letter lands with a little strike, slightly uneven, like ink on paper
+// a hidden copy of the text, laid out like the text box, to find where the caret is
 const inkTimes = []; let inkLen = 0;
 function typeInk() {
   const ta = $('#w-body'), v = ta.value, now = performance.now();
@@ -252,18 +252,14 @@ function typeInk() {
     const c = v[i];
     if (c === '\n' || c === ' ') { if (open) { h += '</b>'; open = false; } h += c; continue; }
     if (!open) { h += '<b>'; open = true; }
-    const r = Math.sin(i * 12.9898) * 43758.5453, f = r - Math.floor(r); // the same small wobble for a letter every time
-    const st = `--y:${((f - .5) * 1.6).toFixed(2)}px;--r:${((f - .5) * 3).toFixed(2)}deg;--o:${(.82 + f * .18).toFixed(2)}`;
-    const age = now - inkTimes[i];
-    h += age < 260 ? `<i class="k" style="${st};animation-delay:-${age.toFixed(0)}ms">${esc(c)}</i>` : `<i style="${st};transform:translateY(var(--y)) rotate(var(--r));opacity:var(--o)">${esc(c)}</i>`;
+    h += esc(c);
   }
   if (open) h += '</b>';
   const ink = $('#w-ink'); ink.innerHTML = h + '\u200b'; ink.scrollTop = ta.scrollTop;
 }
-$('#w-body').addEventListener('input', () => { typeInk(); if (navigator.vibrate) try { navigator.vibrate(4); } catch (e) {} }); // a tiny knock on phones that can
+$('#w-body').addEventListener('input', typeInk);
 $('#w-body').addEventListener('scroll', () => { $('#w-ink').scrollTop = $('#w-body').scrollTop; });
 $('#w-body').addEventListener('input', e => { $('#w-go').disabled = !e.target.value.trim(); });
-{ let nt = 0; $('#w-body').addEventListener('input', () => { const w = $('#w-sketch'); if (Date.now() - nt < 1400) return; nt = Date.now(); w.classList.remove('nod'); void w.offsetWidth; w.classList.add('nod'); }); } // it nods along as you type
 $('#w-go').onclick = () => {
   draft.body = $('#w-body').value.trim();
   draft.title = $('#w-title').value.trim() || draft.body.split(/\s+/).slice(0, 5).join(' ').replace(/[.,;:!?]$/, '') + '…';
