@@ -613,16 +613,12 @@ R.home = () => {
   homePrompt = dayNo() % D.PROMPTS.length; $('#h-prompt').textContent = D.PROMPTS[homePrompt]; // a new prompt each day
   // this month: the days you posted, and how close the next animal is
   const days = new Set(S.posts.filter(p => p.date.startsWith(mon) && p.date <= t).map(p => p.date)).size;
-  $('#h-days').textContent = days;
-  $('#h-days-t').innerHTML = `day${days === 1 ? '' : 's'} you stopped<br>to notice this month`;
   const ai = D.DRIFT.findIndex(x => x[0] === S.animal), nx = D.DRIFT[ai + 1], n = S.praiseTotal || 0;
-  $('#h-next').textContent = nx ? `Next: ${nx[0]}` : `You’re a ${S.animal}`;
-  $('#h-next-ani').innerHTML = animal(nx ? nx[0] : S.animal);
-  $('#h-bar').style.width = (nx ? Math.min(100, n / nx[1] * 100) : 100) + '%';
+  $('#h-ai').textContent = nx ? `${n} Right on so far. ${Math.max(0, nx[1] - n)} more and the ${nx[0]} is yours.` : `${n} Right on so far. You’re a ${S.animal} now.`;
   // from the mellows: today's first mellow of three categories, a different three each day
   const ref = refreshes(), k = dayNo() % D.CATS.length;
   homePeek = [0, 1, 2].map(i => openSet(D.CATS[(k + i) % D.CATS.length].id, ref).find(p => !DEMO.some(x => x.id === p.id))).filter(Boolean); // never the made-up posts that show how reporting works
-  $('#h-peek').innerHTML = homePeek.map((p, i) => `<button type="button" class="hcard" data-hp="${i}" style="--t:${PEEK_TINT[i % PEEK_TINT.length]}"><span class="who"><i>${animal(p.animal)}</i>${esc(p.cat)}</span><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p><span class="ro${S.praised[p.id] ? ' on' : ''}">${SMALLHEART} Right on</span></button>`).join('');
+  $('#h-peek').innerHTML = homePeek.map((p, i) => `<button type="button" class="hcard" data-hp="${i}" style="--t:${PEEK_TINT[i % PEEK_TINT.length]}"><span class="who"><i>${animal(p.animal)}</i>${esc(p.cat)}</span><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></button>`).join('');
   // so far: your latest three posts, mellows and bummers together
   const m = byDate(), mine = Object.keys(m).filter(d => d <= t).sort().reverse().flatMap(d => m[d].map((p, i) => [d, i, p]).reverse()).slice(0, 3);
   const all = S.posts.filter(p => p.date <= t).length;
@@ -633,6 +629,14 @@ R.home = () => {
     return `<button type="button" class="hli" data-d="${d}" data-i="${i}"><span class="hck${b ? ' b' : ''}${ash ? ' ash' : ''}">${TICK}</span><span><b>${esc(p.title)}</b><small>${meta}</small></span>${CHEV}</button>`;
   }).join('') : '<div class="hempty"><i><b></b></i><p>What you post shows up here, mellows and bummers together.</p></div>';
 };
+// the Mellow / Bummer switch on Home
+const HCOMP = { m: ['A good, slow moment', 'Write it, others can read it'], b: ['Something heavy', 'Say it out loud, only you hear it'] };
+$('#h-comp .seg').addEventListener('click', e => {
+  const t = e.target.closest('[data-k]'); if (!t) return;
+  $('#h-comp').dataset.k = t.dataset.k;
+  $$('#h-comp .seg button').forEach(x => x.setAttribute('aria-selected', x === t));
+  $('#h-ct').textContent = HCOMP[t.dataset.k][0]; $('#h-cs').textContent = HCOMP[t.dataset.k][1];
+});
 // write a mellow from today's prompt: the writing page opens with that prompt picked
 $('#h-write').addEventListener('click', () => {
   go('write');
@@ -887,7 +891,7 @@ R.mellows = () => {
   const ref = refreshes(); let fresh = 0, total = 0;
   $('#cat-rows').innerHTML = D.CATS.map((c, i) => {
     const open = openSet(c.id, ref), n = open.filter(p => !S.seen[p.id]).length; fresh += n; total += open.length;
-    return `<button class="tile" data-cat="${esc(c.id)}" style="--t:${TINT[i % TINT.length]};--i:${i}"><span class="ti"><span class="cat-ic">${catIcon(c.id)}</span></span><b>${esc(c.id)}</b><span class="small">${esc(c.desc)}</span></button>`;
+    return `<button class="tile" data-cat="${esc(c.id)}" style="--t:${TINT[i % TINT.length]};--i:${i}"><span class="wm" aria-hidden="true">${catIcon(c.id)}</span>${n ? `<span class="new">${n} new</span>` : ''}<span class="ti"><span class="cat-ic">${catIcon(c.id)}</span></span><b>${esc(c.id)}</b><span class="small">${esc(c.desc)}</span><span class="who">${open.map(p => `<span>${animal(p.animal)}</span>`).join('')}</span></button>`;
   }).join('');
   const read = total - fresh; // the count of new ones is the same every day, so say what changes: how much you've read
 };
@@ -1006,11 +1010,16 @@ show('home');
 // the weed rolls by a little slower, the line turns up, then it all fades onto Home by itself
 const SLOW = 1.25;
 $('#splash').classList.add('on'); requestAnimationFrame(() => playRoll($('#splash-stage'), false, SLOW));
-setTimeout(() => $('#splash').classList.add('ready'), 1700);
-setTimeout(() => {
+const splashT = [setTimeout(() => $('#splash').classList.add('ready'), 1700), setTimeout(() => leaveSplash(), 4.3 * SLOW * 1000)];
+let splashGone = false;
+function leaveSplash() { // a tap skips straight to Home
+  if (splashGone) return; splashGone = true; splashT.forEach(clearTimeout);
   $('#splash').classList.add('leaving');
   setTimeout(() => { stopAnims(); $('#splash').classList.remove('on', 'ready', 'leaving'); }, 820);
-}, 4.3 * SLOW * 1000);
+}
+$('#splash').addEventListener('click', leaveSplash);
+// no pinch or double-tap zoom, like a native app
+document.addEventListener('gesturestart', e => e.preventDefault());
 // Phone back button / gesture stays inside the app, like a native one (matters most when launched from the home screen).
 const anyOverlay = () => {
   if ($('#dsheet').classList.contains('on')) { closeDay(); return true; }
