@@ -352,8 +352,11 @@ function startSpeech() {
 // its keywords pop up one by one while you talk, and its summary is what gets saved.
 let demo = null, demoT = [];
 function startDemo() {
-  const all = window.TW_BUMMERS.DEMOS; demo = all[Math.floor(Math.random() * all.length)];
-  let t = 700; demo.summary.split(/\s+/).forEach(w => { t += 170 + Math.random() * 260 + (/[.,!?]$/.test(w) ? 380 : 0); demoT.push(setTimeout(() => { if (recTimer && !txReal) { txFinal = (txFinal + ' ' + w).trim(); showTx(); } }, t)); });
+  const all = window.TW_BUMMERS.DEMOS; demo = all[Math.floor(Math.random() * all.length)]; demoAt = 0; demoGo();
+}
+let demoAt = 0;
+function demoGo() { // types the made-up words from where it stopped
+  let t = 500; demo.summary.split(/\s+/).slice(demoAt).forEach(w => { t += 170 + Math.random() * 260 + (/[.,!?]$/.test(w) ? 380 : 0); demoT.push(setTimeout(() => { if (recTimer && !txReal) { demoAt++; txFinal = (txFinal + ' ' + w).trim(); showTx(); } }, t)); });
 }
 function stopDemo() { demoT.forEach(clearTimeout); demoT = []; }
 function stopSpeech() { stopDemo(); const s = sr; sr = null; try { s?.stop(); } catch (e) {} }
@@ -373,21 +376,38 @@ const untint = () => { tint.forEach(a => a.cancel()); tint = []; };
 const MAX_MS = 180000;
 function recUI(on) {
   $('#rec').classList.toggle('on', on); $('#s-record').classList.toggle('recing', on);
-  $('#rec-label').textContent = on ? 'Listening… tap to stop' : recorded ? 'Got it.' : 'Tap when you’re ready';
-  $('#rec-btn').textContent = recorded ? 'Redo' : 'Start';
+  $('#rec-label').textContent = on ? 'Listening… tap to pause' : paused ? 'Paused. Tap to keep going' : recorded ? 'Got it.' : 'Tap when you’re ready';
+  $('#rec-btn').textContent = paused ? 'Go on' : recorded ? 'Redo' : 'Start';
   $('#rec-btn').setAttribute('aria-label', on ? 'Stop' : 'Record');
   $('#b-go').disabled = on || !recorded;
   const done = !on && recorded; $('#s-record').classList.toggle('done', done);
   if (done) { if (txLive) { txFinal = (txFinal + ' ' + txLive).trim(); txLive = ''; } $('#rec-note-t').textContent = txFinal || 'You said it out loud. That counts.'; }
 }
-$('#rec-redo').onclick = () => { recorded = false; clearWords(); recUI(false); startRec(); };
+$('#rec-redo').onclick = () => { stopRec(true); recorded = false; demo = null; untint(); clearWords(); recUI(false); startRec(); };
 const bLabel = () => {};
 $('#b-title').addEventListener('input', bLabel);
 R.record = isBack => { stopRec(true); clearWords(); demo = null; recorded = false; untint(); $('#b-title').value = ''; bLabel(); recUI(false); };
+// tap the button to pause; tap again to keep going. While paused you can read what you said and burn it.
+let paused = false, recLeft = MAX_MS, recAt = 0, recStream = null;
+function pauseRec() {
+  recLeft -= Date.now() - recAt; clearTimeout(recTimer); recTimer = null;
+  if (rec && rec.state === 'recording') rec.pause();
+  stopSpeech(); tint.forEach(a => a.pause()); hush();
+  paused = true; recorded = true; recUI(false);
+}
+function resumeRec() {
+  paused = false;
+  if (rec && rec.state === 'paused') { rec.resume(); listen(recStream); } else amp(.65);
+  tint.forEach(a => a.play()); recAt = Date.now();
+  recTimer = setTimeout(() => stopRec(), recLeft); recUI(true);
+  startSpeech();
+  if (demo && !txReal) demoGo();
+}
 async function startRec() {
-  rec = null; clearWords();
+  if (paused) return resumeRec();
+  rec = null; clearWords(); recLeft = MAX_MS;
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const stream = recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
     rec = new MediaRecorder(stream);
     rec.onstop = () => stream.getTracks().forEach(t => t.stop()); // the audio rolls away: never stored
     rec.start(); listen(stream); dance(false);
@@ -406,17 +426,18 @@ async function startRec() {
   over($('#waves'), mix('color'));
   over($('#rec'), mix('color'));
   over($('#s-record .motes'), mix('color'));
-  recTimer = setTimeout(() => stopRec(), MAX_MS); recUI(true); startDemo();
+  recAt = Date.now(); recTimer = setTimeout(() => stopRec(), MAX_MS); recUI(true); startDemo(); startSpeech(); // real words where the browser can hear them, made-up ones otherwise
 }
 function stopRec(silent) {
-  const was = !!recTimer; clearTimeout(recTimer); recTimer = null;
+  const was = !!recTimer || paused; clearTimeout(recTimer); recTimer = null; paused = false;
   if (rec && rec.state !== 'inactive') rec.stop(); rec = null; stopSpeech();
   tint.forEach(a => a.pause()); hush();
   if (was && !silent) recorded = true;
   recUI(false);
 }
-$('#rec-btn').onclick = () => { if (recTimer) stopRec(); else startRec(); };
+$('#rec-btn').onclick = () => { if (recTimer) pauseRec(); else startRec(); };
 $('#b-go').onclick = () => {
+  if (paused || recTimer) { const r = recorded; stopRec(true); recorded = r || true; }
   // the browser may hand over the last words a moment after you stop
   setTimeout(() => { const sum = demo ? { text: demo.summary, keywords: demo.keywords.slice(0, 6) } : summarize(); demo = null; const text = txFinal; post({ kind: 'b', title: $('#b-title').value.trim() || 'Untitled bummer', ...(sum ? { summary: sum.text, keywords: sum.keywords } : {}) }, { burn: text }); clearWords(); }, 300);
 };
@@ -442,7 +463,7 @@ R.streak = (isBack, o) => {
 let burnRaf = 0, burnT = 0;
 R.burn = (isBack, o) => {
   cancelAnimationFrame(burnRaf); clearTimeout(burnT); $$('#b-wrap .flake').forEach(f => f.remove());
-  const s = $('#s-burn'), n = $('#b-note'); s.classList.remove('out'); n.style.display = ''; n.style.setProperty('--r', '-10%');
+  const s = $('#s-burn'), n = $('#b-note'); s.classList.remove('out'); s.style.setProperty('--burnt', 0); n.style.display = ''; n.style.setProperty('--r', '-10%');
   $('#bn-title').textContent = o.p?.title || 'Untitled bummer';
   $('#bn-text').textContent = o.text || o.p?.summary || '';
   if (o.p) { (S.burned = S.burned || {})[o.p.id] = today(); save(); }
@@ -451,7 +472,7 @@ R.burn = (isBack, o) => {
   let last = 0;
   const step = now => {
     const p = Math.max(0, (now - t0) / T), e = p < 1 ? p * p * (3 - 2 * p) : 1, r = -10 + e * 150; // % radius of the burnt hole
-    n.style.setProperty('--r', r + '%');
+    n.style.setProperty('--r', r + '%'); s.style.setProperty('--burnt', e.toFixed(3)); // the light goes from warm to burnt grey
     if (p > 0 && p < 1 && now - last > 28) { last = now; flakes(n, wrap, r); }
     if (p < 1) burnRaf = requestAnimationFrame(step);
     else { n.style.display = 'none'; burnT = setTimeout(() => s.classList.add('out'), 500); }
@@ -648,6 +669,7 @@ R.home = () => {
   const t = today(), mon = t.slice(0, 7);
   $('#h-name').textContent = S.nick && S.nick !== 'You' ? S.nick : 'User'; // "Hello, User" until you give yourself a name
   { const w = $('.hwave'); w.classList.remove('hi'); void w.offsetWidth; w.classList.add('hi'); } // the hand waves each time you come to Home
+  { const bs = S.posts.filter(x => x.kind === 'b' && x.date === t); $('.hc-p.b').classList.toggle('ash', bs.length > 0 && bs.every(burned)); } // a bummer let go today: the box turns to ash
   homePrompt = dayNo() % D.PROMPTS.length; $('#h-prompt').textContent = D.PROMPTS[homePrompt]; // a new prompt each day
   // this month: the days you posted, and how close the next animal is
   const days = new Set(S.posts.filter(p => p.date.startsWith(mon) && p.date <= t).map(p => p.date)).size;
