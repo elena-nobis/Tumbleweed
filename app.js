@@ -399,7 +399,7 @@ function resumeRec() {
   paused = false;
   if (rec && rec.state === 'paused') { rec.resume(); listen(recStream); } else amp(.65);
   tint.forEach(a => a.play()); recAt = Date.now();
-  recTimer = setTimeout(() => stopRec(), recLeft); recUI(true);
+  recTimer = setTimeout(() => {}, 2147483647); recUI(true);
   startSpeech();
   if (demo && !txReal) demoGo();
 }
@@ -421,10 +421,9 @@ async function startRec() {
   const G = '#3A2E2B', O = '#3A2E2B', Rd = '#3A2E2B'; // the button and its ring stay black
   const mix = k => [{ [k]: G, offset: 0 }, { [k]: O, offset: .5 }, { [k]: Rd, offset: 1 }];
   over($('#rec-ring'), mix('stroke'));
-  over($('#rec-ring'), [{ strokeDashoffset: 0 }, { strokeDashoffset: -100 }]);
   over($('#rec-btn'), mix('backgroundColor'));
   over($('#rec'), mix('color'));
-  recAt = Date.now(); recTimer = setTimeout(() => stopRec(), MAX_MS); recUI(true); startDemo(); startSpeech(); // real words where the browser can hear them, made-up ones otherwise
+  recAt = Date.now(); recTimer = setTimeout(() => {}, 2147483647); recUI(true); startDemo(); startSpeech(); // real words where the browser can hear them, made-up ones otherwise
 }
 function stopRec(silent) {
   const was = !!recTimer || paused; clearTimeout(recTimer); recTimer = null; paused = false;
