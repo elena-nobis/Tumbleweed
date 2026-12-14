@@ -129,7 +129,7 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
   <div class="w-sketch" id="w-sketch" aria-hidden="true"></div>
   <div class="iosbar"><button class="ib-back" data-back aria-label="Back"><svg width="13" height="21" viewBox="0 0 13 21" aria-hidden="true"><path d="M11 2 2.5 10.5 11 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="ib-t">Writing a mellow</h1></div>
   <div class="paper">
-    <p class="w-prompt"><small>Today’s prompt</small><span id="w-prompt"></span></p>
+    <p class="w-prompt" hidden><small>Today’s prompt</small><span id="w-prompt"></span></p>
     <input id="w-title" class="field" data-kb inputmode="none" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="Title (optional)" enterkeyhint="done">
     <div class="tw"><div class="tw-ink" id="w-ink" aria-hidden="true"></div>
       <textarea id="w-body" class="field" data-kb inputmode="none" autocomplete="off" spellcheck="false" placeholder="Tap to write…"></textarea></div>
@@ -148,7 +148,7 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 #s-write .paper{position:relative;margin:4px 0 0}
 #s-write{background:linear-gradient(180deg,#F6BE9B,var(--bg) 62%)}#s-write .iosbar{background:transparent;border-bottom-color:rgba(58,46,43,.12)}
 
-.w-prompt{margin:6px 0 10px;font:400 20px/1.25 "Young Serif",Georgia,serif;color:var(--ink);flex:none}
+.w-prompt[hidden]{display:none}.w-prompt{margin:6px 0 10px;font:400 20px/1.25 "Young Serif",Georgia,serif;color:var(--ink);flex:none}
 .w-prompt small{display:block;margin-bottom:4px;font:700 11px/1.2 Figtree,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
 .tw{position:relative;flex:1;min-height:80px;margin-top:10px}
 .tw textarea,.tw .tw-ink{position:absolute;inset:0;margin:0;padding:0;border:0;font:400 16px/25px Figtree,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}
@@ -783,7 +783,10 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .ron{flex:1;min-height:50px;border-radius:14px;background:transparent;box-shadow:inset 0 0 0 2px var(--clay);color:var(--ink);font-weight:600;font-size:17px;transition:background .2s,box-shadow .2s}
 .ron{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:none!important;background:transparent!important;padding-left:50px}
 .ron .ron-heart path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;transition:fill .2s,stroke .2s}
-.ron.on .ron-heart path{fill:var(--orange);stroke:var(--orange)}
+.ron.on .ron-heart path{fill:#D2453A;stroke:#D2453A}
+.ron .ron-t{font:600 16px Figtree,sans-serif;color:var(--ink)}
+#post .ron,#post .ron.on{box-shadow:inset 0 0 0 2px var(--clay)!important;background:transparent!important;padding:0 18px!important;border-radius:14px}
+#post .ron .ron-heart{width:26px;height:24px}
 .ron.on .ron-heart{animation:ronpop .35s cubic-bezier(.3,1.5,.5,1)}
 .ron.on{background:transparent!important;box-shadow:none!important;animation:none!important}
 .ron .ron-heart path{stroke-width:1.6}

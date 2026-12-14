@@ -959,7 +959,7 @@ R.mellows = () => {
   const ref = refreshes(); let fresh = 0, total = 0;
   $('#cat-rows').innerHTML = D.CATS.map((c, i) => {
     const open = openSet(c.id, ref), n = open.filter(p => !S.seen[p.id]).length; fresh += n; total += open.length;
-    return `<button class="tile" data-cat="${esc(c.id)}" style="--t:${TINT[i % TINT.length]};--i:${i}"><span class="wm" aria-hidden="true">${catIcon(c.id)}</span><span class="ti"><span class="cat-ic">${catIcon(c.id)}</span></span><b>${esc(c.id)}</b><span class="small">${esc(c.desc)}</span><span class="who">${open.map(p => `<span>${animal(p.animal)}</span>`).join('')}</span></button>`;
+    return `<button class="tile" data-cat="${esc(c.id)}" style="--t:${TINT[i % TINT.length]};--i:${i}"><span class="wm" aria-hidden="true">${catIcon(c.id)}</span><span class="ti"><span class="cat-ic">${catIcon(c.id)}</span></span><b>${esc(c.id)}</b><span class="small">${esc(c.desc)}</span><span class="who">${three(c.id, open).map(a => `<span>${animal(a)}</span>`).join('')}</span></button>`;
   }).join('');
   const read = total - fresh; // the count of new ones is the same every day, so say what changes: how much you've read
 };
@@ -1016,6 +1016,13 @@ function draw(cat, ref) {
   return ref.sets[key].map(id => all.find(p => p.id === id)).filter(Boolean);
 }
 // each category shows the same three all day, new ones the next day
+// every tile shows the same number of animals: the ones waiting for you, topped up with others from the same category
+function three(cat, open) {
+  const a = open.map(p => p.animal);
+  for (const p of D.FEED) { if (a.length >= 3) break; if (p.cat === cat && !a.includes(p.animal)) a.push(p.animal); }
+  for (const x of D.DRIFT) { if (a.length >= 3) break; if (!a.includes(x[0])) a.push(x[0]); }
+  return a.slice(0, 3);
+}
 function openSet(cat, ref) {
   ref.open = ref.open || {}; const key = cat + '|' + (ref.used[cat] || 0);
   if (!ref.open[key]) { ref.open[key] = [...DEMO.filter(p => p.cat === cat), ...draw(cat, ref)].filter(p => !S.hidden[p.id]).slice(0, 3).map(p => p.id); save(); }
@@ -1048,7 +1055,7 @@ R.post = () => {
   const on = !!S.praised[p.id];
   S.kept = S.kept || {}; const kept = !!S.kept[p.id];
   $('#s-post').style.setProperty('--pt', catTint(p.cat));
-  $('#post').innerHTML = `<article class="post"><div class="pk"><span class="av">${animal(p.animal)}</span><span class="cat-ic">${catIcon(p.cat)}</span>${esc(p.cat)}</div><div class="post-h"><h2>${esc(p.title)}</h2></div><p>${esc(p.body)}</p></article><div class="pacts"><button class="ron${on ? ' on' : ''}" id="praise" aria-pressed="${on}" aria-label="Right on">${HEART}</button><button class="keep${kept ? ' on' : ''}" id="keep" aria-pressed="${kept}" aria-label="Save this mellow">${kept ? MARK : MARK0}</button></div>`;
+  $('#post').innerHTML = `<article class="post"><div class="pk"><span class="av">${animal(p.animal)}</span><span class="cat-ic">${catIcon(p.cat)}</span>${esc(p.cat)}</div><div class="post-h"><h2>${esc(p.title)}</h2></div><p>${esc(p.body)}</p></article><div class="pacts"><button class="ron${on ? ' on' : ''}" id="praise" aria-pressed="${on}" aria-label="Right on">${HEART}<span class="ron-t">Right on</span></button><button class="keep${kept ? ' on' : ''}" id="keep" aria-pressed="${kept}" aria-label="Save this mellow">${kept ? MARK : MARK0}</button></div>`;
   $('#post').scrollTop = 0;
   // the bookmark in the corner keeps the mellow in your Saved
   $('#keep').onclick = () => {
