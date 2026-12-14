@@ -299,7 +299,6 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 
 #s-home{overflow-y:auto;scrollbar-width:none}#s-home::-webkit-scrollbar{display:none}
 #s-home>*{flex:none}
-@font-face{font-family:Caveat;font-weight:500;font-display:swap;src:url(caveat-latin-500-normal.woff2) format("woff2")}
 .hhello{margin:28px 4px 18px}.hhello small{display:block;font-size:22px;color:var(--ink2);line-height:1.2}
 .hhello h1{margin:0 0 4px;font:400 44px/1.1 "Young Serif",Georgia,serif;overflow-wrap:anywhere}.hwave{display:inline-block;font-size:34px;transform-origin:70% 80%}
 .hhello p{margin:0;font-size:15px;color:var(--ink2)}
@@ -330,7 +329,6 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .hck{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--orange);color:var(--ink)}.hck.b{background:var(--deep);color:var(--sheet)}.hck.ash{background:#a39992}
 .hempty{display:flex;gap:14px;align-items:center;padding:14px 0}.hempty i{display:flex;flex-direction:column;gap:6px}.hempty i::before,.hempty i::after,.hempty i b{content:"";width:22px;height:22px;border-radius:50%;border:1.5px dashed var(--ink3)}
 .hempty p{margin:0;font-size:14px;color:var(--ink2)}
-.hhand{display:block;margin:18px 0 0 10px;font:500 22px/1 Caveat,cursive;color:var(--clay);transform:rotate(-6deg);transform-origin:left}
 .pmini{display:grid;gap:6px;padding:10px 14px;border-radius:16px;background:var(--sheet);box-shadow:0 2px 0 var(--line);flex:none;margin-top:6px;font-size:12px}
 .pm-row{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:10px}
 .pm-l{font-weight:600;color:var(--ink2)}
@@ -391,11 +389,10 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
     <div class="hgo"><button type="button" class="go m" id="h-write"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg> Write a mellow</button><button type="button" class="go b" data-go="record"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"/><path d="M3 8a5 5 0 0 0 10 0M8 13v2"/></svg> Record a bummer</button></div>
     <p>Mellows are shared · bummers stay with you</p></div>
   <button type="button" class="hmonth" data-go="drift"><b id="h-days">0</b><span id="h-days-t">days you stopped<br>to notice this month</span><span class="hnext"><i id="h-next-ani"></i><span><small id="h-next">Next: Sloth</small><span class="hbar"><em id="h-bar"></em></span></span></span></button>
-  <div class="hsec"><b>From the Mellows</b><button type="button" data-tab="mellows">See all <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+  <div class="hsec"><b>The latest mellows</b><button type="button" data-tab="mellows">See all <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
   <div class="hpeek" id="h-peek"></div>
   <div class="hsec"><b>So far</b><button type="button" data-tab="you" id="h-count">Nothing yet</button></div>
   <div class="hlist" id="h-sofar"></div>
-  <span class="hhand" aria-hidden="true">one moment<br>at a time</span>
 </section>
 
 <style>

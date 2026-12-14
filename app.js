@@ -598,7 +598,7 @@ function saveSheet(p, done, title) {
 function closeWin() { closePart(); $('#dwin')?.classList.remove('on'); $('#dwin-catch')?.classList.remove('on'); $$('.entry').forEach(e => e.classList.remove('sel')); }
 $('#dwin-catch').onclick = closeWin;
 function dayLog() { if (!S.log || S.log.d !== today()) S.log = { d: today(), read: [], right: [] }; return S.log; }
-// Home: hello, today's slow prompt with both ways to post, this month, a few mellows from others, what you posted so far
+// Home: hello, today's slow prompt with both ways to post, this month, the latest mellows from others, what you posted so far
 const dayNo = () => Math.floor(parse(today()).getTime() / 864e5);
 const TICK = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
 const CHEV = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
