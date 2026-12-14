@@ -476,18 +476,41 @@ R.burn = (isBack, o) => {
   };
   burnRaf = requestAnimationFrame(step);
 };
-// the note on the record page catches fire at a corner and burns to ash, quickly
+// the note on the record page catches fire at a corner: a ragged, glowing edge eats the paper, ash blows away
 function burnHere(done) {
-  const n = $('#rec-note'), wrap = $('#s-record'); $('#b-go').disabled = true;
+  const n = $('#rec-note'), wrap = $('#rec-ash'); $('#b-go').disabled = true;
   if (getComputedStyle(n).display === 'none') return done();
-  n.style.setProperty('--r', '-10%'); n.classList.add('burning');
-  const T = 1800, t0 = performance.now() + 150; let last = 0;
+  const W = Math.ceil(n.offsetWidth), H = Math.ceil(n.offsetHeight), D = Math.hypot(W, H), ox = W * .3, oy = H * 1.12;
+  const cv = document.createElement('canvas'), mk = document.createElement('canvas'); cv.width = mk.width = W; cv.height = mk.height = H; cv.className = 'rburn'; n.appendChild(cv);
+  const cx = cv.getContext('2d'), mx = mk.getContext('2d'), img = cx.createImageData(W, H), msk = mx.createImageData(W, H);
+  // a few layers of soft noise make the burning edge ragged instead of a clean circle
+  const noise = sc => { const gw = Math.ceil(W / sc) + 2, gh = Math.ceil(H / sc) + 2, g = Float32Array.from({ length: gw * gh }, Math.random);
+    return (x, y) => { const fx = x / sc, fy = y / sc, i = fx | 0, j = fy | 0, u = fx - i, v = fy - j, s = t => t * t * (3 - 2 * t), a = g[j * gw + i], b = g[j * gw + i + 1], c = g[(j + 1) * gw + i], d = g[(j + 1) * gw + i + 1];
+      return a + (b - a) * s(u) + (c - a) * s(v) + (a - b - c + d) * s(u) * s(v); }; };
+  const n1 = noise(56), n2 = noise(18), n3 = noise(6), base = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) base[y * W + x] = Math.hypot(x - ox, y - oy) / D + (n1(x, y) - .5) * .32 + (n2(x, y) - .5) * .12 + (n3(x, y) - .5) * .05;
+  n.style.webkitMaskSize = n.style.maskSize = '100% 100%'; n.style.webkitMaskRepeat = n.style.maskRepeat = 'no-repeat';
+  const T = 3000, t0 = performance.now() + 200; let last = 0;
+  const paint = t => {
+    const o = img.data, m = msk.data;
+    for (let i = 0, k = 0; i < base.length; i++, k += 4) {
+      const v = base[i] - t;
+      if (v < 0) { m[k + 3] = 0; o[k + 3] = 0; continue; }
+      m[k + 3] = 255;
+      if (v < .012) { o[k] = 34; o[k + 1] = 24; o[k + 2] = 20; o[k + 3] = 255; } // charred rim
+      else if (v < .04) { const f = .75 + Math.random() * .25, e = (v - .012) / .028; o[k] = 255 * f; o[k + 1] = (90 + 110 * e) * f; o[k + 2] = (20 + 60 * e) * f; o[k + 3] = 235 - 80 * e; } // glowing embers
+      else if (v < .13) { const e = (v - .04) / .09; o[k] = 110; o[k + 1] = 62; o[k + 2] = 30; o[k + 3] = 150 * (1 - e) * (1 - e); } // scorched, browned paper
+      else o[k + 3] = 0;
+    }
+    cx.putImageData(img, 0, 0); mx.putImageData(msk, 0, 0);
+    const url = `url(${mk.toDataURL()})`; n.style.webkitMaskImage = n.style.maskImage = url;
+  };
+  const end = () => { n.style.visibility = 'hidden'; burnT = setTimeout(() => { n.removeChild(cv); ['webkitMaskImage', 'maskImage', 'webkitMaskSize', 'maskSize', 'webkitMaskRepeat', 'maskRepeat', 'visibility'].forEach(k => n.style[k] = ''); wrap.textContent = ''; done(); }, 1100); }; // let the last ash blow away
   const step = now => {
-    const p = Math.max(0, (now - t0) / T), e = p < 1 ? p * p * (3 - 2 * p) : 1, r = -10 + e * 150;
-    n.style.setProperty('--r', r + '%');
-    if (p > 0 && p < 1 && now - last > 24) { last = now; flakes(n, wrap, r); }
-    if (p < 1) burnRaf = requestAnimationFrame(step);
-    else burnT = setTimeout(() => { n.classList.remove('burning'); n.style.removeProperty('--r'); $$('#s-record .flake').forEach(f => f.remove()); done(); }, 350);
+    const p = Math.max(0, (now - t0) / T), e = p < 1 ? p * p * (3 - 2 * p) : 1, t = -.08 + e * 1.45;
+    paint(t);
+    if (p > 0 && p < 1 && now - last > 28) { last = now; flakes(n, wrap, Math.max(0, t) * 100); }
+    if (p < 1) burnRaf = requestAnimationFrame(step); else end();
   };
   burnRaf = requestAnimationFrame(step);
 }

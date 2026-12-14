@@ -177,7 +177,7 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 .rec button{position:absolute;inset:14%;border-radius:50%;background:var(--ink);color:var(--sheet);font-weight:700;font-size:22px;transition:inset .3s,border-radius .3s}
 .rec.on button{inset:33%;border-radius:18%;font-size:0}
 .waves{position:absolute;left:0;right:0;bottom:0;height:52%;overflow:hidden;pointer-events:none;color:#8F8680;z-index:0}
-#s-record>:not(.waves){position:relative;z-index:1}
+#s-record>:not(.waves){position:relative;z-index:1}#s-record>#rec-ash{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5}
 #s-record .waves{display:none}
 #s-record{background:linear-gradient(180deg,#F2E6E3,#E3CECA 55%,#C7A9A4)}#s-record .iosbar{background:transparent;border-bottom-color:rgba(58,46,43,.12)}
 #b-go{background:var(--ink);color:var(--sheet)}#b-go[disabled]{background:rgba(58,46,43,.35);color:rgba(250,243,225,.85)}
@@ -215,6 +215,7 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 </style>
 <!-- 06b New bummer – record and title -->
 <section class="screen nav-pad" id="s-record">
+  <div class="rash" id="rec-ash" aria-hidden="true"></div>
   <div class="waves" id="waves" aria-hidden="true"></div>
   <div class="motes" aria-hidden="true"><b style="--i:0"></b><b style="--i:1"></b><b style="--i:2"></b><b style="--i:3"></b><b style="--i:4"></b><b style="--i:5"></b><b style="--i:6"></b><b style="--i:7"></b><b style="--i:8"></b><b style="--i:9"></b><b style="--i:10"></b><b style="--i:11"></b></div>
   <div class="kw" id="kw" aria-hidden="true"></div>
@@ -249,7 +250,7 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 #s-record.done .recarea{gap:10px!important}
 #s-record.done .rnote{display:flex;animation:noteIn .6s cubic-bezier(.2,.9,.3,1.2)}
 .rnote.burning{-webkit-mask:radial-gradient(circle at 30% 112%,transparent var(--r),#000 calc(var(--r) + 1.5%));mask:radial-gradient(circle at 30% 112%,transparent var(--r),#000 calc(var(--r) + 1.5%));animation:none}
-.rnote .char,.rnote .glowe{display:none}.rnote.burning .char,.rnote.burning .glowe{display:block}
+.rnote .char,.rnote .glowe{display:none!important}.rnote .rburn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.rnote.burning .char,.rnote.burning .glowe{display:block}
 .rnote .char{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 30% 112%,transparent calc(var(--r) + .2%),#3A2E2B calc(var(--r) + .6%),#C2501E calc(var(--r) + 1.6%),#F3AC86 calc(var(--r) + 3.5%),#F4D9BD calc(var(--r) + 6%),#FAF3E1 calc(var(--r) + 9%),rgba(250,243,225,0) calc(var(--r) + 12%))}
 .rnote .glowe{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 30% 112%,transparent calc(var(--r) - .2%),rgba(255,170,90,.95) calc(var(--r) + .6%),transparent calc(var(--r) + 2.2%));filter:blur(1.5px)}
 @keyframes noteIn{from{opacity:0;transform:translateY(24px) rotate(2deg) scale(.94)}}
@@ -966,16 +967,16 @@ html.native-tabs{--nav:0px;--float:0px}html.native-tabs .nav{display:none!import
 </div>
 <div class="rotate"><div><div class="weed-ic" style="width:80px;height:80px;margin:0 auto 12px;color:var(--ink)"></div><p style="margin:0;font-weight:600;font-size:18px">Turn your phone upright.</p><p class="small" style="margin:4px 0 0">Tumbleweed only rolls one way.</p></div></div>
 
-<script src="stories/friendship.js?v=102"></script>
-<script src="stories/family.js?v=102"></script>
-<script src="stories/arts-and-crafts.js?v=102"></script>
-<script src="stories/nature.js?v=102"></script>
-<script src="stories/love.js?v=102"></script>
-<script src="stories/sanctuary.js?v=102"></script>
-<script src="bummers.js?v=102"></script>
-<script src="data.js?v=102"></script>
-<script src="keyboard.js?v=102"></script>
-<script src="motion.js?v=102"></script>
-<script src="app.js?v=102"></script>
+<script src="stories/friendship.js?v=103"></script>
+<script src="stories/family.js?v=103"></script>
+<script src="stories/arts-and-crafts.js?v=103"></script>
+<script src="stories/nature.js?v=103"></script>
+<script src="stories/love.js?v=103"></script>
+<script src="stories/sanctuary.js?v=103"></script>
+<script src="bummers.js?v=103"></script>
+<script src="data.js?v=103"></script>
+<script src="keyboard.js?v=103"></script>
+<script src="motion.js?v=103"></script>
+<script src="app.js?v=103"></script>
 </body>
 </html>
