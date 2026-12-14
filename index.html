@@ -173,16 +173,18 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 .rec svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .rec circle{fill:none;stroke-width:7}
 .rec .track{stroke:var(--surf)}
-.rec .left{stroke:#5E8C4A;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
-.rec button{position:absolute;inset:14%;border-radius:50%;background:#5E8C4A;color:#fff;font-weight:700;font-size:22px;transition:inset .3s,border-radius .3s}
+.rec .left{stroke:#8F8680;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+.rec button{position:absolute;inset:14%;border-radius:50%;background:#8F8680;color:#fff;font-weight:700;font-size:22px;transition:inset .3s,border-radius .3s}
 .rec.on button{inset:33%;border-radius:18%;font-size:0}
-.waves{position:absolute;left:0;right:0;bottom:0;height:52%;overflow:hidden;pointer-events:none;color:#5E8C4A;z-index:0}
+.waves{position:absolute;left:0;right:0;bottom:0;height:52%;overflow:hidden;pointer-events:none;color:#8F8680;z-index:0}
 #s-record>:not(.waves){position:relative;z-index:1}
+#s-record .waves{display:none}
+#s-record{background:radial-gradient(120% 75% at 50% 100%,#B3ABA4,#D9D2CB 50%,#ECE7E1)}
 .waves svg{width:200%;height:100%;display:block;transform-origin:50% 100%;transform:scaleY(var(--amp,.35));transition:transform .18s ease-out}
 .waves path{fill:currentColor;opacity:.16;animation:drift 7s linear infinite}
 .waves path:nth-child(2){opacity:.13;animation-duration:4.5s}.waves path:nth-child(3){opacity:.1;animation-duration:11s}
 @keyframes drift{to{transform:translateX(-400px)}}
-.rec{color:#5E8C4A}
+.rec{color:#8F8680}
 .rec .ripple{position:absolute;inset:4%;border-radius:50%;border:2px solid currentColor;opacity:0;pointer-events:none}
 .rec.on .ripple{animation:ripple 2.4s ease-out infinite}.rec.on .ripple+.ripple{animation-delay:1.2s}
 @keyframes ripple{from{transform:scale(1);opacity:.55}to{transform:scale(1.4);opacity:0}}
@@ -192,7 +194,7 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 @keyframes kwpop{to{transform:translate(-50%,-50%) scale(1);opacity:.85}}
 #s-record>.kw{position:absolute;z-index:0}
 /* recording: little motes rise from the waves */
-.motes{position:absolute;left:0;right:0;bottom:0;height:60%;overflow:hidden;pointer-events:none;z-index:0;color:#5E8C4A}
+.motes{position:absolute;left:0;right:0;bottom:0;height:60%;overflow:hidden;pointer-events:none;z-index:0;color:#8F8680}
 #s-record>.motes{position:absolute;z-index:0}
 .motes b{position:absolute;bottom:-12px;left:calc(var(--i) * 8.3% + 2%);width:calc(6px + var(--i) % 4 * 3px);aspect-ratio:1;border-radius:50%;background:currentColor;opacity:0}
 #s-record.recing .motes b{animation:mote calc(3.2s + var(--i) % 5 * .7s) ease-in calc(var(--i) * -.45s) infinite}

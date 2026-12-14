@@ -418,7 +418,7 @@ async function startRec() {
   untint();
   const over = (el, frames) => tint.push(el.animate(frames, { duration: MAX_MS, fill: 'forwards' }));
   // green blends into orange across the first half, orange into red across the second
-  const G = '#5E8C4A', O = '#E07B24', Rd = '#C22F22';
+  const G = '#8F8680', O = '#E07B24', Rd = '#C22F22';
   const mix = k => [{ [k]: G, offset: 0 }, { [k]: O, offset: .5 }, { [k]: Rd, offset: 1 }];
   over($('#rec-ring'), mix('stroke'));
   over($('#rec-ring'), [{ strokeDashoffset: 0 }, { strokeDashoffset: -100 }]);
