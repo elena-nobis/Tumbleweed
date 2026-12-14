@@ -326,7 +326,7 @@ function heardText(t) {
 function hearing(t) { for (const w of words(t)) if (w.length > 5 && !kwShown.includes(w)) popWord(w); }
 let txFinal = '', txLive = '', txReal = false;
 function showTx() { const el = $('#rec-tx'); if (el) el.innerHTML = esc(txFinal) + (txLive ? ' <em>' + esc(txLive) + '</em>' : ''); }
-const recNote = t => { const l = $('#rec-label'); if (recTimer) l.textContent = t; };
+const recNote = () => {}; // the label always says just Listening…
 function startSpeech() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { recNote('Listening… (this browser can’t show your words)'); return; }
@@ -399,7 +399,7 @@ function resumeRec() {
   paused = false;
   if (rec && rec.state === 'paused') { rec.resume(); listen(recStream); } else amp(.65);
   tint.forEach(a => a.play()); recAt = Date.now();
-  recTimer = setTimeout(() => stopRec(), recLeft); recUI(true);
+  recTimer = setTimeout(() => {}, 2147483647); recUI(true);
   startSpeech();
   if (demo && !txReal) demoGo();
 }
@@ -418,15 +418,12 @@ async function startRec() {
   untint();
   const over = (el, frames) => tint.push(el.animate(frames, { duration: MAX_MS, fill: 'forwards' }));
   // green blends into orange across the first half, orange into red across the second
-  const G = '#8F8680', O = '#E07B24', Rd = '#C22F22';
+  const G = '#3A2E2B', O = '#3A2E2B', Rd = '#3A2E2B'; // the button and its ring stay black
   const mix = k => [{ [k]: G, offset: 0 }, { [k]: O, offset: .5 }, { [k]: Rd, offset: 1 }];
   over($('#rec-ring'), mix('stroke'));
-  over($('#rec-ring'), [{ strokeDashoffset: 0 }, { strokeDashoffset: -100 }]);
   over($('#rec-btn'), mix('backgroundColor'));
-  over($('#waves'), mix('color'));
   over($('#rec'), mix('color'));
-  over($('#s-record .motes'), mix('color'));
-  recAt = Date.now(); recTimer = setTimeout(() => stopRec(), MAX_MS); recUI(true); startDemo(); startSpeech(); // real words where the browser can hear them, made-up ones otherwise
+  recAt = Date.now(); recTimer = setTimeout(() => {}, 2147483647); recUI(true); startDemo(); startSpeech(); // real words where the browser can hear them, made-up ones otherwise
 }
 function stopRec(silent) {
   const was = !!recTimer || paused; clearTimeout(recTimer); recTimer = null; paused = false;
@@ -448,7 +445,7 @@ function post(p, o = {}) {
   S.posts.push(p); S.checkin = today();
   if (rolling() >= 7 && S.coinDay !== today()) { S.coins++; S.coinDay = today(); }
   save();
-  if (p.kind === 'b' && o.burn != null) { go('burn', { reset: true, p, text: o.burn }); return; } // a bummer: the note itself burns
+  if (p.kind === 'b' && o.burn != null) { burnHere(() => go('home', { reset: true })); return; } // a bummer: the note burns right where you read it, then Home
   go('streak', { reset: true, kind: p.kind }); // every post gets its tumbleweed: rolling or burning
 }
 R.streak = (isBack, o) => {
@@ -479,6 +476,45 @@ R.burn = (isBack, o) => {
   };
   burnRaf = requestAnimationFrame(step);
 };
+// the note on the record page catches fire at a corner: a ragged, glowing edge eats the paper, ash blows away
+function burnHere(done) {
+  const n = $('#rec-note'), wrap = $('#rec-ash'); $('#b-go').disabled = true;
+  if (getComputedStyle(n).display === 'none') return done();
+  const W = Math.ceil(n.offsetWidth), H = Math.ceil(n.offsetHeight), D = Math.hypot(W, H), ox = W * .3, oy = H * 1.12;
+  const q = 2, w = Math.ceil(W / q), h = Math.ceil(H / q); // drawn at half size and stretched: much lighter on phones (iPhone above all)
+  const cv = document.createElement('canvas'), mk = document.createElement('canvas'); cv.width = mk.width = w; cv.height = mk.height = h; cv.className = 'rburn'; n.appendChild(cv);
+  const cx = cv.getContext('2d'), mx = mk.getContext('2d'), img = cx.createImageData(w, h), msk = mx.createImageData(w, h);
+  // a few layers of soft noise make the burning edge ragged instead of a clean circle
+  const noise = sc => { const gw = Math.ceil(W / sc) + 2, gh = Math.ceil(H / sc) + 2, g = Float32Array.from({ length: gw * gh }, Math.random);
+    return (x, y) => { const fx = x / sc, fy = y / sc, i = fx | 0, j = fy | 0, u = fx - i, v = fy - j, s = t => t * t * (3 - 2 * t), a = g[j * gw + i], b = g[j * gw + i + 1], c = g[(j + 1) * gw + i], d = g[(j + 1) * gw + i + 1];
+      return a + (b - a) * s(u) + (c - a) * s(v) + (a - b - c + d) * s(u) * s(v); }; };
+  const n1 = noise(56), n2 = noise(18), n3 = noise(6), base = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const X = x * q, Y = y * q; base[y * w + x] = Math.hypot(X - ox, Y - oy) / D + (n1(X, Y) - .5) * .32 + (n2(X, Y) - .5) * .12 + (n3(X, Y) - .5) * .05; }
+  n.style.webkitMaskSize = n.style.maskSize = '100% 100%'; n.style.webkitMaskRepeat = n.style.maskRepeat = 'no-repeat';
+  const T = 3000, t0 = performance.now() + 200; let last = 0;
+  const paint = t => {
+    const o = img.data, m = msk.data;
+    for (let i = 0, k = 0; i < base.length; i++, k += 4) {
+      const v = base[i] - t;
+      if (v < 0) { m[k + 3] = 0; o[k + 3] = 0; continue; }
+      m[k + 3] = 255;
+      if (v < .012) { o[k] = 34; o[k + 1] = 24; o[k + 2] = 20; o[k + 3] = 255; } // charred rim
+      else if (v < .04) { const f = .75 + Math.random() * .25, e = (v - .012) / .028; o[k] = 255 * f; o[k + 1] = (90 + 110 * e) * f; o[k + 2] = (20 + 60 * e) * f; o[k + 3] = 235 - 80 * e; } // glowing embers
+      else if (v < .13) { const e = (v - .04) / .09; o[k] = 110; o[k + 1] = 62; o[k + 2] = 30; o[k + 3] = 150 * (1 - e) * (1 - e); } // scorched, browned paper
+      else o[k + 3] = 0;
+    }
+    cx.putImageData(img, 0, 0); mx.putImageData(msk, 0, 0);
+    const url = `url(${mk.toDataURL()})`; n.style.webkitMaskImage = n.style.maskImage = url;
+  };
+  const end = () => { n.style.visibility = 'hidden'; burnT = setTimeout(() => { n.removeChild(cv); ['webkitMaskImage', 'maskImage', 'webkitMaskSize', 'maskSize', 'webkitMaskRepeat', 'maskRepeat', 'visibility'].forEach(k => n.style[k] = ''); wrap.textContent = ''; done(); }, 1100); }; // let the last ash blow away
+  const step = now => {
+    const p = Math.max(0, (now - t0) / T), e = p < 1 ? p * p * (3 - 2 * p) : 1, t = -.08 + e * 1.45;
+    paint(t);
+    if (p > 0 && p < 1 && now - last > 28) { last = now; flakes(n, wrap, Math.max(0, t) * 100); }
+    if (p < 1) burnRaf = requestAnimationFrame(step); else end();
+  };
+  burnRaf = requestAnimationFrame(step);
+}
 function flakes(n, wrap, r) {
   const b = n.getBoundingClientRect(), w0 = wrap.getBoundingClientRect();
   const cx = b.left + b.width * .3, cy = b.top + b.height * 1.12, R0 = Math.hypot(b.width, b.height) * r / 100 * 1.0;
@@ -510,7 +546,7 @@ const catChip = p => p.cat ? `<span class="cat-ic" style="width:18px;height:18px
 const MARK = '<svg class="mark" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.5h12v15l-6-4.5-6 4.5Z" fill="currentColor"/></svg>', MARK0 = MARK.replace('fill="currentColor"', 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"');
 // each tab: the day, a dot for mellow and one for bummer (full when you posted one), the latest title and a bookmark if you saved something
 const ASHPIC = '<svg class="ashpic" viewBox="0 0 104 88" aria-hidden="true" fill="none" stroke-linecap="round"><path d="M46 44c-5-5 3-9-1-15s3-10 0-16" stroke="#8d847d" stroke-width="1.8" opacity=".45"/><path d="M60 46c4-6-3-8 1-14" stroke="#8d847d" stroke-width="1.8" opacity=".3"/><path d="M10 80c3-4 7-5 10-8 3-2 4-6 8-7s6 1 9-2 6-6 10-5 5 4 9 3 6-3 9-1 3 5 7 6 6 2 8 5 6 5 9 9z" fill="#a39992"/><path d="M24 80c3-3 6-6 10-7s5-3 9-4 6 1 9 0 5-2 8 0 4 4 7 5 5 3 7 6z" fill="#857b74"/><path d="M38 74l4-3 3 2M58 72l3-2 4 3M48 77l3-2" stroke="#3A2E2B" stroke-width="1.6" opacity=".45"/><circle cx="52" cy="75" r="2.4" fill="#D9793F" opacity=".85"/><circle cx="63" cy="77" r="1.5" fill="#E9A060" opacity=".75"/><g fill="#a39992"><circle cx="16" cy="70" r="1.4"/><circle cx="88" cy="66" r="1.2"/><circle cx="80" cy="56" r="1"/><circle cx="26" cy="60" r=".9"/><circle cx="94" cy="76" r="1.5"/><circle cx="6" cy="78" r="1.2"/></g></svg>';
-const burned = p => !!(S.burned && S.burned[p.id]);
+const burned = p => p.kind === 'b'; // every bummer is burnt: only ashes stay
 const row = (d, ps) => { const p = ps[ps.length - 1], dt = parse(d), m = ps.some(x => x.kind === 'm'), bs = ps.filter(x => x.kind === 'b'), b = bs.length, ash = b && bs.every(burned);
   return `<button class="entry${p.feel === 'cute' ? ' loved' : ''}${burned(p) ? ' ash' : ''}" data-d="${d}" aria-label="${esc(longDay(d))}"><small>${WEEK[dt.getDay()].slice(0, 3)} ${dt.getDate()}</small><span class="dots">${m ? '<i class="dot m on"></i>' : ''}${b ? `<i class="dot b on${ash ? ' ash' : ''}"></i>` : ''}</span><strong>${esc(p.title)}</strong></button>`; };
 // prototype: what you read, liked and saved each day is made up, the same for a given day every time
@@ -663,14 +699,13 @@ const TICK = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke
 const CHEV = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
 const ARROW = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const SMALLHEART = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14S1.5 10 1.5 5.6A3.4 3.4 0 0 1 8 4a3.4 3.4 0 0 1 6.5 1.6C14.5 10 8 14 8 14Z" fill="currentColor"/></svg>';
-const PEEK_TINT = ['#F2C9A9', '#DCD3AE', '#F4D9BD'];
+const PEEK_TINT = ['#F2C9A9']; // every latest mellow in the same peach
 let homePeek = [], homePrompt = 0;
 R.home = () => {
   const t = today(), mon = t.slice(0, 7);
   $('#h-name').textContent = S.nick && S.nick !== 'You' ? S.nick : 'User'; // "Hello, User" until you give yourself a name
-  { const w = $('.hwave'); w.classList.remove('hi'); void w.offsetWidth; w.classList.add('hi'); } // the hand waves each time you come to Home
+  homePrompt = dayNo() % D.PROMPTS.length; { const hp = $('#h-prompt'); if (hp) hp.textContent = D.PROMPTS[homePrompt]; } // a new prompt each day
   { const bs = S.posts.filter(x => x.kind === 'b' && x.date === t); $('.hc-p.b').classList.toggle('ash', bs.length > 0 && bs.every(burned)); } // a bummer let go today: the box turns to ash
-  homePrompt = dayNo() % D.PROMPTS.length; $('#h-prompt').textContent = D.PROMPTS[homePrompt]; // a new prompt each day
   // this month: the days you posted, and how close the next animal is
   const days = new Set(S.posts.filter(p => p.date.startsWith(mon) && p.date <= t).map(p => p.date)).size;
   const ai = D.DRIFT.findIndex(x => x[0] === S.animal), nx = D.DRIFT[ai + 1], n = S.praiseTotal || 0;
@@ -1055,11 +1090,11 @@ R.post = () => {
   const on = !!S.praised[p.id];
   S.kept = S.kept || {}; const kept = !!S.kept[p.id];
   $('#s-post').style.setProperty('--pt', catTint(p.cat));
-  $('#post').innerHTML = `<article class="post"><div class="pk"><span class="av">${animal(p.animal)}</span><span class="cat-ic">${catIcon(p.cat)}</span>${esc(p.cat)}</div><div class="post-h"><h2>${esc(p.title)}</h2></div><p>${esc(p.body)}</p></article><div class="pacts"><button class="ron${on ? ' on' : ''}" id="praise" aria-pressed="${on}" aria-label="Right on">${HEART}<span class="ron-t">Right on</span></button><button class="keep${kept ? ' on' : ''}" id="keep" aria-pressed="${kept}" aria-label="Save this mellow">${kept ? MARK : MARK0}</button></div>`;
+  $('#post').innerHTML = `<article class="post"><div class="pk"><span class="av">${animal(p.animal)}</span><span class="cat-ic">${catIcon(p.cat)}</span>${esc(p.cat)}</div><div class="post-h"><h2>${esc(p.title)}</h2></div><p>${esc(p.body)}</p></article><div class="pacts"><button class="ron${on ? ' on' : ''}" id="praise" aria-pressed="${on}" aria-label="Right on">${HEART}<span class="ron-t">Right on</span></button><button class="keep${kept ? ' on' : ''}" id="keep" aria-pressed="${kept}" aria-label="Save this mellow">${kept ? MARK : MARK0}<span>${kept ? 'Saved' : 'Save'}</span></button></div>`;
   $('#post').scrollTop = 0;
   // the bookmark in the corner keeps the mellow in your Saved
   $('#keep').onclick = () => {
-    const k = $('#keep'), mark = on => { k.classList.toggle('on', on); k.setAttribute('aria-pressed', on); k.innerHTML = on ? MARK : MARK0; };
+    const k = $('#keep'), mark = on => { k.classList.toggle('on', on); k.setAttribute('aria-pressed', on); k.innerHTML = (on ? MARK : MARK0) + `<span>${on ? 'Saved' : 'Save'}</span>`; };
     if (S.kept[p.id]) { delete S.kept[p.id]; if (S.inFolder) delete S.inFolder[p.id]; save(); mark(false); toast('Removed from Saved.'); return; }
     saveSheet(p, () => mark(true));
   };
@@ -1067,15 +1102,18 @@ R.post = () => {
     const b = $('#praise');
     // like a like: tap to colour it in, tap again to take it back; you stay on the mellow
     if (S.praised[p.id]) {
-      delete S.praised[p.id]; { const lg = dayLog(); lg.right = lg.right.filter(x => x !== p.id); } save(); b.classList.remove('on'); b.setAttribute('aria-pressed', false); b.blur(); return;
+      delete S.praised[p.id]; { const lg = dayLog(); lg.right = lg.right.filter(x => x !== p.id); } save(); b.classList.remove('on'); b.setAttribute('aria-pressed', false); ronText(b, p, false); b.blur(); return;
     }
-    S.praised[p.id] = true; { const lg = dayLog(); if (!lg.right.includes(p.id)) lg.right.push(p.id); } save(); b.classList.add('on'); b.setAttribute('aria-pressed', true);
+    S.praised[p.id] = true; { const lg = dayLog(); if (!lg.right.includes(p.id)) lg.right.push(p.id); } save(); b.classList.add('on'); b.setAttribute('aria-pressed', true); ronText(b, p, true);
     // the Right on! moment: the animal cheers up for a second, then you're back on the same mellow
     const y = $('#yay'); $('#yay-ani').innerHTML = animal(p.animal, true) + RAYS;
     y.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => y.classList.add('show')));
     setTimeout(() => { y.classList.remove('show'); setTimeout(() => y.classList.remove('on'), 380); }, 1300);
   };
 };
+// how many others said right on: a steady made-up number per mellow (prototype)
+const ronBase = p => { let h = 0; for (const c of String(p.id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return 4 + h % 37; };
+const ronText = () => {}; // the button always just says Right on, no count
 const HEART = '<svg class="ron-heart" width="40" height="37" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5S2 14.4 2 7.6C2 4.5 4.4 2 7.4 2c2 0 3.6 1 4.6 2.7C13 3 14.6 2 16.6 2 19.6 2 22 4.5 22 7.6c0 6.8-10 12.9-10 12.9Z"/></svg>';
 const WARN = '<svg width="20" height="18" viewBox="0 0 22 20" aria-hidden="true"><path d="M11 1.5 21 18.5H1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 7.5v5M11 15v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const STOP = '<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 6v6.5M11 15.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
