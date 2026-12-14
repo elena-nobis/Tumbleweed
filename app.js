@@ -282,7 +282,7 @@ $('#waves').innerHTML = '<svg viewBox="0 0 800 200" preserveAspectRatio="none">'
 let ampNow = .35;
 const amp = v => { ampNow = +v; $('#waves').style.setProperty('--amp', v); $('#rec').style.setProperty('--amp', v); };
 // the ring of bars around the button, each one a little different, all moving with your voice
-$('#rec-bars').innerHTML = Array.from({ length: 36 }, (_, i) => `<i style="transform:rotate(${i * 10}deg)"><em></em></i>`).join('');
+if ($('#rec-bars')) $('#rec-bars').innerHTML = Array.from({ length: 36 }, (_, i) => `<i style="transform:rotate(${i * 10}deg)"><em></em></i>`).join('');
 let barsF = 0;
 function dance(fake) {
   cancelAnimationFrame(barsF);

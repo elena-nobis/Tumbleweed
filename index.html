@@ -191,15 +191,7 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 .kw span.big{font-size:17px}
 @keyframes kwpop{to{transform:translate(-50%,-50%) scale(1);opacity:.85}}
 #s-record>.kw{position:absolute;z-index:0}
-/* recording: the button breathes with your voice, a ring of bars dances around it, little motes rise from the waves */
-.rec .glow{position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(circle,currentColor 0,transparent 62%);opacity:0;transform:scale(.8);transition:opacity .4s;pointer-events:none}
-.rec.on .glow{opacity:calc(var(--amp,.35) * .32);transform:scale(calc(.75 + var(--amp,.35) * .45))}
-.rec .bars{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s}
-.rec.on .bars{opacity:1}
-.rec .bars i{position:absolute;left:calc(50% - 2px);top:0;width:4px;height:50%;transform-origin:50% 100%}
-.rec .bars em{position:absolute;left:0;bottom:calc(100% + 6px);width:4px;height:16px;border-radius:2px;background:currentColor;opacity:.55;transform-origin:50% 100%;transform:scaleY(var(--s,.2));transition:transform .09s linear}
-.rec.on button{transform:scale(calc(.86 + var(--amp,.35) * .26));transition:inset .3s,border-radius .3s,transform .1s ease-out}
-.rec.on .ripple{animation:ripple 2.4s ease-out infinite}.rec.on .ripple:nth-of-type(2){animation-delay:.8s}.rec.on .ripple:nth-of-type(3){animation-delay:1.6s}
+/* recording: little motes rise from the waves */
 .motes{position:absolute;left:0;right:0;bottom:0;height:60%;overflow:hidden;pointer-events:none;z-index:0;color:#5E8C4A}
 #s-record>.motes{position:absolute;z-index:0}
 .motes b{position:absolute;bottom:-12px;left:calc(var(--i) * 8.3% + 2%);width:calc(6px + var(--i) % 4 * 3px);aspect-ratio:1;border-radius:50%;background:currentColor;opacity:0}
@@ -225,7 +217,7 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
   <div class="iosbar"><button class="ib-back" data-back aria-label="Back"><svg width="13" height="21" viewBox="0 0 13 21" aria-hidden="true"><path d="M11 2 2.5 10.5 11 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="ib-t">Recording a bummer</h1></div>
   <div class="rechead" style="text-align:center"><h2 class="h2">Let it out.</h2><p class="sub">Your audio is never saved, only a short summary for you. Up to 3 minutes.</p></div>
   <div class="recarea" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center">
-    <div class="rec" id="rec"><span class="glow" aria-hidden="true"></span><div class="bars" id="rec-bars" aria-hidden="true"></div><i class="ripple"></i><i class="ripple"></i><i class="ripple"></i><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46"/><circle class="left" id="rec-ring" cx="50" cy="50" r="46" pathLength="100"/></svg><button id="rec-btn" aria-label="Record">Start</button></div>
+    <div class="rec" id="rec"><i class="ripple"></i><i class="ripple"></i><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46"/><circle class="left" id="rec-ring" cx="50" cy="50" r="46" pathLength="100"/></svg><button id="rec-btn" aria-label="Record">Start</button></div>
     <p id="rec-label" style="margin:0;font-weight:600;font-size:15px">Tap to record</p>
     <div class="rtx" id="rec-tx" aria-live="polite"></div>
     <article class="rnote" id="rec-note"><div class="rn-k"><i class="dot b"></i>What you said · only you</div><div class="rn-t" id="rec-note-t"></div><button type="button" class="rn-redo" id="rec-redo">Record again</button></article>
@@ -253,10 +245,10 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 /* the burn screen */
 #s-burn{background:radial-gradient(120% 70% at 50% 100%,#F4D9BD,var(--bg) 70%)}
 #s-burn .bwrap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center;position:relative}
-.bnote{position:relative;margin:0 6px;text-align:left;background:#FAF3E1;border-radius:6px 22px 6px 22px;padding:18px;box-shadow:0 12px 34px rgba(140,90,79,.22);transform:rotate(-1deg);--r:-10%}
+.bnote{position:relative;margin:0 6px;text-align:left;background:#FAF3E1;border-radius:6px 22px 6px 22px;padding:18px;filter:drop-shadow(0 12px 22px rgba(140,90,79,.22));transform:rotate(-1deg);--r:-10%;-webkit-mask:radial-gradient(circle at 30% 112%,transparent var(--r),#000 calc(var(--r) + 1.5%));mask:radial-gradient(circle at 30% 112%,transparent var(--r),#000 calc(var(--r) + 1.5%))}
 .bnote h3{margin:0 0 8px;font:400 20px "Young Serif",serif;color:var(--ink)}
 .bnote p{margin:0;font:400 16px/26px "Young Serif",serif;color:var(--ink);max-height:38vh;overflow:hidden}
-.bnote .paper{position:relative;-webkit-mask:radial-gradient(circle at 30% 112%,transparent var(--r),#000 calc(var(--r) + 1.5%));mask:radial-gradient(circle at 30% 112%,transparent var(--r),#000 calc(var(--r) + 1.5%))}
+.bnote .paper{position:relative}
 .bnote .char{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 30% 112%,transparent calc(var(--r) + .2%),#3A2E2B calc(var(--r) + .6%),#C2501E calc(var(--r) + 1.6%),#F3AC86 calc(var(--r) + 3.5%),#F4D9BD calc(var(--r) + 6%),#FAF3E1 calc(var(--r) + 9%),rgba(250,243,225,0) calc(var(--r) + 12%));-webkit-mask:radial-gradient(circle at 30% 112%,transparent var(--r),#000 calc(var(--r) + 1.5%));mask:radial-gradient(circle at 30% 112%,transparent var(--r),#000 calc(var(--r) + 1.5%))}
 .bnote .glowe{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 30% 112%,transparent calc(var(--r) - .2%),rgba(255,170,90,.95) calc(var(--r) + .6%),transparent calc(var(--r) + 2.2%));filter:blur(1.5px)}
 .flake{position:absolute;left:0;top:0;width:var(--s);height:var(--s);background:#857b74;border-radius:2px 40% 1px 50%;pointer-events:none;will-change:transform,opacity}
