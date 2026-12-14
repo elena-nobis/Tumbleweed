@@ -811,16 +811,18 @@ function showDay(d, i) {
 }
 // the You page scrolls as one: the header stays on top and shrinks with the scroll into a small panda + You
 const youHead = (() => {
-  const you = $('#s-you'), head = $('#s-you .ytop'), spacer = $('#yspacer'); let big = 0, small = 0;
+  const you = $('#s-you'), head = $('#s-you .ytop'), spacer = $('#yspacer'), far = $('#yfar'); let big = 0, small = 0, farH = 0;
   const paint = () => {
     const p = big > small ? Math.min(1, Math.max(0, you.scrollTop / (big - small))) : 0;
     you.style.setProperty('--p', p.toFixed(3)); you.classList.toggle('folded', p > .5);
     const h = big - (big - small) * p; head.style.height = h + 'px'; head.style.marginBottom = -h + 'px';
+    far.style.height = farH * (1 - p) + 'px';
   };
-  const measure = () => { // the header's full height, and its height at the end: the small panda + You row
-    you.style.setProperty('--p', 0); head.style.height = ''; head.style.marginBottom = '';
+  const measure = () => { // the header's full height (panda, You and So far), and its height at the end: the small panda + You row
+    you.style.setProperty('--p', 0); head.style.height = ''; head.style.marginBottom = ''; far.style.height = '';
+    farH = far.offsetHeight;
     big = head.offsetHeight; const top = parseFloat(getComputedStyle(head).paddingTop) - 26;
-    small = top + 10 + 36 + 10;
+    small = top + 10 + 36 + 10 + 22; // + the fade the rows dissolve into
     spacer.style.height = big + 'px'; head.style.marginBottom = -big + 'px';
     paint();
   };
