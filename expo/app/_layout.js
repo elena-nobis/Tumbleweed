@@ -90,12 +90,12 @@ function Tumbleweed() {
           <NativeTabs.Trigger.Label>You</NativeTabs.Trigger.Label>
         </NativeTabs.Trigger>
         <NativeTabs.Trigger name="index">
-          <NativeTabs.Trigger.Icon sf={{ default: 'house', selected: 'house.fill' }} />
+          <NativeTabs.Trigger.Icon src={require('../assets/tabs/mellows.png')} renderingMode="template" />
           <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
         </NativeTabs.Trigger>
         <NativeTabs.Trigger name="mellows">
-          <NativeTabs.Trigger.Icon src={require('../assets/tabs/mellows.png')} renderingMode="template" />
-          <NativeTabs.Trigger.Label>Mellows</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Icon sf={{ default: 'rectangle.grid.1x2', selected: 'rectangle.grid.1x2.fill' }} />
+          <NativeTabs.Trigger.Label>Feed</NativeTabs.Trigger.Label>
         </NativeTabs.Trigger>
       </NativeTabs>
       {/* the page sits above the tab screens and leaves the tab bar uncovered */}
