@@ -296,25 +296,41 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 #g-ash .ashpic{position:static;width:78px;height:66px}
 .g-gold,.g-gold svg{display:flex;width:44px;height:44px;flex:none}
 .guide .btn{width:100%;margin-top:8px}
-.kswitch{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:18px 0 12px;padding:5px;border-radius:99px;background:var(--sheet);box-shadow:0 6px 18px rgba(58,46,43,.1),inset 0 0 0 1px var(--line);flex:none;touch-action:none;user-select:none;-webkit-user-select:none}
-.kswitch .thumb{position:absolute;left:5px;top:5px;bottom:5px;width:calc(50% - 5px);border-radius:99px;background:var(--ink);transform:translateX(calc(var(--k,0) * 100%));transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
-.kswitch.drag .thumb{transition:none}
-.kswitch button{position:relative;min-height:48px;font-weight:700;font-size:16px;color:var(--ink3);transition:color .25s}
-.kswitch button[aria-selected="true"]{color:var(--bg)}
-.makers{display:flex;gap:var(--m);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1 * var(--m));padding:0 var(--m) 4px;scroll-padding:0 var(--m);flex:none}
-.makers::-webkit-scrollbar{display:none}
-.makers .maker{flex:0 0 100%;scroll-snap-align:start;transition:opacity .3s,transform .3s}
-.makers .maker.dim{opacity:.45;transform:scale(.96)}
-.maker{display:flex;flex-direction:column;justify-content:space-between;gap:6px;text-align:left;height:250px;border-radius:24px;padding:20px;box-shadow:0 2px 0 var(--line)}
-.maker.m{background:linear-gradient(180deg,#F6BE9B,var(--sheet) 90%)}.maker.b{background:linear-gradient(180deg,#7A4A40,var(--deep) 45%,#C49485 100%);color:var(--bg)}
-.maker .k{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.maker.b .dot{background:var(--bg)}
-.maker b{display:block;margin-bottom:6px;font:400 28px/1.15 "Young Serif",Georgia,serif}
-.maker small{font-size:14px;opacity:.8}
-.maker .go{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;transition:transform .15s}.maker .go:active{transform:scale(.96)}
-.maker.b .go{background:var(--bg);color:var(--ink)}
 
 #s-home{overflow-y:auto;scrollbar-width:none}#s-home::-webkit-scrollbar{display:none}
+#s-home>*{flex:none}
+@font-face{font-family:Caveat;font-weight:500;font-display:swap;src:url(caveat-latin-500-normal.woff2) format("woff2")}
+.hhello{margin:28px 4px 18px}.hhello small{display:block;font-size:22px;color:var(--ink2);line-height:1.2}
+.hhello h1{margin:0 0 4px;font:400 44px/1.1 "Young Serif",Georgia,serif;overflow-wrap:anywhere}.hwave{display:inline-block;font-size:34px;transform-origin:70% 80%}
+.hhello p{margin:0;font-size:15px;color:var(--ink2)}
+.hprompt{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;padding:20px;background:var(--ink);color:var(--bg)}
+.hprompt .blob{position:absolute;z-index:-1;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(243,172,134,.55),rgba(243,172,134,0) 70%);pointer-events:none}
+.hprompt small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.hprompt h2{margin:8px 0 18px;font:400 27px/1.18 "Young Serif",Georgia,serif;min-height:64px}
+.hgo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hgo .go{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 6px;border-radius:99px;font-weight:700;font-size:14px;white-space:nowrap}
+.hgo .go.m{background:var(--orange);color:var(--ink)}.hgo .go.b{background:var(--deep);color:var(--sheet)}
+.hprompt p{margin:10px 0 0;font-size:12px;text-align:center;opacity:.7}
+.hmonth{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:14px;padding:14px 16px;border-radius:22px;background:var(--sheet);box-shadow:0 2px 0 var(--line)}
+.hmonth>b{font:400 40px/1 "Young Serif",Georgia,serif}.hmonth>span{font-size:13px;line-height:1.3;color:var(--ink2)}
+.hnext{margin-left:auto;display:flex!important;align-items:center;gap:8px;width:124px;flex:none}.hnext>i{width:34px;height:34px;flex:none;opacity:.4;filter:grayscale(1)}.hnext>i svg{width:100%;height:100%}.hnext>span{flex:1}
+.hnext small{display:block;font-size:12px;font-weight:700;color:var(--ink)}.hbar{display:block;height:5px;border-radius:9px;background:var(--surf);margin-top:4px;overflow:hidden}.hbar em{display:block;height:100%;border-radius:9px;background:var(--ink);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.hsec{display:flex;align-items:baseline;margin:26px 4px 12px}.hsec b{font:400 21px "Young Serif",Georgia,serif}
+.hsec button{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--ink2);padding:6px 0 6px 10px}
+.hpeek{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1 * var(--m));padding:0 var(--m) 4px;scroll-padding:0 var(--m)}.hpeek::-webkit-scrollbar{display:none}
+.hcard{flex:0 0 250px;scroll-snap-align:start;display:flex;flex-direction:column;text-align:left;border-radius:22px;padding:14px;background:var(--t)}
+.hcard .who{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600}.hcard .who i{width:26px;height:26px}.hcard .who i svg{width:100%;height:100%}
+.hcard h3{margin:8px 0 4px;font:400 19px/1.2 "Young Serif",Georgia,serif}
+.hcard p{margin:0 0 10px;font-size:13px;line-height:1.45;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hcard .ro{margin-top:auto;align-self:flex-start;display:inline-flex;gap:5px;align-items:center;font-size:12px;font-weight:700;color:var(--deep);background:rgba(250,243,225,.6);padding:3px 9px;border-radius:99px}
+.hcard .ro svg{width:13px;height:13px}.hcard .ro:not(.on) svg path{fill:none;stroke:currentColor;stroke-width:1.6}
+.hlist{background:var(--sheet);border-radius:22px;padding:4px 14px;box-shadow:0 2px 0 var(--line)}
+.hli{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink3)}.hli:last-child{border:0}
+.hli>span:not(.hck){flex:1}.hli b{display:block;font-size:15px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hli small{font-size:12px;color:var(--ink2)}
+.hck{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--orange);color:var(--ink)}.hck.b{background:var(--deep);color:var(--sheet)}.hck.ash{background:#a39992}
+.hempty{display:flex;gap:14px;align-items:center;padding:14px 0}.hempty i{display:flex;flex-direction:column;gap:6px}.hempty i::before,.hempty i::after,.hempty i b{content:"";width:22px;height:22px;border-radius:50%;border:1.5px dashed var(--ink3)}
+.hempty p{margin:0;font-size:14px;color:var(--ink2)}
+.hhand{display:block;margin:18px 0 0 10px;font:500 22px/1 Caveat,cursive;color:var(--clay);transform:rotate(-6deg);transform-origin:left}
 .pmini{display:grid;gap:6px;padding:10px 14px;border-radius:16px;background:var(--sheet);box-shadow:0 2px 0 var(--line);flex:none;margin-top:6px;font-size:12px}
 .pm-row{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:10px}
 .pm-l{font-weight:600;color:var(--ink2)}
@@ -338,30 +354,6 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .ti{width:42px;height:42px;border-radius:14px;background:rgba(255,250,240,.65);display:grid;place-items:center;flex:none}
 .ti svg{width:24px;height:24px}
 .ti.ani{padding:4px}.ti.ani svg{width:100%;height:100%}
-.quote{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start;width:100%;text-align:left;margin:12px 0 0;padding:14px;border-radius:20px;background:#E3C6B2;box-shadow:0 2px 0 rgba(58,46,43,.10);flex:none}
-.quote small{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
-.quote small em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;opacity:.8}
-.quote #h-quote-t{display:block;font:400 17px/1.35 "Young Serif",Georgia,serif;transition:opacity .25s}
-.quote.fade #h-quote-t{opacity:0}
-.maker .k{justify-content:flex-start}.maker .k .ti{margin-left:auto;width:46px;height:46px}
-.maker.b .k .ti{background:rgba(244,235,211,.14)}
-#h-today{margin-top:14px;flex:none}
-.hbox{position:relative;margin-top:14px;border-radius:24px;overflow:hidden;box-shadow:0 2px 0 var(--line);flex:none;animation:trise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:.2s}
-.hbox .kswitch{position:absolute;z-index:2;top:14px;left:14px;right:14px;margin:0;background:transparent;box-shadow:none}
-.hbox .kswitch button[aria-selected="false"]{color:color-mix(in srgb,rgba(58,46,43,.5),rgba(244,235,211,.75) calc(var(--k,0) * 100%))}
-.hbox .makers{margin:0;padding:0;gap:0;scroll-padding:0}
-.hbox .maker{height:310px;border-radius:0;padding:92px 20px 20px;box-shadow:none}
-.hbox .makers .maker.dim{opacity:1;transform:none}
-.htoday{position:relative;display:block;width:100%;text-align:left;padding:14px;border-radius:20px;background:var(--surf);box-shadow:0 2px 0 rgba(58,46,43,.10);--i:3}
-.htoday .hh{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.htoday .hh b{font:400 20px/1.2 "Young Serif",Georgia,serif}
-.htoday .new{margin-left:auto;padding:3px 9px;border-radius:99px;background:var(--ink);color:var(--sheet);font-size:12px;font-weight:700}
-.htoday .new.done{background:rgba(58,46,43,.12);color:var(--ink2)}
-.htoday .tl{width:100%;text-align:left;display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);margin-top:0;font-weight:600;font-size:15px}
-.htoday .hh+.tl{border-top:0}
-.htoday .tl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.htoday .tl small{color:var(--ink2);font-weight:500}
-.htoday .tl.empty{font-weight:500;color:var(--ink2);background:none;padding:2px 0 0;margin-top:0}
 .hlist .none{font-size:13px;color:var(--ink2);text-align:center;margin:14px 0}
 .nav .plus.here{background:var(--ink);color:var(--bg)}
 /* You: a day opens out of the corner of its tab */
@@ -394,16 +386,16 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 </style>
 <!-- Home: Today on top, how you're doing, then a slider to pick mellow or bummer -->
 <section class="screen nav-pad" id="s-home">
-  <div class="iosbar ib-sticky scrolled" id="h-bar"><h1 class="ib-t">Home</h1></div>
-  <div class="quote" id="h-quote" style="--i:0"><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5c.8 4.9 2.6 6.7 7.5 7.5-4.9.8-6.7 2.6-7.5 7.5-.8-4.9-2.6-6.7-7.5-7.5 4.9-.8 6.7-2.6 7.5-7.5ZM21.5 18.5c.4 2 1 2.6 3 3-2 .4-2.6 1-3 3-.4-2-1-2.6-3-3 2-.4 2.6-1 3-3Z"/></svg></span><div><small>How you’re doing</small><span id="h-quote-t"></span></div></div>
-  <div class="hbox">
-  <div class="kswitch" id="kswitch" role="tablist" aria-label="Mellow or bummer"><i class="thumb" id="kthumb"></i><button role="tab" data-k="0" aria-selected="true">Mellow</button><button role="tab" data-k="1" aria-selected="false">Bummer</button></div>
-  <div class="makers" id="makers">
-    <div class="maker m"><span><b>A good, slow moment</b><small>Write it, others can read it</small></span><button type="button" class="go" data-go="write">Write a mellow <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button></div>
-    <div class="maker b"><span><b>Get it off your chest</b><small>Say it, only you see it</small></span><button type="button" class="go" data-go="record">Record a bummer <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"/><path d="M3 8a5 5 0 0 0 10 0M8 13v2"/></svg></button></div>
-  </div>
-  </div>
-  <div id="h-today"></div>
+  <div class="hhello"><small>Hello,</small><h1><span id="h-name">User</span> <span class="hwave" aria-hidden="true">👋</span></h1><p>No rush today. One slow moment is enough.</p></div>
+  <div class="hprompt"><i class="blob" aria-hidden="true"></i><small>Today’s slow prompt</small><h2 id="h-prompt"></h2>
+    <div class="hgo"><button type="button" class="go m" id="h-write"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg> Write a mellow</button><button type="button" class="go b" data-go="record"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"/><path d="M3 8a5 5 0 0 0 10 0M8 13v2"/></svg> Record a bummer</button></div>
+    <p>Mellows are shared · bummers stay with you</p></div>
+  <button type="button" class="hmonth" data-go="drift"><b id="h-days">0</b><span id="h-days-t">days you stopped<br>to notice this month</span><span class="hnext"><i id="h-next-ani"></i><span><small id="h-next">Next: Sloth</small><span class="hbar"><em id="h-bar"></em></span></span></span></button>
+  <div class="hsec"><b>From the Mellows</b><button type="button" data-tab="mellows">See all <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+  <div class="hpeek" id="h-peek"></div>
+  <div class="hsec"><b>So far</b><button type="button" data-tab="you" id="h-count">Nothing yet</button></div>
+  <div class="hlist" id="h-sofar"></div>
+  <span class="hhand" aria-hidden="true">one moment<br>at a time</span>
 </section>
 
 <style>
@@ -867,16 +859,16 @@ html.native-tabs{--nav:0px;--float:0px}html.native-tabs .nav{display:none!import
 </div>
 <div class="rotate"><div><div class="weed-ic" style="width:80px;height:80px;margin:0 auto 12px;color:var(--ink)"></div><p style="margin:0;font-weight:600;font-size:18px">Turn your phone upright.</p><p class="small" style="margin:4px 0 0">Tumbleweed only rolls one way.</p></div></div>
 
-<script src="stories/friendship.js?v=94"></script>
-<script src="stories/family.js?v=94"></script>
-<script src="stories/arts-and-crafts.js?v=94"></script>
-<script src="stories/nature.js?v=94"></script>
-<script src="stories/love.js?v=94"></script>
-<script src="stories/sanctuary.js?v=94"></script>
-<script src="bummers.js?v=94"></script>
-<script src="data.js?v=94"></script>
-<script src="keyboard.js?v=94"></script>
-<script src="motion.js?v=94"></script>
-<script src="app.js?v=94"></script>
+<script src="stories/friendship.js?v=95"></script>
+<script src="stories/family.js?v=95"></script>
+<script src="stories/arts-and-crafts.js?v=95"></script>
+<script src="stories/nature.js?v=95"></script>
+<script src="stories/love.js?v=95"></script>
+<script src="stories/sanctuary.js?v=95"></script>
+<script src="bummers.js?v=95"></script>
+<script src="data.js?v=95"></script>
+<script src="keyboard.js?v=95"></script>
+<script src="motion.js?v=95"></script>
+<script src="app.js?v=95"></script>
 </body>
 </html>

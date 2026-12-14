@@ -17,11 +17,11 @@
   @keyframes mIn { from { opacity: 0; transform: translateY(16px) scale(.98) } }
 
   /* presses feel springy */
-  .btn, .go, .coin, .ysave, .prompt, .chip, .tile, #cat-rows [data-cat], #list [data-post], #months .entry, .ron, #keep, .quote {
+  .btn, .go, .coin, .ysave, .prompt, .chip, .tile, #cat-rows [data-cat], #list [data-post], #months .entry, .ron, #keep, .hcard, .hli, .hmonth {
     transition: transform .45s cubic-bezier(.34,1.56,.64,1), box-shadow .3s, background-color .25s;
   }
   .btn:active, .go:active, .coin:active, .ysave:active, .prompt:active, .chip:active, .tile:active,
-  #cat-rows [data-cat]:active, #list [data-post]:active, #months .entry:active, #keep:active, .quote:active {
+  #cat-rows [data-cat]:active, #list [data-post]:active, #months .entry:active, #keep:active, .hcard:active, .hli:active, .hmonth:active {
     transform: scale(.955); transition-duration: .12s;
   }
 
@@ -29,16 +29,11 @@
   .nav button.on i { animation: mHop .55s cubic-bezier(.34,1.56,.64,1) }
   @keyframes mHop { 40% { transform: translateY(-5px) scale(1.12) } }
 
-  /* a slow sunset glow moves inside the Home cards */
-  .hbox .maker { position: relative; isolation: isolate }
-  .hbox .maker::before {
-    content: ""; position: absolute; z-index: -1; width: 120%; aspect-ratio: 1; left: -10%; top: -45%;
-    border-radius: 50%; pointer-events: none; filter: blur(6px);
-    background: radial-gradient(circle at center, rgba(243,172,134,.75), rgba(243,172,134,0) 62%);
-    animation: mGlow 9s ease-in-out infinite alternate;
-  }
-  .hbox .maker.b::before { background: radial-gradient(circle at center, rgba(243,140,96,.55), rgba(243,140,96,0) 60%); animation-duration: 6s }
-  @keyframes mGlow { 0% { transform: translate(-18%, 0) scale(.9) } 50% { transform: translate(14%, 8%) scale(1.05) } 100% { transform: translate(-4%, 18%) scale(.95) } }
+  /* a slow sunset glow moves inside today's prompt; the hand waves hello */
+  .hprompt .blob { animation: mGlow 9s ease-in-out infinite alternate }
+  .hwave.hi { animation: mWave 1.4s ease-in-out .35s }
+  @keyframes mWave { 15%, 45% { transform: rotate(18deg) } 30%, 60% { transform: rotate(-10deg) } 75% { transform: none } }
+  @keyframes mGlow { 0% { transform: translate(0, 0) scale(.9) } 50% { transform: translate(-60%, 25%) scale(1.15) } 100% { transform: translate(-25%, 55%) scale(1) } }
 
   /* Right on: little sparks fly out of the heart */
   .m-spark { position: fixed; z-index: 90; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; pointer-events: none;
@@ -51,7 +46,7 @@
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   // what arrives one after the other on each screen
-  const ITEMS = '#cat-rows > *, #list > *, #list .locked > *, #months .entry, #h-today > *, .yhero, #drift .dstep, #drift-hero > *, #drift-sub > *, .fgrid > *, .dcard';
+  const ITEMS = '#cat-rows > *, #list > *, #list .locked > *, #months .entry, #s-home > *, #h-peek > *, .yhero, #drift .dstep, #drift-hero > *, #drift-sub > *, .fgrid > *, .dcard';
 
   window.TWMotion = (screen, how) => {
     if (still.matches || !screen) return;

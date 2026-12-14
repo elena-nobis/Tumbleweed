@@ -597,74 +597,51 @@ function saveSheet(p, done, title) {
 }
 function closeWin() { closePart(); $('#dwin')?.classList.remove('on'); $('#dwin-catch')?.classList.remove('on'); $$('.entry').forEach(e => e.classList.remove('sel')); }
 $('#dwin-catch').onclick = closeWin;
-// how you're doing so far: a few lines worked out from your own posts; one shows, tap for the next
-function progressLines() {
-  const t = today(), mon = t.slice(0, 7), dt = parse(t), prev = new Date(dt.getFullYear(), dt.getMonth() - 1, 1);
-  const pmon = prev.getFullYear() + '-' + String(prev.getMonth() + 1).padStart(2, '0'), monthName = MONTHS[dt.getMonth()];
-  const inMon = S.posts.filter(p => p.date.startsWith(mon)), inPrev = S.posts.filter(p => p.date.startsWith(pmon));
-  const m = inMon.filter(p => p.kind === 'm').length, b = inMon.filter(p => p.kind === 'b').length, days = new Set(inMon.map(p => p.date)).size;
-  const cats = {}; inMon.filter(p => p.kind === 'm').forEach(p => cats[p.cat] = (cats[p.cat] || 0) + 1);
-  const fav = Object.entries(cats).sort((x, y) => y[1] - x[1])[0];
-  const allM = S.posts.filter(p => p.kind === 'm').length, n = rolling(), praise = S.praiseTotal || 0;
-  const L = [];
-  if (inMon.length) L.push(`So far in ${monthName} you’ve posted ${inMon.length} time${inMon.length > 1 ? 's' : ''}: ${m} mellow${m === 1 ? '' : 's'} and ${b} bummer${b === 1 ? '' : 's'}. Nice going.`);
-  else L.push(`${monthName} is still a blank page. One small moment is enough to start.`);
-  if (days) L.push(`You showed up on ${days} day${days > 1 ? 's' : ''} this month. That’s ${days} moment${days > 1 ? 's' : ''} you stopped to notice.`);
-  if (inPrev.length && inMon.length) L.push(inMon.length >= inPrev.length ? `You’ve already matched last month’s ${inPrev.length} posts. Congrats.` : `Last month you posted ${inPrev.length} times. You’re at ${inMon.length}, no rush.`);
-  if (fav) L.push(`${fav[0]} is your favourite this month, with ${fav[1]} mellow${fav[1] > 1 ? 's' : ''}.`);
-  if (b) L.push(`You let out ${b} bummer${b > 1 ? 's' : ''} this month instead of carrying ${b > 1 ? 'them' : 'it'} around. Good for you.`);
-  L.push(n ? `You’ve been rolling for ${n} day${n > 1 ? 's' : ''} in a row. Keep it easy.` : 'Not rolling right now. Today is a fine day to start again.');
-  L.push(`${allM} mellows written since you started. That’s a lot of slow moments.`);
-  if (praise < 160) L.push(`${praise} Right on so far. ${160 - praise} more and the Sloth is yours.`);
-  return L;
-}
-let quoteN = null;
-function showQuote(next) {
-  const L = progressLines(), dn = Math.floor(parse(today()).getTime() / 864e5); quoteN = dn % L.length; // one line a day: it changes the next time you open the app on a new day
-  const q = $('#h-quote'); q.classList.add('fade');
-  setTimeout(() => { $('#h-quote-t').textContent = L[quoteN]; q.classList.remove('fade'); }, next ? 220 : 0);
-}
 function dayLog() { if (!S.log || S.log.d !== today()) S.log = { d: today(), read: [], right: [] }; return S.log; }
+// Home: hello, today's slow prompt with both ways to post, this month, a few mellows from others, what you posted so far
+const dayNo = () => Math.floor(parse(today()).getTime() / 864e5);
+const TICK = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+const CHEV = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
+const ARROW = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+const SMALLHEART = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14S1.5 10 1.5 5.6A3.4 3.4 0 0 1 8 4a3.4 3.4 0 0 1 6.5 1.6C14.5 10 8 14 8 14Z" fill="currentColor"/></svg>';
+const PEEK_TINT = ['#F2C9A9', '#DCD3AE', '#F4D9BD'];
+let homePeek = [], homePrompt = 0;
 R.home = () => {
-  const t = today(), m = byDate(), dt = parse(t), mon = addDays(t, -((dt.getDay() + 6) % 7));
-  const days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i));
-  showQuote(); // fresh numbers every time you come back
-  requestAnimationFrame(() => R.homeSlider && R.homeSlider());
-  // today's notes sit in one tab, like a day in the calendar; it opens into the same window
-  const mine = m[t] || [], p = mine[mine.length - 1], a = mine.some(x => x.kind === 'm'), b = mine.some(x => x.kind === 'b');
-  $('#h-today').innerHTML = `<div class="htoday"><span class="hh"><span class="ti"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="4.5"/><path d="M14 3.5v2.5M14 22v2.5M3.5 14H6M22 14h2.5M6.6 6.6l1.8 1.8M19.6 19.6l1.8 1.8M6.6 21.4l1.8-1.8M19.6 8.4l1.8-1.8"/></svg></span><b>Today’s notes</b><span class="new${mine.length ? '' : ' done'}">${mine.length ? mine.length + ' posted' : 'Nothing yet'}</span></span>` +
-    (mine.length ? mine.map((x, k) => [x, k]).reverse().map(([x, k]) => `<button class="tl" data-i="${k}"><i class="dot ${x.kind === 'b' ? 'b' : 'm'} on"></i><span>${esc(x.title)}</span><small>${x.time || ''}</small></button>`).join('') : '<span class="tl empty">No rush. When you create a mellow or a bummer, it’ll show up here!</span>') + '</div>';
+  const t = today(), mon = t.slice(0, 7);
+  $('#h-name').textContent = S.nick && S.nick !== 'You' ? S.nick : 'User'; // "Hello, User" until you give yourself a name
+  { const w = $('.hwave'); w.classList.remove('hi'); void w.offsetWidth; w.classList.add('hi'); } // the hand waves each time you come to Home
+  homePrompt = dayNo() % D.PROMPTS.length; $('#h-prompt').textContent = D.PROMPTS[homePrompt]; // a new prompt each day
+  // this month: the days you posted, and how close the next animal is
+  const days = new Set(S.posts.filter(p => p.date.startsWith(mon) && p.date <= t).map(p => p.date)).size;
+  $('#h-days').textContent = days;
+  $('#h-days-t').innerHTML = `day${days === 1 ? '' : 's'} you stopped<br>to notice this month`;
+  const ai = D.DRIFT.findIndex(x => x[0] === S.animal), nx = D.DRIFT[ai + 1], n = S.praiseTotal || 0;
+  $('#h-next').textContent = nx ? `Next: ${nx[0]}` : `You’re a ${S.animal}`;
+  $('#h-next-ani').innerHTML = animal(nx ? nx[0] : S.animal);
+  $('#h-bar').style.width = (nx ? Math.min(100, n / nx[1] * 100) : 100) + '%';
+  // from the mellows: today's first mellow of three categories, a different three each day
+  const ref = refreshes(), k = dayNo() % D.CATS.length;
+  homePeek = [0, 1, 2].map(i => openSet(D.CATS[(k + i) % D.CATS.length].id, ref).find(p => !DEMO.some(x => x.id === p.id))).filter(Boolean); // never the made-up posts that show how reporting works
+  $('#h-peek').innerHTML = homePeek.map((p, i) => `<button type="button" class="hcard" data-hp="${i}" style="--t:${PEEK_TINT[i % PEEK_TINT.length]}"><span class="who"><i>${animal(p.animal)}</i>${esc(p.cat)}</span><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p><span class="ro${S.praised[p.id] ? ' on' : ''}">${SMALLHEART} Right on</span></button>`).join('');
+  // so far: your latest three posts, mellows and bummers together
+  const m = byDate(), mine = Object.keys(m).filter(d => d <= t).sort().reverse().flatMap(d => m[d].map((p, i) => [d, i, p]).reverse()).slice(0, 3);
+  const all = S.posts.filter(p => p.date <= t).length;
+  $('#h-count').innerHTML = all ? `${all} posted ${ARROW}` : 'Nothing yet';
+  $('#h-sofar').innerHTML = mine.length ? mine.map(([d, i, p]) => {
+    const x = parse(d), when = d === t ? 'Today' : `${WEEK[x.getDay()].slice(0, 3)} ${x.getDate()}`, b = p.kind === 'b', ash = b && burned(p);
+    const meta = b ? `Bummer · ${ash ? 'let go' : 'only you see it'} · ${when}` : `Mellow${p.cat ? ' · ' + esc(p.cat) : ''} · ${when}`;
+    return `<button type="button" class="hli" data-d="${d}" data-i="${i}"><span class="hck${b ? ' b' : ''}${ash ? ' ash' : ''}">${TICK}</span><span><b>${esc(p.title)}</b><small>${meta}</small></span>${CHEV}</button>`;
+  }).join('') : '<div class="hempty"><i><b></b></i><p>What you post shows up here, mellows and bummers together.</p></div>';
 };
-// today's tab opens straight onto everything you posted today, in full
-// every note of today is listed; tapping one opens just that one
-$('#h-today').addEventListener('click', e => { const b = e.target.closest('.tl[data-i]'); if (b) openPart(today(), 0, b, +b.dataset.i); });
-// the slider: the dark thumb follows the cards as you swipe them, and dragging or tapping the slider moves the cards
-(() => {
-  const sw = $('#kswitch'), mk = $('#makers'), max = () => mk.scrollWidth - mk.clientWidth || 1;
-  const paint = () => {
-    const f = Math.min(1, Math.max(0, mk.scrollLeft / max())), k = Math.round(f);
-    sw.style.setProperty('--k', f.toFixed(3));
-    sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', +b.dataset.k === k));
-    mk.querySelectorAll('.maker').forEach((c, i) => c.classList.toggle('dim', i !== k));
-  };
-  const to = k => mk.scrollTo({ left: k * max(), behavior: 'smooth' });
-  mk.addEventListener('scroll', paint, { passive: true });
-  let x0 = null, f0 = 0, moved = false;
-  sw.addEventListener('pointerdown', e => { x0 = e.clientX; f0 = mk.scrollLeft / max(); moved = false; sw.setPointerCapture(e.pointerId); });
-  sw.addEventListener('pointermove', e => {
-    if (x0 === null) return; const dx = e.clientX - x0; if (Math.abs(dx) > 4) moved = true; if (!moved) return;
-    sw.classList.add('drag'); mk.style.scrollSnapType = 'none';
-    mk.scrollLeft = Math.min(1, Math.max(0, f0 + dx / (sw.clientWidth / 2))) * max();
-  });
-  sw.addEventListener('pointerup', e => {
-    if (x0 === null) return; sw.classList.remove('drag'); mk.style.scrollSnapType = '';
-    if (moved) to(Math.round(mk.scrollLeft / max()));
-    else { const b = e.target.closest('[data-k]') || document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-k]'); to(b ? +b.dataset.k : (e.clientX - sw.getBoundingClientRect().left > sw.clientWidth / 2 ? 1 : 0)); }
-    x0 = null;
-  });
-  sw.addEventListener('pointercancel', () => { x0 = null; sw.classList.remove('drag'); mk.style.scrollSnapType = ''; });
-  R.homeSlider = paint;
-})();
+// write a mellow from today's prompt: the writing page opens with that prompt picked
+$('#h-write').addEventListener('click', () => {
+  go('write');
+  const c = $('#prompts'), b = c.querySelector(`.prompt[data-p="${homePrompt}"]`); if (!b) return;
+  $$('.prompt').forEach(x => x.classList.toggle('on', x.dataset.p === b.dataset.p));
+  $('#w-body').placeholder = b.textContent; c.scrollLeft = b.offsetLeft - c.offsetLeft - 8;
+});
+$('#h-peek').addEventListener('click', e => { const b = e.target.closest('[data-hp]'); if (!b) return; openPost = homePeek[+b.dataset.hp]; if (openPost) go('post'); });
+$('#h-sofar').addEventListener('click', e => { const b = e.target.closest('.hli'); if (b) openPart(b.dataset.d, 0, b, +b.dataset.i); });
 let calFilter = 'all';
 $('#cfilter').addEventListener('click', e => {
   const v = e.target.closest('[data-v]'); // list or grid
