@@ -887,7 +887,7 @@ R.mellows = () => {
   const ref = refreshes(); let fresh = 0, total = 0;
   $('#cat-rows').innerHTML = D.CATS.map((c, i) => {
     const open = openSet(c.id, ref), n = open.filter(p => !S.seen[p.id]).length; fresh += n; total += open.length;
-    return `<button class="tile" data-cat="${esc(c.id)}" style="--t:${TINT[i % TINT.length]};--i:${i}"><span class="ti"><span class="cat-ic">${catIcon(c.id)}</span></span><b>${esc(c.id)}</b><span class="small">${esc(c.desc)}</span><span class="who">${open.map(p => `<span>${animal(p.animal)}</span>`).join('')}</span></button>`;
+    return `<button class="tile" data-cat="${esc(c.id)}" style="--t:${TINT[i % TINT.length]};--i:${i}"><span class="ti"><span class="cat-ic">${catIcon(c.id)}</span></span><b>${esc(c.id)}</b><span class="small">${esc(c.desc)}</span></button>`;
   }).join('');
   const read = total - fresh; // the count of new ones is the same every day, so say what changes: how much you've read
 };
