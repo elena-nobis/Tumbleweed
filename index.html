@@ -214,17 +214,17 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
   <div class="waves" id="waves" aria-hidden="true"></div>
   <div class="motes" aria-hidden="true"><b style="--i:0"></b><b style="--i:1"></b><b style="--i:2"></b><b style="--i:3"></b><b style="--i:4"></b><b style="--i:5"></b><b style="--i:6"></b><b style="--i:7"></b><b style="--i:8"></b><b style="--i:9"></b><b style="--i:10"></b><b style="--i:11"></b></div>
   <div class="kw" id="kw" aria-hidden="true"></div>
-  <div class="iosbar"><button class="ib-back" data-back aria-label="Back"><svg width="13" height="21" viewBox="0 0 13 21" aria-hidden="true"><path d="M11 2 2.5 10.5 11 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="ib-t">Recording a bummer</h1></div>
+  <div class="iosbar"><button class="ib-back" data-back aria-label="Back"><svg width="13" height="21" viewBox="0 0 13 21" aria-hidden="true"><path d="M11 2 2.5 10.5 11 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="ib-t">Venting out a bummer</h1></div>
   <div class="rechead" style="text-align:center"><h2 class="h2">Let it out.</h2><p class="sub">Your audio is never saved, only a short summary for you. Up to 3 minutes.</p></div>
   <div class="recarea" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center">
-    <div class="rec" id="rec"><i class="ripple"></i><i class="ripple"></i><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46"/><circle class="left" id="rec-ring" cx="50" cy="50" r="46" pathLength="100"/></svg><button id="rec-btn" aria-label="Record">Start</button></div>
+    <div class="rec" id="rec"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46"/><circle class="left" id="rec-ring" cx="50" cy="50" r="46" pathLength="100"/></svg><button id="rec-btn" aria-label="Record">Start</button></div>
     <p id="rec-label" style="margin:0;font-weight:600;font-size:15px">Tap to record</p>
     <div class="rtx" id="rec-tx" aria-live="polite"></div>
     <article class="rnote" id="rec-note"><div class="rn-k"><i class="dot b"></i>What you said · only you</div><div class="rn-t" id="rec-note-t"></div><button type="button" class="rn-redo" id="rec-redo">Record again</button></article>
   </div>
   <div style="flex:none;display:grid;gap:12px;padding:8px 0 14px;margin-top:auto">
     <input id="b-title" class="field" data-kb inputmode="none" autocomplete="off" spellcheck="false" maxlength="50" placeholder="Add a title (optional)" enterkeyhint="done">
-    <button class="btn" id="b-go" disabled>Next</button>
+    <button class="btn" id="b-go" disabled>Burn it</button>
   </div>
 </section>
 
@@ -239,11 +239,16 @@ h1,h2,h3,.h2,.display,.prof b{font-weight:400!important;font-synthesis:none}
 .rn-k{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8C5A4F;display:flex;align-items:center;gap:7px}
 .rn-t{font:400 17px/28px "Young Serif",serif;color:var(--ink);overflow:auto;flex:1;position:relative}
 .rn-redo{align-self:flex-start;font:600 13px Figtree,sans-serif;color:#8C5A4F;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
-#s-record.done .rec,#s-record.done #rec-label,#s-record.done .rtx,#s-record.done .rechead .sub{display:none}
+#s-record.done .rtx,#s-record.done .rechead .sub{display:none}
+#s-record.done .rec{width:84px}#s-record.done .rec button{font-size:14px}
+#s-record.done #rec-label{font-size:13px;opacity:.75}
+#s-record.done .recarea{gap:10px!important}
 #s-record.done .rnote{display:flex;animation:noteIn .6s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes noteIn{from{opacity:0;transform:translateY(24px) rotate(2deg) scale(.94)}}
 /* the burn screen */
-#s-burn{background:radial-gradient(120% 70% at 50% 100%,#F4D9BD,var(--bg) 70%)}
+#s-burn{background:radial-gradient(120% 70% at 50% 100%,#F4D9BD,var(--bg) 70%);--burnt:0}
+#s-burn::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 75% at 50% 100%,#A39A93,#D9D2CB 55%,#ECE7E1);opacity:var(--burnt)}
+#s-burn>*{position:relative}
 #s-burn .bwrap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center;position:relative}
 .bnote{position:relative;margin:0 6px;text-align:left;background:#FAF3E1;border-radius:6px 22px 6px 22px;padding:18px;filter:drop-shadow(0 12px 22px rgba(140,90,79,.22));transform:rotate(-1deg);--r:-10%;-webkit-mask:radial-gradient(circle at 30% 112%,transparent var(--r),#000 calc(var(--r) + 1.5%));mask:radial-gradient(circle at 30% 112%,transparent var(--r),#000 calc(var(--r) + 1.5%))}
 .bnote h3{margin:0 0 8px;font:400 20px "Young Serif",serif;color:var(--ink)}
@@ -378,7 +383,8 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .hcomp.drag .pill,.hcomp.drag .hc-track{transition:none}
 .hc-p{width:50%;padding:76px 18px 20px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .hc-p.m{background:linear-gradient(180deg,#F3BE9C,#F4D9BD 55%,var(--sheet))}
-.hc-p.b{background:linear-gradient(180deg,var(--clay),#E2BBAA 55%,var(--sheet))}
+.hc-p.b{background:linear-gradient(180deg,var(--clay),#E2BBAA 55%,var(--sheet));transition:background .8s}
+.hc-p.b.ash{background:linear-gradient(180deg,#9A918B,#CFC8C1 55%,var(--sheet))}
 .hc-p h3{margin:0 0 6px;font:400 26px/1.15 "Young Serif",Georgia,serif}
 .hc-p p{margin:0 0 24px;font-size:13px;color:var(--ink2)}
 .hc-p .hgo{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600}
@@ -630,7 +636,7 @@ button.legend{align-self:center;margin:10px 0 4px;padding:6px 14px 6px 2px;min-h
 .gcell .dots{display:flex;justify-content:center;align-self:center;gap:3px;height:8px;width:auto;margin:0;letter-spacing:0}.gcell .dot{position:static;margin:0;width:8px;height:8px;flex:none}
 .entry.ash strong{color:var(--ink3);text-decoration:line-through;text-decoration-color:rgba(58,46,43,.3)}
 .entry.sv .dots svg{width:12px;height:14px;color:var(--ink)}.entry .av{width:28px;height:28px;flex:none;margin-left:auto}
-.entry .dots .dot.b.ash{background:repeating-linear-gradient(45deg,#8a817b 0 2px,#b9b0a8 2px 4px)}
+.dot.b.ash,.entry .dots .dot.b.ash,.entry .dots .dot.b.on.ash,.li.ash .dot.b{background:#8F8680!important;box-shadow:none}
 .dcard.b[data-burn]{touch-action:pan-y;user-select:none;-webkit-user-select:none;position:relative;overflow:hidden}
 .dcard.b.drag{transition:none}
 .burnhint{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;font-weight:600;opacity:.75}
