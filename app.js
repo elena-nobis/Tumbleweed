@@ -146,7 +146,7 @@ function playFire(stage) {
 }
 
 /* ---------- storage ---------- */
-const KEY = 'tumbleweed.site.v2-ui-2';
+const KEY = 'tumbleweed.site.v2-ui-3';
 let MEM = null;
 const load = () => { try { const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : MEM; } catch (e) { return MEM; } };
 const save = () => { MEM = S; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -712,7 +712,7 @@ R.home = () => {
   $('#h-ai').textContent = nx ? `${n} Right on so far. ${Math.max(0, nx[1] - n)} more and the ${nx[0]} is yours.` : `${n} Right on so far. You’re a ${S.animal} now.`;
   // from the mellows: today's first mellow of three categories, a different three each day
   const ref = refreshes(), k = dayNo() % D.CATS.length;
-  homePeek = [0, 1, 2].map(i => openSet(D.CATS[(k + i) % D.CATS.length].id, ref).find(p => !DEMO.some(x => x.id === p.id))).filter(Boolean); // never the made-up posts that show how reporting works
+  homePeek = [0, 1, 2, 3, 4].map(i => openSet(D.CATS[(k + i) % D.CATS.length].id, ref).find(p => !DEMO.some(x => x.id === p.id))).filter(Boolean); // never the made-up posts that show how reporting works
   $('#h-peek').innerHTML = homePeek.map((p, i) => `<button type="button" class="hcard" data-hp="${i}" style="--t:${PEEK_TINT[i % PEEK_TINT.length]}"><span class="who"><i>${animal(p.animal)}</i>${esc(p.cat)}</span><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></button>`).join('');
   // so far: your latest three posts, mellows and bummers together
   const m = byDate(), mine = Object.keys(m).filter(d => d <= t).sort().reverse().flatMap(d => m[d].map((p, i) => [d, i, p]).reverse()).slice(0, 3);
