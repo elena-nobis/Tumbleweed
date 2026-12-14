@@ -664,10 +664,11 @@ const CHEV = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke
 const ARROW = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const SMALLHEART = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14S1.5 10 1.5 5.6A3.4 3.4 0 0 1 8 4a3.4 3.4 0 0 1 6.5 1.6C14.5 10 8 14 8 14Z" fill="currentColor"/></svg>';
 const PEEK_TINT = ['#F2C9A9']; // every latest mellow in the same peach
-let homePeek = [];
+let homePeek = [], homePrompt = 0;
 R.home = () => {
   const t = today(), mon = t.slice(0, 7);
   $('#h-name').textContent = S.nick && S.nick !== 'You' ? S.nick : 'User'; // "Hello, User" until you give yourself a name
+  homePrompt = dayNo() % D.PROMPTS.length; $('#h-prompt').textContent = D.PROMPTS[homePrompt]; // a new prompt each day
   { const bs = S.posts.filter(x => x.kind === 'b' && x.date === t); $('.hc-p.b').classList.toggle('ash', bs.length > 0 && bs.every(burned)); } // a bummer let go today: the box turns to ash
   // this month: the days you posted, and how close the next animal is
   const days = new Set(S.posts.filter(p => p.date.startsWith(mon) && p.date <= t).map(p => p.date)).size;
@@ -703,7 +704,11 @@ R.home = () => {
   const end = () => { if (x0 === null) return; box.classList.remove('drag'); if (lock === 'x') setK(Math.abs(dx) > W() * .18 ? (dx > 0 ? 'b' : 'm') : (base ? 'b' : 'm')); x0 = null; };
   box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
 }
-$('#h-write').addEventListener('click', () => go('write'));
+// write a mellow from today's prompt: the writing page opens with it as the first line to answer
+$('#h-write').addEventListener('click', () => {
+  go('write');
+  $('#w-body').placeholder = D.PROMPTS[homePrompt];
+});
 $('#h-peek').addEventListener('click', e => { const b = e.target.closest('[data-hp]'); if (!b) return; openPost = homePeek[+b.dataset.hp]; if (openPost) go('post'); });
 $('#h-sofar').addEventListener('click', e => { const b = e.target.closest('.hli'); if (b) openPart(b.dataset.d, 0, b, +b.dataset.i); });
 let calFilter = 'all';
