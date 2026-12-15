@@ -31,7 +31,7 @@ window.TW_BUMMERS = {
     'Fighting over the dishes': ['Another argument with my flatmates about whose turn it is to wash up. It’s such a small thing but it keeps coming back. I hate coming home to tension.', ['dishes', 'flatmates', 'argument', 'tension', 'home']],
     'Missed my train again': ['I ran to the platform and watched the doors close in front of me. Second time this week. I was late to class and walked in with everyone looking.', ['train', 'platform', 'late', 'class', 'running']],
     'Cancelled plans, again': ['My friends cancelled dinner an hour before, again. I’d been looking forward to it all week. I ended up home alone, a bit lonely and a bit relieved.', ['friends', 'cancelled', 'dinner', 'lonely', 'relieved']],
-    'Enrico fy': ['Enrico and I argued about something silly and it got bigger than it should have. We both said things we didn’t mean. I’m still annoyed but I don’t want it to last.', ['Enrico', 'argument', 'silly', 'annoyed', 'making up']],
+    'Silly fight with a friend': ['My friend and I argued about something silly and it got bigger than it should have. We both said things we didn’t mean. I’m still annoyed but I don’t want it to last.', ['friend', 'argument', 'silly', 'annoyed', 'making up']],
   },
   DEMOS: [
     { keywords: ['professor', 'exam', 'unfair', 'grade', 'studying', 'nervous', 'week', 'again'], summary: 'The exam results came out and my grade was much lower than I expected. I studied for weeks and the professor marked things I know I got right. I’m trying not to let one grade decide how I feel about myself.' },

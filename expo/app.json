@@ -18,10 +18,20 @@
         "backgroundColor": "#F4EBD3",
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
-      "permissions": ["android.permission.RECORD_AUDIO", "android.permission.MODIFY_AUDIO_SETTINGS"]
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
     },
     "plugins": [
-      ["expo-audio", { "microphonePermission": "Tumbleweed uses the microphone so you can say a bummer out loud. The audio is never saved." }]
-    ]
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Tumbleweed uses the microphone so you can say a bummer out loud. The audio is never saved."
+        }
+      ],
+      "expo-router"
+    ],
+    "scheme": "tumbleweed"
   }
 }

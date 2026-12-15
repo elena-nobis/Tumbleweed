@@ -6,6 +6,12 @@ Tumbleweed is a slow-living phone app. Each day you check in: share a **mellow**
 
 This repository is the working web version of the Figma prototype. It's a static site: plain HTML, CSS and JavaScript, with no build step.
 
+## Design files
+
+- **Figma (flows, foundations, library, screens):** https://www.figma.com/design/z3VRr9uoIUE95T41yEH9Kb/Thumbleweed
+- **Presentation (Figma Slides):** https://www.figma.com/deck/JxNfXbgRHJsHmEEzrjCyBh
+- **Live app:** https://elena-nobis.github.io/Tumbleweed/
+
 ## Publish it on GitHub Pages
 
 1. Create a new repository on GitHub (for example `tumbleweed`).
