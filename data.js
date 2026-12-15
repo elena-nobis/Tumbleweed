@@ -12,7 +12,7 @@ window.TW_DATA = (() => {
   const PROMPTS = [
     'Whose message are you still chewing on?',
     'What did your body want today?',
-    'What little thing made you smile today?',
+    'POV: your agenda just cleared up: what are you going to do?',
     'Five minutes anywhere. Where to?',
     'One thing that got to you today',
     'What did you let yourself off the hook for?',
@@ -134,7 +134,7 @@ window.TW_DATA = (() => {
     ['2026-11-29', { m: ['Surprise lunch with Dad', 'Family', 'Dad was in town for work and texted “lunch?” an hour before. We ate at a tiny place near the station and he told me stories about when he was a student. We should do this more often.'] }],
     ['2026-11-30', { b: 'Missed my train again' }],
     ['2026-12-01', { b: 'Cancelled plans, again' }],
-    ['2026-12-03', { b: 'Enrico fy' }],
+    ['2026-12-03', { b: 'Silly fight with a friend' }],
     ['2026-12-04', { m: ['Gelato after class', 'Friendship', 'It’s December and we still went for gelato after class, scarves and all. Pistachio and dark chocolate, eaten slowly on the church steps. Everyone said we were crazy. We were very happy crazies.'] }],
     ['2026-12-05', { m: ['Today Marco gave us croissants', 'Friendship', 'Marco walked into the studio at nine with a bag of warm croissants for everyone, “because it’s Sunday somewhere”. We ate them over our drawings, crumbs everywhere. Funny how a croissant can fix a whole morning.'] }],
     ['2026-12-06', { m: ['Slow dance in the kitchen', 'Love', 'The radio played an old song while we were washing the dishes. Without a word we started dancing, hands still wet, in socks on the tiles. Terrible dancing. Perfect evening.'] }],

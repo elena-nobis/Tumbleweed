@@ -599,7 +599,7 @@ function openPart(d, sec, from, only) {
   const a = w.getBoundingClientRect(), r = from.getBoundingClientRect();
   w.style.transformOrigin = `${r.left + r.width / 2 - a.left}px ${r.top + r.height / 2 - a.top}px`;
   w.classList.add('on');
-  w.querySelector('.back').onclick = closePart;
+  w.querySelector('.back').onclick = () => $('#dwin')?.classList.contains('on') ? closePart() : closeWin(); // opened on its own: close it all, so the next tap works
 }
 // slide a bummer to the right to let it go: it crumbles, then stays as ashes you can't open
 {
